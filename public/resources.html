@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Resources | VERTEX — Drawing Intelligence &amp; FLIP 2D-to-3D CAD</title>
+<title>Resources | Vertex</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Technical resources, conversion benchmarks, architecture documentation, and engineering specifications for Vertex and FLIP.">
+<meta name="description" content="What FLIP reads and exports, how it checks a 3D model against its drawing, and what happens to your drawings.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -114,8 +114,8 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
 .signup{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .signup input{flex:1;min-width:260px;max-width:420px;height:42px;padding:0 16px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:2px;color:#fff;font-family:var(--sans);font-size:14px}
 .signup input:focus{outline:none;border-color:rgba(255,255,255,.3)}
-.signup button{height:42px;padding:0 22px;background:#fff;color:#000;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .2s;cursor:pointer}
-.signup button:hover{background:#f0f0f0;box-shadow:0 0 20px rgba(255,255,255,.4)}
+.signup button,.signup .demo-btn{display:inline-flex;align-items:center;height:42px;padding:0 22px;background:#fff;color:#000;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .2s;cursor:pointer}
+.signup button:hover,.signup .demo-btn:hover{background:#f0f0f0;box-shadow:0 0 20px rgba(255,255,255,.4)}
 .fcard .fine{font-family:var(--mono);font-size:11px;color:var(--g1)}
 .mark{grid-column:1/-1;overflow:hidden}
 .mark svg{width:100%;height:auto;fill:rgba(255,255,255,.1)}
@@ -146,7 +146,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="right">
       <div class="term" title="System Status"><span class="led"></span><span class="prompt">agent@vertex</span><span class="txt">online</span></div>
       <a class="icon mail" href="mailto:founder@tryvertex.tech" aria-label="Email founders" title="founder@tryvertex.tech"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
-      <a class="btn-join" href="sublevel-studio.html#waitlist" title="Join FLIP Waitlist">Join</a>
+      <a class="btn-join" href="sublevel-studio.html#waitlist" title="Book a demo">Book a demo</a>
     </div>
   </div>
 </nav>
@@ -158,82 +158,71 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <!-- Hero Section -->
   <section class="grid-layout hero-resources">
     <div class="eyebrow">
-      <span data-ps>Vertex — Technical Resources &amp; Specifications</span>
+      <span data-ps>Vertex — Resources</span>
       <hr class="rule">
-      <span data-ps>Revision 10 · Active</span>
+      <span data-ps>FLIP · 2D → 3D CAD</span>
     </div>
     <div class="resources-header">
-      <div class="framed label" data-ps><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span style="font-family:var(--mono);font-size:11px;color:var(--o);letter-spacing:.1em;text-transform:uppercase;">Documentation</span></div>
-      <h1 class="f-h0" data-ps>Technical Resources &amp; Specifications</h1>
-      <p class="f-h4 lede" data-ps>Technical specifications, CAD kernel benchmarks, dual-gate verification protocols, and manufacturing standard references for engineers and developers.</p>
+      <div class="framed label" data-ps><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span style="font-family:var(--mono);font-size:11px;color:var(--o);letter-spacing:.1em;text-transform:uppercase;">Resources</span></div>
+      <h1 class="f-h0" data-ps>What FLIP reads, makes and checks</h1>
+      <p class="f-h4 lede" data-ps>The formats FLIP takes and gives back, how it checks a model against its drawing, and what happens to your drawings.</p>
     </div>
   </section>
 
-  <!-- Resources Template Cards (Details can be added later) -->
   <section class="grid-layout cards-section">
     <div class="framed res-card full">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h3 class="f-h2" data-ps>Working Spec — Revision 10 (September 2026)</h3>
-      <p class="f-p" data-ps>The complete architectural specification defining Drawing Intelligence for Mid-Market Manufacturers. Details the harness-and-verify FLIP pipeline, the four honest verdict states, the key-first verification rule, and Features 1–13 spanning archive geometric retrieval, ASME Y14.5 conformance, change impact analysis, and drawing regeneration.</p>
+      <h3 class="f-h2" data-ps>Formats &amp; standards</h3>
+      <p class="f-p" data-ps>FLIP reads PDF, DWG and DXF drawings, scans and phone photos, and exports STEP, also STL and GLB. It reads ASME and ISO drawings, tolerances and GD&amp;T callouts, and Chinese GB drawings too.</p>
       <div class="tags">
-        <span data-ps>Working Spec Rev 10</span>
-        <span data-ps>Harness &amp; Verify</span>
-        <span data-ps>Features 1–13</span>
-        <span data-ps>Architecture Guide</span>
+        <span data-ps>PDF · DWG · DXF</span>
+        <span data-ps>Scans &amp; phone photos</span>
+        <span data-ps>STEP · STL · GLB</span>
+        <span data-ps>ASME · ISO · GB</span>
       </div>
-      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Request%20Full%20Spec%20Rev%2010" data-ps>Request Full Spec PDF →</a>
+      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo" data-ps>Book a demo →</a>
     </div>
-
     <div class="framed res-card">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h3 class="f-h3" data-ps>Ground-Truth Verification Benchmarks</h3>
-      <p class="f-p" data-ps>Measured conversion benchmarks against known-good answer keys and professional solids. Evaluates IoU silhouette overlap, axis dimension matching, and torus fillet recognition across real factory prints.</p>
+      <h3 class="f-h3" data-ps>How FLIP checks a model</h3>
+      <p class="f-p" data-ps>Every stated dimension is measured on the model and numbered on the drawing; click one and the face it was measured on lights up. Each model gets a verdict: Verified, Needs review or Not checked.</p>
       <div class="tags">
-        <span data-ps>EEI-3681 (93-98% IoU)</span>
-        <span data-ps>Bracket Photo (16/16 Verified)</span>
-        <span data-ps>Pump Cover (10/10 Matched)</span>
-        <span data-ps>Bit-Identical STEP Cache</span>
+        <span data-ps>Verified</span>
+        <span data-ps>Needs review</span>
+        <span data-ps>Not checked</span>
       </div>
-      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Benchmark%20Data%20Access" data-ps>View Benchmark Data →</a>
+      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo" data-ps>Book a demo →</a>
     </div>
-
     <div class="framed res-card">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h3 class="f-h3" data-ps>Dual-Gate Referee Architecture</h3>
-      <p class="f-p" data-ps>Deep dive into the referee layer: Size Gate matching stated values along principal axes, and Form Gate projecting silhouettes scored at 0.5 mm/px IoU with symmetric boundary deviation. How unstated features are catalogued.</p>
+      <h3 class="f-h3" data-ps>Accuracy</h3>
+      <p class="f-p" data-ps>On 10 drawings FLIP had never seen, its models matched 91% of 205 stated dimensions. In a 41-model audit, FLIP never marked a wrong model Verified.</p>
       <div class="tags">
-        <span data-ps>Size Gate</span>
-        <span data-ps>Form Gate</span>
-        <span data-ps>Section Gate (Detail C)</span>
-        <span data-ps>Silhouette Scoring</span>
+        <span data-ps>91% of 205 dimensions</span>
+        <span data-ps>41-model audit</span>
       </div>
-      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Referee%20Architecture%20Doc" data-ps>Read Referee Paper →</a>
+      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo" data-ps>Book a demo →</a>
     </div>
-
     <div class="framed res-card">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h3 class="f-h3" data-ps>Supported Standards &amp; Ingest Formats</h3>
-      <p class="f-p" data-ps>Implementation details for native 2D DWG and DXF vector extraction, multi-page PDF region segmentation, ASME Y14.5 feature control frame syntax, ISO GPS conformance, and downstream CAM STEP AP242 export.</p>
+      <h3 class="f-h3" data-ps>What FLIP guessed</h3>
+      <p class="f-p" data-ps>When a drawing doesn&#8217;t state a size, FLIP has to pick one. Every size it guessed is listed, and you can edit it, or click a face and describe the change in plain words. Every version is kept.</p>
       <div class="tags">
-        <span data-ps>ASME Y14.5</span>
-        <span data-ps>ISO GPS</span>
-        <span data-ps>DWG / DXF Ingestion</span>
-        <span data-ps>STEP AP242 B-Rep</span>
+        <span data-ps>Guesses listed</span>
+        <span data-ps>Editable</span>
+        <span data-ps>Versions kept</span>
       </div>
-      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Standards%20Guide" data-ps>Standards Reference →</a>
+      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo" data-ps>Book a demo →</a>
     </div>
-
     <div class="framed res-card">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h3 class="f-h3" data-ps>Air-Gapped 72.7 MB Deployment Bundle</h3>
-      <p class="f-p" data-ps>Technical guide for running Vertex and FLIP completely self-contained on factory networks. No external API dependencies, zero retention of proprietary geometry, and full ITAR-compliant operational isolation.</p>
+      <h3 class="f-h3" data-ps>Your drawings</h3>
+      <p class="f-p" data-ps>Drawings are processed to make the model. The Vertex team may look at a drawing to fix a problem. A version of FLIP that runs on your own machine is in development.</p>
       <div class="tags">
-        <span data-ps>Air-Gapped Setup</span>
-        <span data-ps>72.7 MB Bundle (O170)</span>
-        <span data-ps>Zero Network Transit</span>
-        <span data-ps>Docker Container</span>
+        <span data-ps>Processed to build the model</span>
+        <span data-ps>Offline version: in development</span>
       </div>
-      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Air-Gapped%20Deployment" data-ps>Self-Host Setup Guide →</a>
+      <a class="action-link" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo" data-ps>Book a demo →</a>
     </div>
   </section>
 
@@ -241,10 +230,10 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <section class="grid-layout">
     <div class="framed contact-banner">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h2 class="f-h2" data-ps>Need Technical Collaboration?</h2>
-      <p class="f-h4" data-ps>We collaborate with CAD/CAM developers, discrete manufacturing engineers, and machine shops. If you need API specifications or custom integration documentation, contact the engineering team.</p>
-      <div class="mail" data-ps><a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></div>
-      <p class="f-p" style="color:var(--g1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;">Raahil Desai (Ahmedabad) · Shubh (Atlanta)</p>
+      <h2 class="f-h2" data-ps>Bring your hardest drawing.</h2>
+      <p class="f-h4" data-ps>Book a 30-minute demo. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="mail" data-ps><a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">founder@tryvertex.tech</a></div>
+      <p class="f-p" style="color:var(--g1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;">Shubh Patel (Atlanta) · Raahil Desai (Ahmedabad)</p>
     </div>
   </section>
 </main>
@@ -256,14 +245,13 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <div class="grid-layout fcard-wrap" id="waitlist">
     <div class="fcard framed">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="tag" data-ps>FLIP Early Access &amp; Waitlist</p>
-      <h3 class="f-h2" data-ps>Bring 2D legacy prints into 3D CAD.</h3>
-      <p class="sub f-h4" data-ps>Send any engineering drawing (DWG, DXF, or PDF) and receive a verified 3D STEP solid with honest dimension verification.</p>
-      <form class="signup" action="mailto:founder@tryvertex.tech" method="GET">
-        <input type="email" name="email" placeholder="engineer@plant.com" aria-label="Email address" required autocomplete="email">
-        <button type="submit">Join Waitlist</button>
-      </form>
-      <p class="fine">Zero data retention. Customer prints never train third-party models.</p>
+      <p class="tag" data-ps>Book a Demo</p>
+      <h3 class="f-h2" data-ps>Bring your hardest drawing.</h3>
+      <p class="sub f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="signup">
+        <a class="demo-btn" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a demo</a>
+      </div>
+      <p class="fine">Or write to <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
     </div>
   </div>
 
@@ -276,11 +264,12 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <a href="sublevel-studio.html#top">FLIP 2D→3D</a>
       <a href="resources.html">Resources</a>
       <a href="about.html">About</a>
-      <a href="sublevel-studio.html#showcase">Standards</a>
+      <a href="sublevel-studio.html#showcase">Formats</a>
       <a href="sublevel-studio.html#work">Features</a>
+      <a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a Demo</a>
       <a href="mailto:founder@tryvertex.tech">Contact</a>
     </div>
-    <p class="copy">© 2026 Vertex Technologies Inc. (tryvertex.tech) · Drawing Intelligence for Mid-Market Manufacturers</p>
+    <p class="copy">© 2026 Vertex · tryvertex.tech</p>
   </div>
 </footer>
 </div>

@@ -4,9 +4,9 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VERTEX | Drawing Intelligence for Mid-Market Manufacturers · FLIP 2D to 3D CAD</title>
+<title>Vertex | FLIP turns 2D engineering drawings into 3D CAD</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="Vertex builds AI in engineering. FLIP converts any 2D engineering drawing into checked 3D STEP solids with honest dimension verification, geometric archive search, and change impact graphs.">
+<meta name="description" content="FLIP turns a 2D engineering drawing (a PDF, DWG, DXF, scan or phone photo) into a 3D CAD model in STEP, and measures every stated dimension on the model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -108,7 +108,7 @@ img,svg{display:block}
 #topnav .center a.active{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff;background:rgba(255,255,255,.12)}
 #topnav .center a:hover{background:rgba(255,255,255,.08);color:#fff}
 #topnav .right{display:flex;align-items:center;justify-content:flex-end;gap:6px;position:relative;z-index:1;margin-left:auto}
-#topnav .term{display:flex;align-items:center;justify-content:flex-start;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:2px;font-family:var(--mono);font-size:11px;line-height:1;font-weight:600;letter-spacing:.01em;color:rgba(226,226,224,.8);background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:background .2s,color .2s;white-space:nowrap;min-width:240px}
+#topnav .term{display:flex;align-items:center;justify-content:flex-start;gap:7px;height:32px;padding:0 12px 0 10px;border-radius:2px;font-family:var(--mono);font-size:11px;line-height:1;font-weight:600;letter-spacing:.01em;color:rgba(226,226,224,.8);background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);transition:background .2s,color .2s;white-space:nowrap;min-width:200px}
 #topnav .term:hover{background:rgba(255,255,255,.08);color:#f2f2f0}
 #topnav .term .led{width:6px;height:6px;border-radius:9999px;background:#dcdcda;box-shadow:0 0 8px rgba(220,220,218,.7);animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
 #topnav .term .prompt{color:rgba(200,200,198,.42)}
@@ -306,6 +306,7 @@ main{position:relative;z-index:1;display:flex;flex-direction:column;gap:180px;pa
 .featured .shot .art{position:relative;inset:auto;aspect-ratio:16/9}
 .featured .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.35));opacity:.9}
+.featured .card>.meta:first-child{border-top:1px solid var(--line)}
 .featured .meta{border-top:0;padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px}
 .featured .meta h3{color:var(--w1);text-wrap:pretty}
 .featured .meta .desc{color:var(--w2);font-size:.875rem;line-height:1.375rem;font-weight:500;letter-spacing:0;text-wrap:pretty}
@@ -928,8 +929,8 @@ body.waitlist-mode footer .bottom {
 
 <div id="canvas-container">
   <canvas id="gl"></canvas>
-  <div id="loader"><span>loading sublevel</span></div>
-  <div id="hud" hidden><span class="score">SCORE 0 &nbsp;·&nbsp; SHOTS 0</span><span class="msg"></span></div>
+  <div id="loader"><span>loading vertex</span></div>
+  <div id="hud" hidden><span class="score"></span><span class="msg"></span></div>
   <div id="hint"></div>
   <div id="tvcap" hidden><span class="idx"></span><span class="ttl"></span><span class="desc"></span></div>
 </div>
@@ -947,9 +948,9 @@ body.waitlist-mode footer .bottom {
       <a class="blink" href="about.html">About</a>
     </div>
     <div class="right">
-      <button class="term arcade metal" id="termstatus" aria-pressed="false" title="System Status"><span class="led"></span><span class="prompt">agent@vertex</span><span class="txt">online</span><span class="cur"></span></button>
+      <button class="term arcade metal" id="termstatus" aria-pressed="false" title="System Status"><span class="led"></span><span class="prompt">vertex</span><span class="txt">online</span><span class="cur"></span></button>
       <a class="icon mail blink arcade metal" href="mailto:founder@tryvertex.tech" aria-label="Email founders" title="founder@tryvertex.tech"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
-      <a class="btn-join arcade metal" href="#waitlist" title="Join FLIP Waitlist">Join</a>
+      <a class="btn-join arcade metal" href="#waitlist" title="Book a demo">Book a demo</a>
       <button class="icon burger arcade metal" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="1.6" rx=".8"/><rect x="3" y="9.2" width="14" height="1.6" rx=".8"/><rect x="3" y="13.4" width="14" height="1.6" rx=".8"/></svg></button>
     </div>
   </div>
@@ -971,17 +972,17 @@ body.waitlist-mode footer .bottom {
         <a href="#top">FLIP 2D→3D</a>
         <a href="resources.html">Resources</a>
         <a href="about.html">About</a>
-        <a href="#showcase">Standards &amp; Formats</a>
-        <a href="#work">Built Features</a>
-        <a href="#services">Architecture</a>
-        <a href="#people">Archive Diagnostic</a>
-        <a href="#waitlist">Join Waitlist</a>
+        <a href="#showcase">Formats &amp; Standards</a>
+        <a href="#work">What FLIP Does</a>
+        <a href="#services">How It Works</a>
+        <a href="#founders">Founders</a>
+        <a href="#waitlist">Book a Demo</a>
         <a href="mailto:founder@tryvertex.tech">Contact</a>
       </div>
       <div class="menu-foot">
         <p><b>founder@tryvertex.tech</b></p>
         <p>Ahmedabad &amp; Atlanta · tryvertex.tech</p>
-        <p>Drawing Intelligence · Rev 10</p>
+        <p>2D drawings → 3D CAD</p>
       </div>
     </nav>
   </div>
@@ -993,142 +994,112 @@ body.waitlist-mode footer .bottom {
     <img crossorigin="anonymous" class="ill ill-joystick" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/412e722ae63959b6c36871397c19599422ce4a51732d4e0fa0ded90e25cd3e6b.webp" alt="" aria-hidden="true">
     <img crossorigin="anonymous" class="ill ill-lantern" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/faffa858930f6901e16271424a7b32687d9d86dde0e5dbd7c305959f25eac76c.webp" alt="" aria-hidden="true">
     <img crossorigin="anonymous" class="ill ill-cat" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/985d9a577c6d076ab3833fbec7fc7b49b53957990ff81b2df65b642fa4f4c1e8.webp" alt="" aria-hidden="true">
-    <div class="eyebrow"><span>Sublevel — studio index</span><hr class="rule" data-line><span>Est. 2019</span></div>
+    <div class="eyebrow"><span>Vertex — FLIP</span><hr class="rule" data-line><span>2D → 3D CAD</span></div>
     <article>
-      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" data-ps>A digital studio &amp; brand workshop building the stuff people remember</h1></div>
-      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>We team up with ambitious founders, scale-ups and brands to turn strategy into products, identities and experiences that actually ship.</p></div>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" data-ps>2D drawings in. Checked 3D CAD out.</h1></div>
+      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>FLIP turns a PDF, DWG, DXF, scan or phone photo of an engineering drawing into a STEP model, then measures every stated dimension on it.</p></div>
     </article>
   </section>
 
   <section class="grid-layout logos" id="showcase">
-    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Formats &amp; Manufacturing Standards</h2></div>
+    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Formats &amp; Standards</h2></div>
     <hr class="rule" data-line>
     <div class="grid">
-      <a href="#top" aria-label="AutoCAD DWG/DXF"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">DWG / DXF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">AutoCAD 2D Linework</span></div></div></a>
-      <a href="#top" aria-label="STEP AP242 / AP214 B-Rep"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STEP AP242</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">ISO 10303 B-Rep Solid</span></div></div></a>
-      <a href="#top" aria-label="ASME Y14.5 GD&amp;T"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ASME Y14.5</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">GD&amp;T Tolerancing</span></div></div></a>
-      <a href="#top" aria-label="ISO GPS Specification"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ISO GPS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Geometrical Specs</span></div></div></a>
-      <a href="#top" aria-label="Vector &amp; Raster PDF"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">VECTOR PDF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Multi-Page Packages</span></div></div></a>
-      <a href="#top" aria-label="Shop Scans &amp; Phone Photos"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SHOP PRINTS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Scans &amp; Phone Photos</span></div></div></a>
-      <a href="#top" aria-label="SolidWorks Parametric CAD"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SOLIDWORKS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">CAM Tooling Flow</span></div></div></a>
-      <a href="#top" aria-label="Autodesk Inventor 3D"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">INVENTOR</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Autodesk 3D Solids</span></div></div></a>
-      <a href="#top" aria-label="Siemens NX Enterprise CAD"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SIEMENS NX</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Precision Tooling</span></div></div></a>
-      <a href="#top" aria-label="build123d Scripting"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">BUILD123D</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Scripted CAD Kernel</span></div></div></a>
-      <a href="#top" aria-label="OpenCASCADE B-Rep"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">OPENCASCADE</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Geometry Engine</span></div></div></a>
-      <a href="#top" aria-label="BOM CSV Item Master Join"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">BOM / CSV</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">ERP Item Master Join</span></div></div></a>
+      <a href="#top" aria-label="PDF drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">PDF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Vector or scanned</span></div></div></a>
+      <a href="#top" aria-label="DWG and DXF files"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">DWG / DXF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">CAD drawing files</span></div></div></a>
+      <a href="#top" aria-label="Scans and phone photos"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SCANS &amp; PHOTOS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Shop prints</span></div></div></a>
+      <a href="#top" aria-label="ASME Y14.5"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ASME Y14.5</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Tolerances &amp; GD&amp;T</span></div></div></a>
+      <a href="#top" aria-label="ISO drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ISO</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">ISO drawings</span></div></div></a>
+      <a href="#top" aria-label="Chinese GB drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">GB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Chinese standard</span></div></div></a>
+      <a href="#top" aria-label="STEP output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STEP</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">3D CAD model out</span></div></div></a>
+      <a href="#top" aria-label="STL and GLB output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STL / GLB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Mesh &amp; web 3D out</span></div></div></a>
+      <a href="#top" aria-label="Opens in SolidWorks"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SOLIDWORKS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
+      <a href="#top" aria-label="Opens in Inventor"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">INVENTOR</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
+      <a href="#top" aria-label="Opens in NX and Fusion"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">NX · FUSION</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
+      <a href="#top" aria-label="Opens in Creo and Onshape"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">CREO · ONSHAPE</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
     </div>
   </section>
 
   <div class="grid-layout featured" id="work">
     <hr class="rule topline" data-line>
     <div class="head">
-      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h1" data-ps>System Capabilities &amp; Built Features</h2></div>
-      <div class="framed sub"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>Drawing Intelligence across discrete manufacturing — from instant 2D-to-3D FLIP reconstruction to multi-sheet assembly review and 53k+ BOM change impact graphs.</p></div>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h1" data-ps>What FLIP Does</h2></div>
+      <div class="framed sub"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>A 2D engineering drawing in, a 3D CAD model out, and every stated dimension measured on the model.</p></div>
     </div>
     <div class="masonry">
       <article class="card">
-        <a class="shot" href="#top" aria-label="FLIP 2D to 3D" data-ps><img crossorigin="anonymous" alt="FLIP 2D-to-3D Reconstruction" src="/images/flip-cad-model.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>FLIP · 3D Reconstruction · B-Rep STEP</p>
-          <h3 class="f-h3" data-ps>FLIP: 2D-to-3D Solid CAD</h3>
-          <p class="desc f-p" data-ps>Any engineering drawing in (DWG, DXF, PDF, phone photo) and a checked 3D STEP solid out. The model authors build123d scripts; code generates geometry. Every stated dimension checked on the model, every guessed size listed.</p>
-          <a class="go f-p" href="#top" data-ps><span>Explore FLIP Engine</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>PDF · DWG · DXF · Scan · Photo → STEP</p>
+          <h3 class="f-h3" data-ps>Drawing to 3D</h3>
+          <p class="desc f-p" data-ps>Upload a 2D drawing as a PDF, DWG, DXF, scan or phone photo. FLIP builds the 3D model and exports STEP, also STL and GLB. It reads ASME and ISO drawings, tolerances and GD&amp;T callouts, and Chinese GB drawings too.</p>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="#top" aria-label="Dual-Gate Verification" data-ps><img crossorigin="anonymous" alt="Four-State Honest Verdicts" src="/images/dual-gate-verdict.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Verification · Size Gate · Form Gate</p>
-          <h3 class="f-h3" data-ps>Four-State Honest Verdicts</h3>
-          <p class="desc f-p" data-ps>No silent passes or unverified approximations. Every run returns Verified, Needs review, Failed: no model, or Failed: service. Size gate matches stated values; form gate scores view silhouettes (IoU + boundary deviation at 0.5 mm/px).</p>
-          <a class="go f-p" href="#top" data-ps><span>Inspect Referee Gates</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>Verified · Needs review · Not checked</p>
+          <h3 class="f-h3" data-ps>Every dimension checked</h3>
+          <p class="desc f-p" data-ps>Every stated dimension is measured on the model and numbered on the drawing. Click a number and the face it was measured on lights up. Each model gets a verdict: Verified, Needs review or Not checked.</p>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="#top" aria-label="Geometric Archive Search" data-ps><img crossorigin="anonymous" alt="Archive Geometric Search" src="/images/archive-search.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Feature 2 · Vector Retrieval · Stock</p>
-          <h3 class="f-h3" data-ps>Geometric Archive Search</h3>
-          <p class="desc f-p" data-ps>Matches incoming prints by shape across 10,000+ archive sheets: "You made forty of these in 2019, here they are, eleven are in stock." Stops redundant machining and re-tooling for parts already sitting in bins.</p>
-          <a class="go f-p" href="#top" data-ps><span>View Archive Search</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>Listed · Editable</p>
+          <h3 class="f-h3" data-ps>What FLIP guessed</h3>
+          <p class="desc f-p" data-ps>When a drawing doesn&#8217;t state a size, FLIP has to pick one. Every size it guessed is listed, and you can edit it.</p>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="#top" aria-label="Drawing Model Divergence" data-ps><img crossorigin="anonymous" alt="Drawing ↔ 3D Model Divergence" src="/images/cad-divergence.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Feature 8b · 3D Inspection · CAD Audit</p>
-          <h3 class="f-h3" data-ps>Drawing ↔ Model Divergence</h3>
-          <p class="desc f-p" data-ps>Projects customer 3D models against 2D drawings to catch unrecorded toolmaker deviations. Measured on live die-cast parts: catches 8mm belly slops and 0.25mm recess drift before metal is cut on CNC or EDM.</p>
-          <a class="go f-p" href="#top" data-ps><span>Explore Divergence Engine</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>Photo · Plain words · Standard tables</p>
+          <h3 class="f-h3" data-ps>Photo and text to CAD</h3>
+          <p class="desc f-p" data-ps>Attach a photo, say what part you need and answer a few short questions; FLIP builds it. Threads, clearance holes and bearings come from standard tables.</p>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="#top" aria-label="Change Impact Analysis" data-ps><img crossorigin="anonymous" alt="Change Impact Analysis" src="/images/change-impact.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Feature 6 · Directed Graph · BOM</p>
-          <h3 class="f-h3" data-ps>Change Impact &amp; Die Tooling</h3>
-          <p class="desc f-p" data-ps>Traverses 53,879 directed containment edges from factory BOMs to answer what a change breaks: wall thickness, draft angles, mating hardware, and whether a variant fits an existing die envelope or requires lakhs in new tooling.</p>
-          <a class="go f-p" href="#top" data-ps><span>View Impact Graph</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>Click a face · Edit a size · Every version kept</p>
+          <h3 class="f-h3" data-ps>Click-a-face edits</h3>
+          <p class="desc f-p" data-ps>Click a face and describe the change in plain words, or edit a size directly. Every version is kept.</p>
         </div>
       </article>
       <article class="card">
-        <a class="shot" href="#top" aria-label="Drawing Regeneration" data-ps><img crossorigin="anonymous" alt="Placeholder Resolution" src="/images/drawing-regeneration.jpg"></a>
         <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Feature 7 · DXF Generation · Path A</p>
-          <h3 class="f-h3" data-ps>Parametric Sheet Regeneration</h3>
-          <p class="desc f-p" data-ps>Automated placeholder resolution for parametric family sheets. Moves row indicators, updates variant tables, updates drawing tokens, and binds a cryptographic SHA-256 approval manifest without human drafting delays.</p>
-          <a class="go f-p" href="#top" data-ps><span>Inspect Regeneration</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="#top" aria-label="Multi-Sheet Assembly Review" data-ps><img crossorigin="anonymous" alt="Multi-Sheet Assembly Review" src="/images/assembly-review.jpg"></a>
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Feature 4 · Assembly Packages · Cross-Checks</p>
-          <h3 class="f-h3" data-ps>Multi-Sheet Assembly Review</h3>
-          <p class="desc f-p" data-ps>Reviews folders of related prints together: cross-checks BOM completeness, mating interface hole patterns, fastener specs, note consistency, and flags dead-sheet references across the 89% of archive sheets that are assemblies.</p>
-          <a class="go f-p" href="#top" data-ps><span>Explore Package Review</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
-        </div>
-      </article>
-      <article class="card">
-        <a class="shot" href="#top" aria-label="Drawing to ERP Reconciliation" data-ps><img crossorigin="anonymous" alt="Drawing ↔ ERP Reconciliation" src="/images/erp-reconciliation.jpg"></a>
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Features 12 &amp; 13 · Item Master · Authority</p>
-          <h3 class="f-h3" data-ps>Drawing ↔ ERP Reconciliation</h3>
-          <p class="desc f-p" data-ps>Automated audit joining drawing archives with ERP item masters. Reconciles silent drift, unfiled variants, and customer-defined authority policies (Sheet-first vs ERP-first) stored as versioned, auditable registry state.</p>
-          <a class="go f-p" href="#top" data-ps><span>View Reconciliation Engine</span><svg viewBox="0 0 20 20"><path d="m11.1075 14.2752 4.2763-4.29004-4.2625-4.2625h1.9112l4.2625 4.27625-4.2763 4.27629h-1.9112ZM2.5 10.8102V9.17391h13.8188v1.63629H2.5Z"/></svg></a>
+          <p class="cats" data-ps>Standard · High effort</p>
+          <h3 class="f-h3" data-ps>Two engines</h3>
+          <p class="desc f-p" data-ps>Standard, and High effort for complex drawings.</p>
         </div>
       </article>
     </div>
   </div>
 
   <div class="grid-layout caps" id="services">
-    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Architecture &amp; Core Principles</h2></div>
+    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>How It Works</h2></div>
     <hr class="rule topline" data-line>
     <div class="big f-h1 framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p data-ps>The model authors, code generates.</p>
-      <p data-ps>Deterministic verification over generative guesswork — engineered for mid-market discrete manufacturing.</p>
+      <p data-ps>On 10 drawings FLIP had never seen, its models matched 91% of 205 stated dimensions.</p>
+      <p data-ps>In a 41-model audit, FLIP never marked a wrong model Verified.</p>
     </div>
     <div class="cols">
       <div class="inner">
         <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><a class="actionable" href="#top">Harness &amp; Verify Pipeline</a></h3>
-          <p class="f-h4" data-ps>Frontier Claude models read full drawings and author build123d scripts. Pure OpenCASCADE code generates geometry. The model never touches solid B-rep directly, ensuring true CAD parametric integrity.</p>
-          <div class="tags f-p"><span>build123d</span><span>OpenCASCADE</span><span>STEP B-Rep</span><span>Zero Meshes</span><span>SHA Cache</span></div>
+          <h3 class="f-h4" data-ps><span class="actionable">01 · Read</span></h3>
+          <p class="f-h4" data-ps>FLIP reads ASME and ISO drawings, including tolerances and GD&amp;T callouts. Chinese GB drawings too.</p>
+          <div class="tags f-p"><span>PDF</span><span>DWG</span><span>DXF</span><span>Scan</span><span>Phone photo</span></div>
         </div>
         <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><a class="actionable" href="#top">Size &amp; Form Gate Referee</a></h3>
-          <p class="f-h4" data-ps>Dual-gate verification: size gate measures stated values along axes; form gate projects silhouettes to score 0.5 mm/px IoU. Guessed sizes are catalogued by name and value — no hidden hallucinations.</p>
-          <div class="tags f-p"><span>Size Gate</span><span>Form Gate</span><span>IoU 0.968</span><span>Honest Verdicts</span><span>Key-First</span></div>
+          <h3 class="f-h4" data-ps><span class="actionable">02 · Build</span></h3>
+          <p class="f-h4" data-ps>It builds the 3D model and exports STEP, also STL and GLB. Two engines: Standard, and High effort for complex drawings.</p>
+          <div class="tags f-p"><span>STEP</span><span>STL</span><span>GLB</span><span>Standard</span><span>High effort</span></div>
         </div>
         <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><a class="actionable" href="#top">ASME Y14.5 &amp; ISO Review</a></h3>
-          <p class="f-h4" data-ps>Deterministic rule engine evaluates structured records against versioned rules with per-field confidence from orthogonal signals. 3-way correction attribution: rule wrong, extraction error, or approved deviation.</p>
-          <div class="tags f-p"><span>ASME Y14.5</span><span>ISO GPS</span><span>Per-Field Tau</span><span>Unverified Tray</span><span>3-Way Attribution</span></div>
+          <h3 class="f-h4" data-ps><span class="actionable">03 · Measure</span></h3>
+          <p class="f-h4" data-ps>Every stated dimension is measured on the model and numbered on the drawing. Click a number and the face it was measured on lights up.</p>
+          <div class="tags f-p"><span>Every dimension</span><span>Numbered</span><span>Click to light</span></div>
         </div>
         <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><a class="actionable" href="#top">Air-Gapped &amp; Zero Retention</a></h3>
-          <p class="f-h4" data-ps>Customer drawings and IP never train public models. Zero-retention API endpoints, signed DPAs, and a self-contained 72.7MB demo bundle running fully air-gapped on factory networks without external keys.</p>
-          <div class="tags f-p"><span>Air-Gapped</span><span>Zero Retention</span><span>72.7 MB Bundle</span><span>ITAR Ready</span><span>Self-Hostable</span></div>
+          <h3 class="f-h4" data-ps><span class="actionable">04 · Verdict</span></h3>
+          <p class="f-h4" data-ps>Each model gets a verdict: Verified, Needs review or Not checked. Every size FLIP had to guess is listed and editable.</p>
+          <div class="tags f-p"><span>Verified</span><span>Needs review</span><span>Not checked</span><span>Guesses listed</span></div>
         </div>
       </div>
     </div>
@@ -1138,7 +1109,7 @@ body.waitlist-mode footer .bottom {
 
   <!-- Founders Section -->
   <section class="grid-layout founders-section" id="founders">
-    <div class="framed label" style="grid-column:1/-1;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Founders &amp; Leadership</h2></div>
+    <div class="framed label" style="grid-column:1/-1;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Founders</h2></div>
     
     <div class="founders-tab-nav" role="tablist" aria-label="Founder profiles">
       <button class="founder-tab-btn arcade metal active" id="tab-btn-raahil" role="tab" aria-selected="true" aria-controls="panel-raahil" onclick="switchFounderTab('raahil')">
@@ -1161,36 +1132,22 @@ body.waitlist-mode footer .bottom {
         <div class="founder-grid">
           <div class="founder-photo-wrap framed">
             <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-            <img crossorigin="anonymous" src="/images/Raahil_desai.png" alt="Raahil Desai - Co-Founder" class="founder-photo">
+            <img crossorigin="anonymous" src="/images/Raahil_desai.png" alt="Raahil Desai, co-founder and CTO" class="founder-photo">
             <div class="photo-overlay"></div>
             <span class="photo-tag">FOUNDER // 01</span>
           </div>
           <div class="founder-info">
             <div class="founder-header">
-              <span class="founder-role" data-ps>Co-Founder &amp; Engineering</span>
+              <span class="founder-role" data-ps>Co-founder &amp; CTO</span>
               <h3 class="founder-name f-h1" data-ps>Raahil Desai</h3>
               <div class="founder-badges">
-                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> NASA Space Apps finalist '25</span>
+                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> NASA Space Apps 2025 · top 45 of 9,000+ teams</span>
                 <span class="founder-badge" data-ps>Ahmedabad, India</span>
-                <span class="founder-badge" data-ps>Exalt Engineering Partner</span>
-              </div>
+                              </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Leading drawing intelligence architecture, vector extraction from legacy prints, and geometric solid generation with build123d &amp; OpenCASCADE. Partnered with discrete precision manufacturers to solve drawing redundancy at plant scale.</p>
+            <p class="founder-desc f-h4" data-ps>Raahil built and ran a software company to $7K MRR. Raahil and Shubh both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
             <div class="founder-footer">
-              <div class="founder-socials">
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Raahil on X (Twitter)" title="X / Twitter">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span>@raahildesai</span>
-                </a>
-                <a href="https://linkedin.com/in" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Raahil on LinkedIn" title="LinkedIn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Raahil on Instagram" title="Instagram">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                  <span>Instagram</span>
-                </a>
-              </div>
+              <div class="founder-socials"></div>
               <div class="founder-contact-direct">
                 <a href="mailto:founder@tryvertex.tech" class="direct-link"><span class="lbl">Direct channel:</span> <span class="val">founder@tryvertex.tech</span></a>
               </div>
@@ -1206,36 +1163,22 @@ body.waitlist-mode footer .bottom {
         <div class="founder-grid">
           <div class="founder-photo-wrap framed">
             <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-            <img crossorigin="anonymous" src="/images/Shubh_patel.png" alt="Shubh Patel - Co-Founder" class="founder-photo">
+            <img crossorigin="anonymous" src="/images/Shubh_patel.png" alt="Shubh Patel, co-founder and CEO" class="founder-photo">
             <div class="photo-overlay"></div>
             <span class="photo-tag">FOUNDER // 02</span>
           </div>
           <div class="founder-info">
             <div class="founder-header">
-              <span class="founder-role" data-ps>Co-Founder &amp; Engineering / GTM</span>
+              <span class="founder-role" data-ps>Co-founder &amp; CEO</span>
               <h3 class="founder-name f-h1" data-ps>Shubh Patel</h3>
               <div class="founder-badges">
-                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> ASME Y14.5 / ISO GPS Lead</span>
+                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> M.S. in AI</span>
                 <span class="founder-badge" data-ps>Atlanta, GA · USA</span>
-                <span class="founder-badge" data-ps>Manufacturing GTM</span>
-              </div>
+                              </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Leading ASME Y14.5 and ISO GPS engineering rule verification, customer architecture for mid-market discrete manufacturing, and North American factory pilot rollouts. Transforming fragmented technical archives into actionable CAD models.</p>
+            <p class="founder-desc f-h4" data-ps>Shubh holds an M.S. in AI and builds AI tools for business teams. Shubh and Raahil both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
             <div class="founder-footer">
-              <div class="founder-socials">
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Shubh on X (Twitter)" title="X / Twitter">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span>@shubhpatel</span>
-                </a>
-                <a href="https://linkedin.com/in" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Shubh on LinkedIn" title="LinkedIn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip arcade metal" aria-label="Shubh on Instagram" title="Instagram">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                  <span>Instagram</span>
-                </a>
-              </div>
+              <div class="founder-socials"></div>
               <div class="founder-contact-direct">
                 <a href="mailto:founder@tryvertex.tech" class="direct-link"><span class="lbl">Direct channel:</span> <span class="val">founder@tryvertex.tech</span></a>
               </div>
@@ -1251,10 +1194,10 @@ body.waitlist-mode footer .bottom {
     <img crossorigin="anonymous" class="ill ill-crt" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/d94f18d869361c2ab12b4130a94a07712675049f46a0c5a287f588d6faa9e62a.webp" alt="" aria-hidden="true">
     <div class="box framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <div class="lines with-diagonal-lines"></div>
-      <p class="tag" data-ps>Archive Diagnostic &amp; FLIP Pilot</p>
-      <h3 class="lead f-h1" data-ps>Deploy Drawing Intelligence on your factory archive.</h3>
-      <p class="desc f-h4" data-ps>Book a two-week paid archive diagnostic ($3,000–$5,000) or request early FLIP conversion access. We take your legacy prints and deliver duplicate reports, geometric clusters, and verified 3D STEP solids.</p>
-      <div class="mail f-h1" data-ps><a href="mailto:founder@tryvertex.tech"><span class="actionable">founder@tryvertex.tech</span></a></div>
+      <p class="tag" data-ps>Book a Demo</p>
+      <h3 class="lead f-h1" data-ps>Bring your hardest drawing.</h3>
+      <p class="desc f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live, then go through every dimension FLIP measured.</p>
+      <div class="mail f-h1" data-ps><a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo"><span class="actionable">founder@tryvertex.tech</span></a></div>
       <p class="byline f-p" data-ps>Raahil Desai (Ahmedabad) · Shubh Patel (Atlanta) · tryvertex.tech</p>
     </div>
   </div>
@@ -1265,24 +1208,23 @@ body.waitlist-mode footer .bottom {
 
   <div class="grid-layout fcard-wrap" id="waitlist" style="scroll-margin-top: 80px;">
     <div class="fcard framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="tag">FLIP Early Access &amp; Waitlist</p>
-      <h3 class="f-h2">Bring 2D legacy prints into 3D CAD.</h3>
-      <p class="sub f-h4">Send any engineering drawing (DWG, DXF, or PDF) and receive a verified 3D STEP solid with honest dimension verification.</p>
-      <form class="signup" novalidate action="mailto:founder@tryvertex.tech" method="GET">
-        <input type="email" name="email" placeholder="engineer@plant.com" aria-label="Email address" required autocomplete="email">
+      <p class="tag">Book a Demo</p>
+      <h3 class="f-h2">Bring your hardest drawing.</h3>
+      <p class="sub f-h4">A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="signup">
         <div class="threeui-page-button-stage threeui-page-button-stage--ember-keycap" data-mode="dark" data-variant="ember-keycap">
           <span class="threeui-page-button-ember-wrap">
-            <button class="threeui-page-button threeui-page-button--ember-keycap" type="submit">
+            <a class="threeui-page-button threeui-page-button--ember-keycap" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">
               <svg class="threeui-page-button__spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" /></svg>
-              <span class="lbl">Join Waitlist</span>
-              <span class="threeui-page-button__price">Early Access</span>
-            </button>
+              <span class="lbl">Book a demo</span>
+              <span class="threeui-page-button__price">30 min</span>
+            </a>
             <span class="threeui-page-button-ember-glow" aria-hidden="true"></span>
             <span class="threeui-page-button-ember-bloom" aria-hidden="true"></span>
           </span>
         </div>
-      </form>
-      <p class="fine">Zero data retention. Customer prints never train third-party models.</p>
+      </div>
+      <p class="fine">Or write to <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
     </div>
   </div>
 
@@ -1291,9 +1233,9 @@ body.waitlist-mode footer .bottom {
   </div>
 
   <div class="grid-layout bottom">
-    <div class="links f-h3"><a class="blink" href="#top">FLIP 2D→3D</a><a class="blink" href="#showcase">Standards</a><a class="blink" href="#work">Features</a><a class="blink" href="#services">Architecture</a><a class="blink" href="#founders">Founders</a><a class="blink" href="#people">Diagnostic</a><a class="blink" href="mailto:founder@tryvertex.tech">Contact</a></div>
+    <div class="links f-h3"><a class="blink" href="#top">FLIP 2D→3D</a><a class="blink" href="#showcase">Formats</a><a class="blink" href="#work">Features</a><a class="blink" href="#services">How It Works</a><a class="blink" href="#founders">Founders</a><a class="blink" href="#waitlist">Book a Demo</a><a class="blink" href="mailto:founder@tryvertex.tech">Contact</a></div>
     <div class="social"><a href="mailto:founder@tryvertex.tech" aria-label="Email" title="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a><a href="https://www.linkedin.com/company/tryvertextech/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.3 2.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM2.8 7.5h3v9.9h-3V7.5Zm5.1 0h2.87v1.36h.04c.4-.73 1.38-1.5 2.83-1.5 3.03 0 3.59 1.9 3.59 4.38v5.66h-3v-5.02c0-1.2-.02-2.74-1.7-2.74-1.7 0-1.96 1.3-1.96 2.65v5.11h-3V7.5Z"/></svg></a><a href="https://www.instagram.com/vertexailabs?stkn=MXRiZThjMDJha2MxMA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div>
-    <p class="copy f-p">© 2026 Vertex Technologies Inc. (tryvertex.tech) · Drawing Intelligence for Mid-Market Manufacturers</p>
+    <p class="copy f-p">© 2026 Vertex · tryvertex.tech</p>
   </div>
 </footer>
 </div>
@@ -2580,68 +2522,56 @@ if (window.ThreeUITerrainPlume && !window.__plume) {
   ██ ██   ██      ██   ██     ██     ██        ██ ██  
    ███    ██████  ██   ██     ██     ███████  ██   ██ 
 
-VERTEX :: DRAWING INTELLIGENCE FOR MID-MARKET MANUFACTURERS
-REVISION 10 · SYSTEM ACTIVE · ANY DRAWING IN -> CHECKED 3D STEP SOLID OUT
+VERTEX (TRYVERTEX.TECH) :: FLIP
+
+# 2D ENGINEERING DRAWING IN -&gt; CHECKED 3D CAD MODEL OUT
+# PLAIN-TEXT SUMMARY FOR ENGINEERS AND AGENTS.
 
 ── ABOUT ─────────────────────────────────────────────────────────
 NAME .......... VERTEX
-FIRST_PRODUCT . FLIP (DRAWING-TO-CHECKED-3D-STEP)
-FOUNDED ....... 2026
-FOUNDERS ...... RAAHIL DESAI (AHMEDABAD) &amp; SHUBH (ATLANTA)
+PRODUCT ....... FLIP (2D DRAWING -&gt; 3D CAD MODEL)
+FOUNDERS ...... SHUBH PATEL (CEO) &amp; RAAHIL DESAI (CTO)
 DOMAIN ........ TRYVERTEX.TECH
 CONTACT ....... FOUNDER@TRYVERTEX.TECH
-DESIGN_PARTNER  EXALT ENGINEERING (HT CLAMPS &amp; FORGED CONNECTORS)
-AREA_SERVED ... GLOBAL (JOB SHOPS, CONTRACT MANUFACTURERS, FABRICATORS)
-KNOWS_ABOUT ... 2D-TO-3D CAD, B-REP SOLIDS, ASME Y14.5, GD&amp;T VERIFICATION, GEOMETRIC RETRIEVAL, OPENCASCADE, BUILD123D, CAM TOOLING
+INPUTS ........ PDF, DWG, DXF, A SCAN OR A PHONE PHOTO
+OUTPUTS ....... STEP (ALSO STL, GLB)
+READS ......... ASME AND ISO DRAWINGS, TOLERANCES, GD&amp;T CALLOUTS;
+  CHINESE GB DRAWINGS TOO
 
-VERTEX BUILDS AI IN ENGINEERING. ITS FIRST PRODUCT IS FLIP: ANY ENGINEERING DRAWING IN — DWG, DXF, VECTOR PDF, SCANNED PRINTS, OR A PHONE PHOTO — AND A CHECKED 3D STEP SOLID OUT IN MINUTES.
+── HOW_FLIP_WORKS ────────────────────────────────────────────────
+* 01 // READ
+FLIP READS THE DRAWING: DIMENSIONS, TOLERANCES AND GD&amp;T CALLOUTS.
 
-THE MODEL AUTHORS; CODE GENERATES; CODE DECIDES. EVERY STATED DIMENSION IS MEASURED ON THE SOLID, EVERY GUESSED SIZE IS NAMED, AND AN HONEST VERDICT IS GIVEN BEFORE ANY METAL IS CUT OR SCRAPPED.
+* 02 // BUILD
+IT BUILDS THE 3D MODEL. TWO ENGINES: STANDARD, AND HIGH EFFORT
+  FOR COMPLEX DRAWINGS.
 
-── THE_FLIP_PIPELINE ─────────────────────────────────────────────
-* 01 // UNIVERSAL INPUT INGESTION
-ANY SHEET GOES WHOLE TO THE AGENT WITHOUT LOSS OF CONTEXT. NATIVE DWG, DXF, HIGH-RES VECTOR PDF, CRUMPLED SHOP SCANS, AND MOBILE PHONE PHOTOS.
-[NATIVE DWG/DXF] [VECTOR/RASTER PDF] [SHOP PRINTS] [PHONE CAPTURES]
+* 03 // MEASURE
+EVERY STATED DIMENSION IS MEASURED ON THE MODEL AND NUMBERED ON
+  THE DRAWING. CLICK ONE AND THE FACE IT WAS MEASURED ON LIGHTS UP.
 
-* 02 // HARNESS &amp; VERIFY (AGENT AUTHORS, KERNEL GENERATES)
-A CLAUDE AGENT READS THE FULL SHEET AND WRITES A BUILD123D SCRIPT. CODE EXECUTES OPENCASCADE TO GENERATE A SINGLE WATERTIGHT B-REP SOLID.
-[ZERO TRIANGLE MESHES] [EXACT B-REP SOLIDS] [STEP / CAD EXPORT]
+* 04 // VERDICT
+- VERIFIED
+- NEEDS REVIEW
+- NOT CHECKED
+EVERY SIZE FLIP HAD TO GUESS IS LISTED AND EDITABLE.
 
-* 03 // FOUR HONEST VERDICTS
-WE DO NOT HIDE FAILURES BEHIND DRAFTS OR REFUSAL THRESHOLDS. FLIP SHIPS AN HONEST VERDICT ON EVERY RUN:
-- VERIFIED ........ 0 FAILED DIMENSIONS; CONFIRMED AGAINST ANSWER KEY
-- NEEDS REVIEW .... NAMED DEFECTS IN PLAIN WORDS (E.G. 'R3 FILLET MISSING')
-- FAILED: NO MODEL  MULTI-BODY OCCURRENCE OR VIEW EXTRACTION CORRUPTION
-- FAILED: SERVICE .. PROVIDER TIMEOUT (USER NOT CHARGED)
+── ALSO ──────────────────────────────────────────────────────────
+- PHOTO AND TEXT TO CAD: ATTACH A PHOTO, SAY WHAT PART YOU NEED,
+  ANSWER A FEW SHORT QUESTIONS. THREADS, CLEARANCE HOLES AND
+  BEARINGS COME FROM STANDARD TABLES.
+- EDITS: CLICK A FACE AND DESCRIBE THE CHANGE IN PLAIN WORDS, OR
+  EDIT A SIZE DIRECTLY. EVERY VERSION IS KEPT.
 
-* 04 // THE 'WHAT FLIP GUESSED' LEDGER
-WHEREVER SIZES ARE UNSTATED (HEX DEPTH, UNNOTED RADII), FLIP NAMES EVERY CHOICE OPENLY IN A DEDICATED PANEL INSTEAD OF SILENTLY HALLUCINATING.
+── ACCURACY ──────────────────────────────────────────────────────
+- ON 10 DRAWINGS FLIP HAD NEVER SEEN, ITS MODELS MATCHED 91% OF
+  205 STATED DIMENSIONS.
+- IN A 41-MODEL AUDIT, FLIP NEVER MARKED A WRONG MODEL VERIFIED.
 
-── ENTERPRISE_SUITE ──────────────────────────────────────────────
-- FLIP 2D-&gt;3D — ON-DEMAND STEP SOLIDS FOR CAM PROGRAMMERS &amp; LEGACY PRINTS.
-- ARCHIVE SEARCH — GEOMETRIC RETRIEVAL ACROSS 10K+ DRAWINGS TO STOP RE-MANUFACTURING PARTS ALREADY SITTING IN BINS.
-- DETERMINISTIC REVIEW — BYTE-IDENTICAL ASME Y14.5 &amp; ISO GPS EVALUATION CHECKING TOLERANCES, DATUMS, AND TITLE BLOCKS WITH AUDITABLE PROVENANCE.
-- DRAWING &lt;-&gt; MODEL DIVERGENCE — PROJECTS 3D SOLIDS ONTO DRAWING LINEWORK TO CATCH FABRICATION DISCREPANCIES BEFORE PRODUCTION.
-- CHANGE IMPACT ANALYSIS — DETERMINES IF A CUSTOMER VARIANT FITS AN EXISTING DIE ENVELOPE OR REQUIRES LAKHS IN NEW TOOLING.
-
-── BENCHMARKS ────────────────────────────────────────────────────
-- STAR FIXTURE ........... 93-98% IoU MATCH AGAINST PROFESSIONAL SOLID
-- BRACKET PHONE PHOTO .... 16 OF 16 PLACED DIMENSIONS VERIFIED (IoU 0.948)
-- PUMP COVER ............. 10 OF 10 STATED SIZES DETERMINISTICALLY MATCHED
-- DETERMINISM ............ BIT-IDENTICAL B-REP GEOMETRY CACHED ON SHA256
-
-── CONTACT_&amp;_ACCESS ──────────────────────────────────────────────
-FOUNDERS ...... RAAHIL DESAI &amp; SHUBH PATEL
-EMAIL ......... FOUNDER@TRYVERTEX.TECH
-WEB ........... TRYVERTEX.TECH
-FLIP_ACCESS ... SUBSCRIPTION WITH CONVERSION ALLOWANCE
-ARCHIVE_PILOT . TWO-WEEK PAID AUDIT FOR MID-MARKET PLANTS ($3K-5K)
-
-── FOR_AGENTS ────────────────────────────────────────────────────
-SPEC .......... /SPEC.MD
-ARCHITECTURE .. /HARNESS-AND-VERIFY.MD
-BENCHMARKS .... /BENCHMARKS.MD
-INDEX ......... /INDEX.MD</pre>
+── DEMO ──────────────────────────────────────────────────────────
+BOOK .......... FOUNDER@TRYVERTEX.TECH
+FORMAT ........ 30 MINUTES. BRING YOUR HARDEST DRAWING;
+  WE CONVERT IT LIVE.</pre>
 </div>
 
 <canvas id="vhs-overlay" aria-hidden="true"></canvas>
@@ -3044,7 +2974,7 @@ const backboardTex = canvasTex(1024, 768, (g, w, h) => {
   g.strokeStyle = '#e0e0e0'; g.lineWidth = 12; g.strokeRect(384, 368, 256, 200);
 });
 const tickerSrc = document.createElement('canvas'); tickerSrc.width = 4096; tickerSrc.height = 64;
-{ const g = tickerSrc.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 4096, 64); g.font = '700 46px "Geist Mono", monospace'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('VERTEX   ///   DRAWING INTELLIGENCE   ///   FLIP: ANY DRAWING TO 3D STEP   ///   HARNESS & VERIFY   ///   TRYVERTEX.TECH   ///   ', 0, 34); }
+{ const g = tickerSrc.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 4096, 64); g.font = '700 46px "Geist Mono", monospace'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('VERTEX   ///   FLIP: 2D DRAWINGS IN, CHECKED 3D CAD OUT   ///   EVERY STATED DIMENSION MEASURED   ///   TRYVERTEX.TECH   ///     ', 0, 34); }
 const tickerTex = canvasTex(1024, 64, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); }, { nearest: true, repeat: [1, 1] });
 const tickerMask = document.createElement('canvas'); tickerMask.width = 1024; tickerMask.height = 64;
 { const g = tickerMask.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 64); g.fillStyle = '#fff'; for (let y = 4; y < 64; y += 8) for (let x = 4; x < 1024; x += 8) { g.beginPath(); g.arc(x, y, 3, 0, Math.PI * 2); g.fill(); } }
@@ -3084,8 +3014,8 @@ const sideArtTex = canvasTex(1024, 2048, (g, w, h) => {
   // vertical brand text along the back edge (drawn in canvas space; text reads bottom-to-top)
   g.save(); g.translate(150, h * 0.62); g.rotate(-Math.PI / 2);
   g.font = '700 190px "Geist", Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
-  g.fillStyle = '#ffffff'; g.fillText('SUBLEVEL', 0, 0);
-  g.font = '700 74px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('D E F E N D E R', 0, 150);
+  g.fillStyle = '#ffffff'; g.fillText('VERTEX', 0, 0);
+  g.font = '700 74px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('F L I P', 0, 150);
   g.restore();
   g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 2);
 });
@@ -3095,7 +3025,7 @@ const bezelTex = canvasTex(1024, 768, (g, w, h) => {
   speckle(g, w, h, 20000, ['#101010', '#060606'], 1.6);
   g.strokeStyle = '#ff4d00'; g.lineWidth = 6; g.strokeRect(70, 78, w - 140, h - 156);
   g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 2; g.strokeRect(58, 66, w - 116, h - 132);
-  g.font = '700 44px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ff4d00'; g.fillText('SUBLEVEL DEFENDER', w / 2, 40);
+  g.font = '700 44px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX  ·  FLIP', w / 2, 40);
   g.font = '600 26px "Geist Mono", monospace'; g.fillStyle = '#e6e6e6'; g.fillText('◀ ▶ MOVE      ● FIRE      1 PLAYER      ESC LEAVE', w / 2, h - 40);
   g.fillStyle = '#050505'; g.fillRect(76, 84, w - 152, h - 168);
 });
@@ -3106,7 +3036,7 @@ const panelTex = canvasTex(1024, 320, (g, w, h) => {
   for (let i = 0; i < 6; i++) { g.beginPath(); for (let x = 0; x <= w; x += 8) { const y = h * 0.5 + Math.sin(x * 0.012 + i * 0.8) * (40 + i * 12); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); }
   g.font = '700 30px "Geist Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e6e6e6';
   g.fillText('MOVE', 190, h - 40); g.fillText('FIRE', 640, h - 40);
-  g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('SUBLEVEL', 370, 28); g.fillStyle = '#e6e6e6'; g.fillText('1 PLAYER', 940, 28);
+  g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX', 370, 28); g.fillStyle = '#e6e6e6'; g.fillText('1 PLAYER', 940, 28);
   g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; g.strokeRect(20, 20, w - 40, h - 40);
 });
 const coinTex = canvasTex(256, 128, (g, w, h) => {
@@ -3237,7 +3167,7 @@ const wallR = plane(24, 8, matWallR, 13.6, 3.8, -1); wallR.rotation.y = -Math.PI
     else if (kind === 'can') { cyl(0.07, 0.07, 0.28, canMat, cx, cy + 0.16, cz); }
     else { rbox(0.34, 0.34, 0.24, 0.03, darkMat, cx, cy + 0.19, cz); }
   }
-  const bannerTex = canvasTex(256, 1536, (g, w, h) => { g.fillStyle = '#0f0f0f'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2); g.font = '700 150px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('SUBLEVEL', 0, 0); g.restore(); g.fillStyle = '#ff4d00'; g.fillRect(20, 40, w - 40, 6); g.fillRect(20, h - 46, w - 40, 6); });
+  const bannerTex = canvasTex(256, 1536, (g, w, h) => { g.fillStyle = '#0f0f0f'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2); g.font = '700 150px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('VERTEX', 0, 0); g.restore(); g.fillStyle = '#ff4d00'; g.fillRect(20, 40, w - 40, 6); g.fillRect(20, h - 46, w - 40, 6); });
   const banner = plane(0.4, 2.4, std({ map: bannerTex, roughness: 0.6 }), -4.05, 6.1, z - depth + 0.12); banner.rotation.y = 0.04;
 })();
 
@@ -3726,7 +3656,7 @@ const pendants = [], pendantHit = [];
 const plasticTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); speckle(g, w, h, 40000, ['#e9e9e9', '#f4f4f4', '#dcdcdc', '#ffffff'], 1.5); g.fillStyle = 'rgba(0,0,0,0.035)'; for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1); }, { repeat: [2, 2] });
 const grilleTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 12) { g.fillStyle = '#050505'; g.fillRect(0, y, w, 6); g.fillStyle = '#2a2a2a'; g.fillRect(0, y + 6, w, 1); } }, { repeat: [1, 1] });
 const ventTex = grilleTex.clone(); ventTex.repeat.set(3, 1); ventTex.wrapS = ventTex.wrapT = THREE.RepeatWrapping; ventTex.needsUpdate = true;
-const brandTex = canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 58px "Geist"'; g.fillStyle = '#d8d8d8'; g.fillText('SBLVL', 18, 50); g.font = '600 24px "Geist Mono"'; g.fillStyle = '#9a9a9a'; g.fillText('VISION · COLOR 14"', 20, 100); g.fillStyle = '#ff4d00'; g.fillRect(232, 30, 44, 40); g.fillStyle = '#000'; g.font = '700 30px "Geist"'; g.fillText('S', 244, 51); });
+const brandTex = canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 58px "Geist"'; g.fillStyle = '#d8d8d8'; g.fillText('VRTX', 18, 50); g.font = '600 24px "Geist Mono"'; g.fillStyle = '#9a9a9a'; g.fillText('VISION · COLOR 14"', 20, 100); g.fillStyle = '#ff4d00'; g.fillRect(232, 30, 44, 40); g.fillStyle = '#000'; g.font = '700 30px "Geist"'; g.fillText('S', 244, 51); });
 const dialTex = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#cfcfcf'; g.lineWidth = 3; g.beginPath(); g.arc(128, 128, 118, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#e6e6e6'; g.font = '700 22px "Geist Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + k / 12 * Math.PI * 2; g.fillText(String(k + 2), 128 + Math.cos(a) * 96, 128 + Math.sin(a) * 96); g.fillRect(128 + Math.cos(a) * 116 - 2, 128 + Math.sin(a) * 116 - 2, 4, 4); } });
 const crtStyles = {
   wood: { body: std({ map: woodTex, color: 0x9c7150, roughness: 0.6 }), bezel: std({ color: 0xa89c86, roughness: 0.6 }), panel: std({ color: 0x9d9280, roughness: 0.6 }) },
@@ -3784,71 +3714,26 @@ function makeCRT(g, w, h, d, style, ctex, i) {
   return { body, bezel, screen, snow, glass, screenX: sx, screenY: sy };
 }
 
-/* ================= CRT portfolio: seven sites / demos drawn on canvases ================= */
+/* ================= CRT screens: seven FLIP facts drawn on canvases ================= */
+function flipScreen(n, title, line) { return function (g, w, h, t) {
+  g.fillStyle = '#070707'; g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(255,77,0,0.10)'; g.lineWidth = 1;
+  for (let x = 0; x <= w; x += 32) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, h); g.stroke(); }
+  for (let y = 0; y <= h; y += 32) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(w, y + 0.5); g.stroke(); }
+  g.textBaseline = 'top'; g.textAlign = 'left';
+  g.fillStyle = '#ff4d00'; g.font = '700 16px "Geist Mono", monospace'; g.fillText('FLIP // ' + n, 32, 32);
+  g.fillStyle = '#e6e6e6'; g.font = '700 56px "Geist", Arial, sans-serif'; title.split('\n').forEach((s, i) => g.fillText(s, 32, 150 + i * 66));
+  g.fillStyle = '#9a9a9a'; g.font = '700 17px "Geist Mono", monospace'; g.fillText(line, 32, 400);
+  if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#ff4d00'; g.fillRect(32 + g.measureText(line).width + 8, 400, 10, 18); }
+}; }
 const PORTFOLIO = [
-  { title: 'Halide Launch', kind: 'Website · Event', desc: 'Real-time summit site with live schedule and ticket drop.', draw(g, w, h, t) {
-    g.fillStyle = '#070707'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#e6e6e6'; g.font = '700 14px "Geist"'; g.textBaseline = 'top'; g.textAlign = 'left'; g.fillText('halide', 24, 18); g.font = '600 11px "Geist"'; g.fillStyle = '#9a9a9a'; ['Schedule', 'Speakers', 'Tickets', 'Venue'].forEach((s, i) => g.fillText(s, 300 + i * 74, 20)); g.fillStyle = '#ff4d00'; g.fillRect(24, 40, w - 48, 1);
-    g.fillStyle = '#e6e6e6'; g.font = '700 74px "Geist"'; g.fillText('LAUNCH', 22, 62); g.fillText("'26", 22, 134); g.fillStyle = '#ff4d00'; g.font = '600 13px "Geist Mono"'; g.fillText('SEP 24 — SAN FRANCISCO', 24, 220);
-    const rows = ['09:00  KEYNOTE — THE NEXT RUNTIME', '10:30  WORKSHOP — EDGE FIRST', '13:00  PANEL — SHIPPING AT SCALE', '15:00  DEMO — LIVE BUILDS', '17:30  PARTY — PIER 27', '19:00  AFTERGLOW'];
-    const off = (t * 22) % 30; g.save(); g.beginPath(); g.rect(24, 250, w - 48, 200); g.clip();
-    rows.forEach((r, i) => { const y = 256 + i * 30 - off; g.fillStyle = i % 2 ? '#0f0f0f' : '#141414'; g.fillRect(24, y, w - 48, 26); g.fillStyle = '#e6e6e6'; g.font = '600 12px "Geist Mono"'; g.fillText(r, 34, y + 7); g.fillStyle = '#ff4d00'; g.fillText('LIVE', w - 76, y + 7); });
-    g.restore();
-    const cx = 420 + Math.sin(t * 0.7) * 120, cy = 150 + Math.cos(t * 0.9) * 40; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 12, cy + 10); g.lineTo(cx + 5, cy + 11); g.lineTo(cx + 2, cy + 18); g.closePath(); g.fill();
-  } },
-  { title: 'Lumenary', kind: 'Website · Product launch', desc: 'Story-driven launch site for a first hardware release.', draw(g, w, h, t) {
-    const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#f6f0e8'); gr.addColorStop(1, '#e2d8cc'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 18; for (let x = -200; x < w + 200; x += 70) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 240, 0); g.stroke(); }
-    g.fillStyle = '#141414'; g.font = '600 12px "Geist"'; g.textBaseline = 'top'; g.textAlign = 'left'; g.fillText('lumenary', 24, 18); g.fillStyle = '#777'; ['Product', 'Story', 'Order'].forEach((s, i) => g.fillText(s, 450 + i * 58, 18));
-    g.save(); g.shadowColor = 'rgba(0,0,0,0.35)'; g.shadowBlur = 30; g.shadowOffsetY = 18; g.fillStyle = '#141414'; g.beginPath(); g.roundRect(70, 120, 250, 170, 22); g.fill(); g.restore();
-    g.fillStyle = '#f0e9df'; g.beginPath(); g.roundRect(90, 140, 210, 130, 14); g.fill(); g.fillStyle = '#141414'; g.font = '700 22px "Geist"'; g.fillText('lumenary', 106, 152); g.font = '500 11px "Geist"'; g.fillText('one light. no apps.', 106, 182);
-    g.fillStyle = '#141414'; g.font = '700 44px "Geist"'; g.fillText('Daylight,', 350, 130); g.fillText('on demand.', 350, 176); g.font = '500 13px "Geist"'; g.fillStyle = '#444'; g.fillText('Ships this spring. Reserve yours.', 350, 240);
-    g.fillStyle = '#141414'; g.beginPath(); g.roundRect(350, 270, 130, 36, 18); g.fill(); g.fillStyle = '#fff'; g.font = '600 12px "Geist"'; g.fillText('Reserve — $299', 366, 281);
-    const sx = ((t * 0.12) % 1.5 - 0.25) * w; const sg = g.createLinearGradient(sx - 120, 0, sx + 120, 0); sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,255,255,0.45)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(0, 0, w, h);
-  } },
-  { title: 'Kestrel Studios', kind: 'Website · Lookbook', desc: 'A seasonal lookbook turned into a browsable world.', draw(g, w, h, t) {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#6fa8e6'); gr.addColorStop(0.6, '#a9cdf2'); gr.addColorStop(1, '#dbe9f7'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    const cloud = (x, y, r) => { for (let k = 0; k < 5; k++) { const rg = g.createRadialGradient(x + k * r * 0.5, y + (k % 2) * r * 0.2, 0, x + k * r * 0.5, y, r); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.5, 'rgba(255,255,255,0.9)'); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 4, r * 2); } };
-    cloud(60 + Math.sin(t * 0.2) * 30, 140, 60); cloud(330 + Math.cos(t * 0.15) * 40, 90, 50); cloud(480 + Math.sin(t * 0.25) * 25, 330, 70);
-    g.fillStyle = '#fff'; g.strokeStyle = '#1a2b4a'; g.lineWidth = 5; g.lineJoin = 'round'; g.font = '700 84px "Geist"'; g.textBaseline = 'top'; g.textAlign = 'left'; g.strokeText('KESTREL', 40, 170); g.fillText('KESTREL', 40, 170);
-    g.font = '600 12px "Geist"'; g.fillStyle = '#1a2b4a'; g.fillText('SS26 LOOKBOOK — SCROLL TO EXPLORE', 44, 262);
-    for (let i = 0; i < 5; i++) { const x = 40 + i * 116 - ((t * 30) % 116); g.fillStyle = ['#e36a3f', '#1a2b4a', '#f2c94c', '#8ab4d8', '#f0f0f0'][i]; g.fillRect(x, 300, 100, 140); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x, 410, 100, 30); g.fillStyle = '#fff'; g.font = '600 10px "Geist Mono"'; g.fillText('LOOK 0' + (i + 1), x + 8, 420); }
-  } },
-  { title: 'Shop Moonrake', kind: 'Storefront', desc: 'A creator storefront that feels like the videos.', draw(g, w, h, t) {
-    g.fillStyle = '#ff8fc4'; g.fillRect(0, 0, w, h);
-    g.save(); g.translate(w / 2, h / 2); g.rotate(t * 0.15); for (let i = 0; i < 24; i++) { g.fillStyle = i % 2 ? '#ff5fae' : '#ffb1d6'; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 700, i * Math.PI / 12, (i + 1) * Math.PI / 12); g.closePath(); g.fill(); } g.restore();
-    g.font = '700 82px "Geist"'; g.textBaseline = 'top'; g.textAlign = 'center'; g.lineJoin = 'round'; g.strokeStyle = '#1a1a1a'; g.lineWidth = 8; g.strokeText('Moonrake', w / 2, 60); g.fillStyle = '#ffe45c'; g.fillText('Moonrake', w / 2, 60);
-    g.fillStyle = '#7a4bff'; g.fillRect(200, 40, 90, 32); g.fillStyle = '#fff'; g.font = '700 18px "Geist"'; g.fillText('SHOP', 245, 46);
-    for (let i = 0; i < 4; i++) { const x = 60 + i * 135, y = 200 + Math.sin(t * 2 + i) * 6; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(x, y, 115, 150, 12); g.fill(); g.fillStyle = ['#ffe45c', '#1a1a1a', '#7a4bff', '#ff5fae'][i]; g.beginPath(); g.roundRect(x + 14, y + 14, 87, 80, 8); g.fill(); g.fillStyle = '#1a1a1a'; g.font = '700 12px "Geist"'; g.textAlign = 'left'; g.fillText(['HOODIE', 'TEE', 'CAP', 'DROP 04'][i], x + 14, y + 106); g.font = '600 11px "Geist"'; g.fillText('$' + [64, 32, 28, 89][i], x + 14, y + 124); g.textAlign = 'center'; }
-    g.fillStyle = '#1a1a1a'; g.font = '700 13px "Geist Mono"'; g.fillText('NEW DROP IN ' + String(59 - Math.floor(t) % 60).padStart(2, '0') + ':' + String(59 - Math.floor(t * 7) % 60).padStart(2, '0'), w / 2, 400);
-  } },
-  { title: 'Northwind Labs', kind: 'Product UI · Dashboard', desc: 'Operations console for a logistics platform.', draw(g, w, h, t) {
-    g.fillStyle = '#0b0d12'; g.fillRect(0, 0, w, h); g.fillStyle = '#10131a'; g.fillRect(0, 0, 150, h);
-    g.textBaseline = 'top'; g.textAlign = 'left'; g.fillStyle = '#e6e6e6'; g.font = '700 13px "Geist"'; g.fillText('northwind', 18, 18);
-    ['Overview', 'Fleet', 'Routes', 'Alerts', 'Billing'].forEach((m, i) => { g.fillStyle = i === 1 ? '#1d2230' : 'transparent'; g.fillRect(10, 56 + i * 30, 130, 26); g.fillStyle = i === 1 ? '#fff' : '#8a8f9c'; g.font = '500 12px "Geist"'; g.fillText(m, 20, 62 + i * 30); });
-    const card = (x, y, cw, ch, label, val, col) => { g.fillStyle = '#12161f'; g.beginPath(); g.roundRect(x, y, cw, ch, 8); g.fill(); g.fillStyle = '#8a8f9c'; g.font = '500 11px "Geist"'; g.fillText(label, x + 14, y + 12); g.fillStyle = col; g.font = '700 24px "Geist"'; g.fillText(val, x + 14, y + 30); };
-    card(170, 20, 140, 70, 'Active vehicles', String(412 + Math.floor(Math.sin(t) * 6)), '#e6e6e6'); card(322, 20, 140, 70, 'On-time', (96.2 + Math.sin(t * 0.5) * 0.4).toFixed(1) + '%', '#5ee0a0'); card(474, 20, 140, 70, 'Alerts', String(3 + (Math.floor(t / 4) % 3)), '#ff4d00');
-    g.fillStyle = '#12161f'; g.beginPath(); g.roundRect(170, 106, 444, 200, 8); g.fill(); g.fillStyle = '#8a9f9c'; g.font = '500 11px "Geist"'; g.fillText('Deliveries per hour', 184, 118);
-    g.strokeStyle = '#2a3040'; g.lineWidth = 1; for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(184, 150 + i * 36); g.lineTo(600, 150 + i * 36); g.stroke(); }
-    g.strokeStyle = '#5ee0a0'; g.lineWidth = 2; g.beginPath(); for (let i = 0; i <= 40; i++) { const x = 184 + i * 10.4, y = 230 - (Math.sin(i * 0.4 + t) * 0.5 + 0.5) * 60 - Math.sin(i * 0.13 + t * 0.3) * 20; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke();
-    g.strokeStyle = '#ff4d00'; g.beginPath(); for (let i = 0; i <= 40; i++) { const x = 184 + i * 10.4, y = 250 - (Math.cos(i * 0.3 + t * 1.3) * 0.5 + 0.5) * 40; if (i === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke();
-    for (let i = 0; i < 12; i++) { const bh = 30 + (Math.sin(i * 1.7 + t * 0.8) * 0.5 + 0.5) * 90; g.fillStyle = i === 7 ? '#ff4d00' : '#2f6df6'; g.fillRect(184 + i * 36, 440 - bh, 24, bh); }
-    g.fillStyle = '#8a8f9c'; g.font = '500 11px "Geist"'; g.fillText('Load by hub', 184, 318);
-  } },
-  { title: 'Sublevel Defender', kind: 'Lab · Game', desc: 'The lobby arcade game. Click the cabinet to play.', draw(g, w, h, t) {
-    g.fillStyle = '#12050a'; g.fillRect(0, 0, w, h); const cx = 320, cy = 200;
-    g.strokeStyle = '#ff4a10'; g.lineWidth = 3; for (let i = 0; i < 8; i++) { const k = ((t * 0.5 + i / 8) % 1); const s = Math.pow(k, 2.2); g.globalAlpha = 0.2 + s * 0.8; g.strokeRect(cx - (20 + s * 700) / 2, cy - (14 + s * 520) / 2, 20 + s * 700, 14 + s * 520); } g.globalAlpha = 1;
-    g.textAlign = 'center'; g.textBaseline = 'top'; g.fillStyle = '#ff4d00'; g.font = '700 54px "Geist"'; g.fillText('SUBLEVEL', cx, 110); g.fillText('DEFENDER', cx, 166);
-    g.fillStyle = '#ffb090'; g.font = '700 16px "Geist Mono"'; if (Math.floor(t * 2) % 2 === 0) g.fillText('PLAYABLE ON THE CABINET', cx, 300);
-    for (let i = 0; i < 6; i++) { const ex = 80 + i * 96 + Math.sin(t * 2 + i) * 20, ey = 380 + Math.cos(t * 1.5 + i) * 10; g.fillStyle = '#ff4d00'; g.fillRect(ex, ey, 26, 26); g.fillStyle = '#12050a'; g.fillRect(ex + 6, ey + 8, 4, 6); g.fillRect(ex + 16, ey + 8, 4, 6); }
-  } },
-  { title: 'Cobaltine', kind: 'Brand identity', desc: 'Visual identity and motion system for a data company.', draw(g, w, h, t) {
-    g.fillStyle = '#1230d0'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.18)'; g.lineWidth = 1; for (let x = 0; x < w; x += 40) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); } for (let y = 0; y < h; y += 40) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-    g.save(); g.translate(200, 230); g.rotate(t * 0.3); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -120); g.lineTo(104, 60); g.lineTo(-104, 60); g.closePath(); g.fill(); g.fillStyle = '#1230d0'; g.beginPath(); g.arc(0, 0, 40, 0, Math.PI * 2); g.fill(); g.restore();
-    g.fillStyle = '#fff'; g.textBaseline = 'top'; g.textAlign = 'left'; g.font = '700 64px "Geist"'; g.fillText('Cobaltine', 330, 150); g.font = '500 14px "Geist"'; g.fillText('DATA, MADE LEGIBLE.', 334, 222);
-    const off = (t * 60) % 400; g.font = '700 22px "Geist Mono"'; for (let i = -1; i < 3; i++) g.fillText('COBALTINE — IDENTITY 2026 —', i * 400 - off, 430);
-  } },
+  { title: 'Drawing to 3D', kind: 'FLIP', desc: 'A 2D engineering drawing in (PDF, DWG, DXF, a scan or a phone photo), a 3D CAD model out in STEP.', draw: flipScreen('01', 'Drawing\nto 3D', 'PDF · DWG · DXF → STEP') },
+  { title: 'Every dimension checked', kind: 'FLIP', desc: 'Every stated dimension is measured on the model. Click a number on the drawing and its face lights up.', draw: flipScreen('02', 'Every dimension\nchecked', 'MEASURED ON THE MODEL') },
+  { title: 'Three verdicts', kind: 'FLIP', desc: 'Verified, Needs review, or Not checked.', draw: flipScreen('03', 'Verified', 'NEEDS REVIEW · NOT CHECKED') },
+  { title: 'What FLIP guessed', kind: 'FLIP', desc: 'Every size FLIP had to guess is listed and editable.', draw: flipScreen('04', 'What FLIP\nguessed', 'LISTED · EDITABLE') },
+  { title: 'Photo and text to CAD', kind: 'FLIP', desc: 'Attach a photo, say what part you need, answer a few short questions, and FLIP builds it.', draw: flipScreen('05', 'Photo + text\nto CAD', 'THREADS · HOLES · BEARINGS') },
+  { title: 'Click-a-face edits', kind: 'FLIP', desc: 'Click a face and describe the change in plain words, or edit a size directly. Every version is kept.', draw: flipScreen('06', 'Click a face.\nSay the change.', 'EVERY VERSION KEPT') },
+  { title: 'Two engines', kind: 'FLIP', desc: 'Standard, and High effort for complex drawings.', draw: flipScreen('07', 'Two engines', 'STANDARD · HIGH EFFORT') },
 ];
 
 /* ---------- neon sign, TVs, scribble ---------- */
@@ -3981,9 +3866,9 @@ function gameDraw(t) {
     g.globalAlpha = 0.9; g.beginPath();
     for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]]) { g.moveTo(cx, cy); g.lineTo(cx + dx * 320, cy + dy * 240); }
     g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = '#ff4d00'; g.font = '700 54px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.font = '700 46px "Geist", Arial, sans-serif'; g.fillText('SUBLEVEL', cx, 118); g.fillText('DEFENDER', cx, 166);
-    if (Math.floor(t * 2) % 2 === 0) { g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('INSERT COIN  ·  CLICK TO PLAY', cx, 300); }
-    g.font = '700 14px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('HI-SCORE ' + String(game.best).padStart(5, '0'), cx, 340);
+    g.fillStyle = '#ff4d00'; g.font = '700 54px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.font = '700 46px "Geist", Arial, sans-serif'; g.fillText('VERTEX', cx, 118); g.fillText('F L I P', cx, 166);
+    if (Math.floor(t * 2) % 2 === 0) { g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('2D DRAWING  →  3D CAD', cx, 300); }
+    g.font = '700 14px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('TRYVERTEX.TECH', cx, 340);
   } else {
     g.fillStyle = '#ff6a2a'; g.fillText('SCORE ' + String(game.score).padStart(5, '0'), 16, 12);
     g.textAlign = 'right'; g.fillText('LIVES ' + '♥'.repeat(Math.max(0, game.lives)), GW - 16, 12); g.textAlign = 'left';
@@ -3996,7 +3881,7 @@ function gameDraw(t) {
     for (const p of game.parts) { g.fillStyle = `rgba(255,120,60,${p.l * 2})`; g.fillRect(p.x, p.y, 4, 4); }
     g.strokeStyle = 'rgba(255,77,0,0.5)'; g.beginPath(); g.moveTo(0, GH - 24); g.lineTo(GW, GH - 24); g.stroke();
     g.textAlign = 'center';
-    if (!game.running && !game.over) { g.font = '900 40px "Geist", Arial, sans-serif'; g.fillStyle = '#ff4d00'; g.fillText('SUBLEVEL DEFENDER', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; if (Math.floor(t * 2) % 2 === 0) g.fillText('PRESS SPACE TO START', 256, 200); g.font = '700 13px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('← →  MOVE     SPACE  FIRE     ESC  LEAVE', 256, 240); }
+    if (!game.running && !game.over) { g.font = '900 40px "Geist", Arial, sans-serif'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; if (Math.floor(t * 2) % 2 === 0) g.fillText('PRESS SPACE TO START', 256, 200); g.font = '700 13px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('← →  MOVE     SPACE  FIRE     ESC  LEAVE', 256, 240); }
     if (game.over) { g.font = '900 44px "Geist", Arial, sans-serif'; g.fillStyle = '#ff4d00'; g.fillText('GAME OVER', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('SCORE ' + game.score + '   BEST ' + game.best, 256, 190); if (Math.floor(t * 2) % 2 === 0) g.fillText('SPACE TO RESTART', 256, 230); }
   }
   // scanlines + vignette
@@ -4019,7 +3904,7 @@ function targets() {
   if (state.mode === 'tv') return tvCam();
   return [tmpA.set(camBase.x + mouse.x * 0.38, camBase.y - mouse.y * 0.14, camBase.z), tmpB.set(camLook.x + mouse.x * 0.12, camLook.y - mouse.y * 0.05, camLook.z)];
 }
-const HINTS = { home: 'Click the arcade to play &nbsp;·&nbsp; the hoop to shoot &nbsp;·&nbsp; a CRT to browse the work', arcade: '← → move &nbsp;·&nbsp; SPACE fire &nbsp;·&nbsp; ESC leave', hoop: 'Drag up on the ball to shoot &nbsp;·&nbsp; ESC leave', tv: '← → browse the screens &nbsp;·&nbsp; click another CRT &nbsp;·&nbsp; ESC leave' };
+const HINTS = { home: 'Click a CRT to see what FLIP does', arcade: '← → move &nbsp;·&nbsp; SPACE fire &nbsp;·&nbsp; ESC leave', hoop: 'Drag up on the ball to shoot &nbsp;·&nbsp; ESC leave', tv: '← → browse the screens &nbsp;·&nbsp; click another CRT &nbsp;·&nbsp; ESC leave' };
 const tvcap = document.getElementById('tvcap');
 function showTV(i) {
   state.tvIndex = (i + TV.length) % TV.length; const site = TV[state.tvIndex].site;
@@ -4050,8 +3935,6 @@ const ndc = new THREE.Vector2();
 function pick(e) {
   const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  if (ray.intersectObjects(arcadeHit, false).length) return 'arcade';
-  if (ray.intersectObjects(hoopHit, false).length) return 'hoop';
   const tvI = ray.intersectObjects(tvHit, false); if (tvI.length) { state.pickTV = tvI[0].object.userData.tv; return 'tv'; }
   return null;
 }
@@ -5688,7 +5571,7 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
 <script>
 (function () {
   const term = document.getElementById('termstatus'), txt = term.querySelector('.txt');
-  const STATUS = ['online', 'DWG → STEP', 'kernel active', 'awaiting drawing', '16/16 verified', 'b-rep solid', 'online'];
+  const STATUS = ['online', 'DWG → STEP', 'PDF → STEP', 'scan → STEP', 'measuring', 'online'];
   let si = 0, typing = null;
   function type(str) { clearInterval(typing); let k = 0; typing = setInterval(() => { txt.textContent = str.slice(0, ++k); if (k >= str.length) clearInterval(typing); }, 28); }
   setInterval(() => { if (!document.body.classList.contains('machine')) { si = (si + 1) % STATUS.length; type(STATUS[si]); } }, 4200);
@@ -5700,92 +5583,58 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
     ["  ██ ██   ██      ██   ██     ██     ██        ██ ██  ", "p"],
     ["   ███    ██████  ██   ██     ██     ███████  ██   ██ ", "p"],
     ["", "p"],
-    ["/FLIP  /ARCHIVE  /VERIFY  /DIVERGENCE  /CHANGE_IMPACT  /BENCHMARKS  /ACCESS", "a"],
+    ["/FLIP  /HOW_IT_WORKS  /ACCURACY  /DEMO", "a"],
     ["", "p"],
-    ["VERTEX (TRYVERTEX.TECH) :: DRAWING INTELLIGENCE ENGINE", "p"],
+    ["VERTEX (TRYVERTEX.TECH) :: FLIP", "p"],
     ["", "p"],
-    ["# REVISION 10 · SYSTEM ACTIVE · ANY DRAWING IN -> CHECKED 3D STEP OUT", "d"],
-    ["# PLAIN-TEXT SPEC & CAPABILITY MATRIX FOR ENGINEERS, AGENTS, AND PLANTS.", "d"],
+    ["# 2D ENGINEERING DRAWING IN -> CHECKED 3D CAD MODEL OUT", "d"],
+    ["# PLAIN-TEXT SUMMARY FOR ENGINEERS AND AGENTS.", "d"],
     ["", "p"],
     ["── ABOUT ─────────────────────────────────────────────────────────", "d"],
     ["NAME .......... VERTEX", "p"],
-    ["FIRST_PRODUCT . FLIP (DRAWING-TO-CHECKED-3D-STEP)", "p"],
-    ["FOUNDED ....... 2026", "p"],
-    ["FOUNDERS ...... RAAHIL DESAI (AHMEDABAD) & SHUBH (ATLANTA)", "p"],
+    ["PRODUCT ....... FLIP (2D DRAWING -> 3D CAD MODEL)", "p"],
+    ["FOUNDERS ...... SHUBH PATEL (CEO) & RAAHIL DESAI (CTO)", "p"],
     ["DOMAIN ........ TRYVERTEX.TECH", "p"],
     ["CONTACT ....... FOUNDER@TRYVERTEX.TECH", "p"],
-    ["DESIGN_PARTNER  EXALT ENGINEERING (HT CLAMPS & FORGED CONNECTORS)", "p"],
-    ["AREA_SERVED ... GLOBAL (JOB SHOPS, CONTRACT MANUFACTURERS, FABRICATORS)", "p"],
-    ["KNOWS_ABOUT ... 2D-TO-3D CAD, B-REP SOLIDS, ASME Y14.5, GD&T VERIFICATION,", "p"],
-    ["  GEOMETRIC RETRIEVAL, OPENCASCADE, BUILD123D, CAM TOOLING, DIES", "p"],
+    ["INPUTS ........ PDF, DWG, DXF, A SCAN OR A PHONE PHOTO", "p"],
+    ["OUTPUTS ....... STEP (ALSO STL, GLB)", "p"],
+    ["READS ......... ASME AND ISO DRAWINGS, TOLERANCES, GD&T CALLOUTS;", "p"],
+    ["  CHINESE GB DRAWINGS TOO", "p"],
     ["", "p"],
-    ["VERTEX IS PITCHED AS AI IN MANUFACTURING. ITS FIRST PRODUCT IS FLIP: ANY", "p"],
-    ["  ENGINEERING DRAWING IN — DWG, DXF, VECTOR PDF, SCANNED PRINTS, OR A PHONE", "p"],
-    ["  PHOTO — AND A CHECKED 3D STEP SOLID OUT IN MINUTES.", "p"],
+    ["── HOW_FLIP_WORKS ────────────────────────────────────────────────", "d"],
+    ["* 01 // READ", "h"],
+    ["FLIP READS THE DRAWING: DIMENSIONS, TOLERANCES AND GD&T CALLOUTS.", "p"],
     ["", "p"],
-    ["THE MODEL AUTHORS; CODE GENERATES; CODE DECIDES. EVERY STATED DIMENSION", "p"],
-    ["  IS MEASURED ON THE SOLID, EVERY GUESSED SIZE IS NAMED, AND AN HONEST", "p"],
-    ["  VERDICT IS GIVEN BEFORE ANY METAL IS CUT OR SCRAPPED.", "p"],
+    ["* 02 // BUILD", "h"],
+    ["IT BUILDS THE 3D MODEL. TWO ENGINES: STANDARD, AND HIGH EFFORT", "p"],
+    ["  FOR COMPLEX DRAWINGS.", "p"],
     ["", "p"],
-    ["── THE_FLIP_PIPELINE ─────────────────────────────────────────────", "d"],
-    ["* 01 // UNIVERSAL INPUT INGESTION", "h"],
+    ["* 03 // MEASURE", "h"],
+    ["EVERY STATED DIMENSION IS MEASURED ON THE MODEL AND NUMBERED ON", "p"],
+    ["  THE DRAWING. CLICK ONE AND THE FACE IT WAS MEASURED ON LIGHTS UP.", "p"],
     ["", "p"],
-    ["ANY SHEET GOES WHOLE TO THE AGENT WITHOUT LOSS OF CONTEXT. NATIVE DWG,", "p"],
-    ["  DXF, HIGH-RES VECTOR PDF, CRUMPLED SHOP SCANS, AND MOBILE PHONE PHOTOS.", "p"],
+    ["* 04 // VERDICT", "h"],
+    ["- VERIFIED", "p"],
+    ["- NEEDS REVIEW", "p"],
+    ["- NOT CHECKED", "p"],
+    ["EVERY SIZE FLIP HAD TO GUESS IS LISTED AND EDITABLE.", "p"],
     ["", "p"],
-    ["[NATIVE DWG/DXF] [VECTOR/RASTER PDF] [SHOP PRINTS] [PHONE CAPTURES]", "a"],
+    ["── ALSO ──────────────────────────────────────────────────────────", "d"],
+    ["- PHOTO AND TEXT TO CAD: ATTACH A PHOTO, SAY WHAT PART YOU NEED,", "p"],
+    ["  ANSWER A FEW SHORT QUESTIONS. THREADS, CLEARANCE HOLES AND", "p"],
+    ["  BEARINGS COME FROM STANDARD TABLES.", "p"],
+    ["- EDITS: CLICK A FACE AND DESCRIBE THE CHANGE IN PLAIN WORDS, OR", "p"],
+    ["  EDIT A SIZE DIRECTLY. EVERY VERSION IS KEPT.", "p"],
     ["", "p"],
-    ["* 02 // HARNESS & VERIFY (AGENT AUTHORS, KERNEL GENERATES)", "h"],
+    ["── ACCURACY ──────────────────────────────────────────────────────", "d"],
+    ["- ON 10 DRAWINGS FLIP HAD NEVER SEEN, ITS MODELS MATCHED 91% OF", "p"],
+    ["  205 STATED DIMENSIONS.", "p"],
+    ["- IN A 41-MODEL AUDIT, FLIP NEVER MARKED A WRONG MODEL VERIFIED.", "p"],
     ["", "p"],
-    ["A CLAUDE AGENT READS THE FULL SHEET AND WRITES A BUILD123D SCRIPT. CODE", "p"],
-    ["  EXECUTES OPENCASCADE TO GENERATE A SINGLE WATERTIGHT B-REP SOLID.", "p"],
-    ["", "p"],
-    ["[ZERO TRIANGLE MESHES] [EXACT B-REP SOLIDS] [STEP / CAD EXPORT]", "a"],
-    ["", "p"],
-    ["* 03 // FOUR HONEST VERDICTS", "h"],
-    ["", "p"],
-    ["WE DO NOT HIDE FAILURES BEHIND DRAFTS OR REFUSAL THRESHOLDS. FLIP SHIPS", "p"],
-    ["  AN HONEST VERDICT ON EVERY RUN:", "p"],
-    ["", "p"],
-    ["- VERIFIED ........ 0 FAILED DIMENSIONS; CONFIRMED AGAINST ANSWER KEY", "p"],
-    ["- NEEDS REVIEW .... NAMED DEFECTS IN PLAIN WORDS (E.G. 'R3 FILLET MISSING')", "p"],
-    ["- FAILED: NO MODEL  MULTI-BODY OCCURRENCE OR VIEW EXTRACTION CORRUPTION", "p"],
-    ["- FAILED: SERVICE .. PROVIDER TIMEOUT (USER NOT CHARGED)", "p"],
-    ["", "p"],
-    ["* 04 // THE 'WHAT FLIP GUESSED' LEDGER", "h"],
-    ["", "p"],
-    ["WHEREVER SIZES ARE UNSTATED (HEX DEPTH, UNNOTED RADII), FLIP NAMES EVERY", "p"],
-    ["  CHOICE OPENLY IN A DEDICATED PANEL INSTEAD OF SILENTLY HALLUCINATING.", "p"],
-    ["", "p"],
-    ["── ENTERPRISE_SUITE ──────────────────────────────────────────────", "d"],
-    ["- FLIP 2D->3D — ON-DEMAND STEP SOLIDS FOR CAM PROGRAMMERS & LEGACY PRINTS.", "p"],
-    ["- ARCHIVE SEARCH — GEOMETRIC RETRIEVAL ACROSS 10K+ DRAWINGS TO STOP", "p"],
-    ["  RE-MANUFACTURING PARTS ALREADY SITTING IN BINS.", "p"],
-    ["- DETERMINISTIC REVIEW — BYTE-IDENTICAL ASME Y14.5 & ISO GPS EVALUATION", "p"],
-    ["  CHECKING TOLERANCES, DATUMS, AND TITLE BLOCKS WITH AUDITABLE PROVENANCE.", "p"],
-    ["- DRAWING <-> MODEL DIVERGENCE — PROJECTS 3D SOLIDS ONTO DRAWING LINEWORK", "p"],
-    ["  TO CATCH FABRICATION DISCREPANCIES BEFORE PRODUCTION.", "p"],
-    ["- CHANGE IMPACT ANALYSIS — DETERMINES IF A CUSTOMER VARIANT FITS AN", "p"],
-    ["  EXISTING DIE ENVELOPE OR REQUIRES LAKHS IN NEW TOOLING.", "p"],
-    ["", "p"],
-    ["── BENCHMARKS ────────────────────────────────────────────────────", "d"],
-    ["- STAR FIXTURE ........... 93-98% IoU MATCH AGAINST PROFESSIONAL SOLID", "p"],
-    ["- BRACKET PHONE PHOTO .... 16 OF 16 PLACED DIMENSIONS VERIFIED (IoU 0.948)", "p"],
-    ["- PUMP COVER ............. 10 OF 10 STATED SIZES DETERMINISTICALLY MATCHED", "p"],
-    ["- DETERMINISM ............ BIT-IDENTICAL B-REP GEOMETRY CACHED ON SHA256", "p"],
-    ["", "p"],
-    ["── CONTACT_&_ACCESS ──────────────────────────────────────────────", "d"],
-    ["FOUNDERS ...... RAAHIL DESAI & SHUBH PATEL", "p"],
-    ["EMAIL ......... FOUNDER@TRYVERTEX.TECH", "p"],
-    ["WEB ........... TRYVERTEX.TECH", "p"],
-    ["FLIP_ACCESS ... SUBSCRIPTION WITH CONVERSION ALLOWANCE", "p"],
-    ["ARCHIVE_PILOT . TWO-WEEK PAID AUDIT FOR MID-MARKET PLANTS ($3K-5K)", "p"],
-    ["", "p"],
-    ["── FOR_AGENTS ────────────────────────────────────────────────────", "d"],
-    ["SPEC .......... /SPEC.MD", "p"],
-    ["ARCHITECTURE .. /HARNESS-AND-VERIFY.MD", "p"],
-    ["BENCHMARKS .... /BENCHMARKS.MD", "p"],
-    ["INDEX ......... /INDEX.MD", "p"],
+    ["── DEMO ──────────────────────────────────────────────────────────", "d"],
+    ["BOOK .......... FOUNDER@TRYVERTEX.TECH", "p"],
+    ["FORMAT ........ 30 MINUTES. BRING YOUR HARDEST DRAWING;", "p"],
+    ["  WE CONVERT IT LIVE.", "p"],
     ["", "p"],
     ["vertex@terminal:~$ ", "p"]
   ].map(([text, role]) => text === '' ? [] : [seg(text, role)]);
@@ -5948,73 +5797,6 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
   if (window.ParticleScroll && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('waitlist-mode')) {
     window.__ps = window.ParticleScroll.mountParticleScroll('[data-ps]', { point: 0.68, band: 330, density: 2, size: 1.25, spread: 200, gravity: 0.35, drift: 0.9, swirl: 70, stagger: 0.55, fade: 0.42, settle: 0.7, hold: 1.15, smoothing: 0.26, tintA: [1.0, 0.3, 0.0], tintB: [1.0, 0.82, 0.2] });
   }
-  // Newsletter form
-  // FLIP Waitlist Supabase form integration
-  (function signup() {
-    const form = document.querySelector('footer .signup'); if (!form) return;
-    const input = form.querySelector('input');
-    const btn = form.querySelector('button[type="submit"]') || form.querySelector('button');
-    const lbl = form.querySelector('.lbl');
-    const originalLbl = lbl ? lbl.textContent : 'Join Waitlist';
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = input ? input.value.trim().toLowerCase() : '';
-      const ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!ok) {
-        if (input) {
-          input.focus();
-          input.style.borderColor = 'rgba(255,77,0,.9)';
-        }
-        return;
-      }
-      if (input) input.style.borderColor = '';
-      if (btn) btn.disabled = true;
-      if (lbl) lbl.textContent = 'Submitting...';
-
-      try {
-        const res = await fetch('https://syswhwhdoqhyzqgkczma.supabase.co/functions/v1/join-waitlist', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            email,
-            consent: true,
-            token: 'turnstile-direct-token',
-            source: 'flip_landing',
-            referrer: document.referrer || null,
-          }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (res.ok && (data.status === 'joined' || data.status === 'already_joined')) {
-          if (input) {
-            input.value = '';
-            input.placeholder = data.status === 'already_joined' ? 'You are already on the list!' : 'You are on the list.';
-          }
-          if (lbl) lbl.textContent = data.status === 'already_joined' ? 'Already registered' : 'Welcome aboard';
-          setTimeout(() => {
-            if (lbl) lbl.textContent = originalLbl;
-            if (input) input.placeholder = 'engineer@plant.com';
-            if (btn) btn.disabled = false;
-          }, 3500);
-        } else {
-          throw new Error(data.error || 'Submission failed');
-        }
-      } catch (err) {
-        console.error('Waitlist submission error:', err);
-        if (lbl) lbl.textContent = 'Try again';
-        if (input) input.style.borderColor = 'rgba(255,77,0,.9)';
-        setTimeout(() => {
-          if (lbl) lbl.textContent = originalLbl;
-          if (input) input.style.borderColor = '';
-          if (btn) btn.disabled = false;
-        }, 3000);
-      }
-    });
-  })();
-
   // ThreeUI <TerrainPlumeCanvas variant="sunset-drive" /> behind the footer copy.
   if (window.ThreeUITerrainPlume && !window.__plume) {
     window.__plume = window.ThreeUITerrainPlume.mountTerrainPlume(document.getElementById('blog'), {
@@ -6207,16 +5989,18 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
 })();
 </script>
 <script>
-/* Analytics: tell the site around this frame (src/posthog.ts) about the main buttons and a joined waitlist. Nothing
-   on the page changes, and the waitlist form's own code is not touched: a join is read off its button label. */
+/* Analytics: tell the site around this frame (src/posthog.ts) which main button was clicked. Nothing on the page
+   changes. The demo buttons come first: they are mailto links too, and the first match names the click. */
 (function analytics() {
   if (window.parent === window) return;
   function send(event, cta) {
     try { window.parent.postMessage({ type: 'vertex:analytics', event: event, cta: cta }, location.origin); } catch (_) {}
   }
   var CTAS = [
-    ['#topnav .btn-join', 'join_nav'],
-    ['.menu-nav a[href="#waitlist"]', 'join_menu'],
+    ['#topnav .btn-join', 'demo_nav'],
+    ['.menu-nav a[href="#waitlist"]', 'demo_menu'],
+    ['#waitlist .threeui-page-button', 'demo_card'],
+    ['#people .mail a', 'demo_contact'],
     ['#topnav a.icon.mail', 'email_nav'],
     ['.menu-nav a[href^="mailto:"]', 'email_menu'],
     ['.direct-link', 'email_founders'],
@@ -6227,16 +6011,6 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
     if (!t || !t.closest) return;
     for (var i = 0; i < CTAS.length; i++) if (t.closest(CTAS[i][0])) return send('cta_clicked', CTAS[i][1]);
   }, true);
-  var lbl = document.querySelector('footer .signup .lbl');
-  if (!lbl) return;
-  var joined = false;
-  new MutationObserver(function () {
-    // The waitlist count depends on this exact button text: the submit handler above sets "Welcome aboard" only for a
-    // new join ("Already registered" is not counted). Change that wording and waitlist_joined silently stops firing.
-    // DEFERRED (Startup-IDEA DEFERRED.md): send waitlist_joined from the submit success path when the form is next touched.
-    if (lbl.textContent === 'Welcome aboard') { if (!joined) send('waitlist_joined'); joined = true; }
-    else joined = false;
-  }).observe(lbl, { childList: true, characterData: true, subtree: true });
 })();
 </script>
 </body>

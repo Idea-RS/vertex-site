@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About | VERTEX — Drawing Intelligence for Mid-Market Manufacturers</title>
+<title>About | Vertex</title>
 <link rel="icon" href="data:,">
-<meta name="description" content="About Vertex: Building AI in engineering. Converting 2D drawings into checked 3D STEP solids with honest dimension verification. Founded by Raahil Desai and Shubh.">
+<meta name="description" content="Vertex builds FLIP, which turns 2D engineering drawings into 3D CAD models and measures every stated dimension. Founded by Shubh Patel and Raahil Desai.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -156,8 +156,8 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
 .signup{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .signup input{flex:1;min-width:260px;max-width:420px;height:42px;padding:0 16px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:2px;color:#fff;font-family:var(--sans);font-size:14px}
 .signup input:focus{outline:none;border-color:rgba(255,255,255,.3)}
-.signup button{height:42px;padding:0 22px;background:#fff;color:#000;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .2s;cursor:pointer}
-.signup button:hover{background:#f0f0f0;box-shadow:0 0 20px rgba(255,255,255,.4)}
+.signup button,.signup .demo-btn{display:inline-flex;align-items:center;height:42px;padding:0 22px;background:#fff;color:#000;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;transition:all .2s;cursor:pointer}
+.signup button:hover,.signup .demo-btn:hover{background:#f0f0f0;box-shadow:0 0 20px rgba(255,255,255,.4)}
 .fcard .fine{font-family:var(--mono);font-size:11px;color:var(--g1)}
 .mark{grid-column:1/-1;overflow:hidden}
 .mark svg{width:100%;height:auto;fill:rgba(255,255,255,.1)}
@@ -188,7 +188,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="right">
       <div class="term" title="System Status"><span class="led"></span><span class="prompt">agent@vertex</span><span class="txt">online</span></div>
       <a class="icon mail" href="mailto:founder@tryvertex.tech" aria-label="Email founders" title="founder@tryvertex.tech"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
-      <a class="btn-join" href="sublevel-studio.html#waitlist" title="Join FLIP Waitlist">Join</a>
+      <a class="btn-join" href="sublevel-studio.html#waitlist" title="Book a demo">Book a demo</a>
     </div>
   </div>
 </nav>
@@ -200,14 +200,14 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <!-- Hero Section -->
   <section class="grid-layout hero-about">
     <div class="eyebrow">
-      <span data-ps>VERTEX // VISION &amp; ARCHITECTURE</span>
+      <span data-ps>VERTEX // ABOUT</span>
       <hr class="rule">
-      <span data-ps>EST. 2026 · REV 10</span>
+      <span data-ps>FLIP · 2D → 3D CAD</span>
     </div>
     <div class="about-header">
       <div class="framed label" data-ps><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><span style="font-family:var(--mono);font-size:11px;color:var(--o);letter-spacing:.1em;text-transform:uppercase;">About Vertex</span></div>
-      <h1 class="f-h0" data-ps>Empowering engineers with the tools of tomorrow.</h1>
-      <p class="f-h4 lede" data-ps>The tech stack hardware engineers and manufacturers rely on today was built for a world without AI. We're changing that.</p>
+      <h1 class="f-h0" data-ps>We build FLIP: 2D drawings in, checked 3D CAD out.</h1>
+      <p class="f-h4 lede" data-ps>FLIP turns a 2D engineering drawing into a 3D CAD model, measures every stated dimension on it, and lists every size it had to guess.</p>
     </div>
   </section>
 
@@ -216,32 +216,29 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <!-- The Vision -->
     <div class="framed about-card full">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <span class="sec-tag" data-ps>01 // THE VISION</span>
-      <h2 class="f-h2" data-ps>Compressing decades of engineering drafting into seconds.</h2>
-      <p class="f-p" data-ps>The physical world moves slower than software because hardware design still runs on paper, static PDFs, and legacy 2D linework. Behind every jet turbine, hydraulic pump, die-cast casing, and precision tooling block sits an engineering drawing.</p>
-      <p class="f-p" data-ps>Over 80% of active manufacturing inventory is locked in legacy sheets that modern CAM, simulation, and 3D modeling pipelines cannot parse. Senior tooling engineers lose 4 to 12 hours on every RFQ manually re-authoring CAD from scratch.</p>
-      <p class="f-p" data-ps>The hardest problems ahead are physical ones: aerospace, defense, clean energy, precision tooling, and robotics. They all start with a drawing. We're building the drawing intelligence layer to unlock the physical world.</p>
+      <span class="sec-tag" data-ps>01 // THE PROBLEM</span>
+      <h2 class="f-h2" data-ps>Shops get 2D drawings. CAM wants a 3D model.</h2>
+      <p class="f-p" data-ps>Shops quote and make parts from 2D drawings: PDFs, DWG files, scans of old prints. To program a part, or to change it, someone usually redraws it in 3D first.</p>
+      <p class="f-p" data-ps>Shops tell us redrawing a part in 3D by hand takes an engineer 2 to 8 hours, about $80 to $300 a part.</p>
       <div class="tags">
-        <span data-ps>2D Drawing Intelligence</span>
-        <span data-ps>Zero Drafting Backlog</span>
-        <span data-ps>Sub-Minute 3D CAD</span>
-        <span data-ps>Physical Engineering</span>
+        <span data-ps>PDF · DWG · DXF</span>
+        <span data-ps>Scans &amp; photos</span>
+        <span data-ps>STEP · STL · GLB</span>
+        <span data-ps>ASME · ISO · GB</span>
       </div>
     </div>
 
     <!-- The History -->
     <div class="framed about-card full">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <span class="sec-tag" data-ps>02 // THE HISTORY</span>
-      <h2 class="f-h2" data-ps>Built from the factory floor, not from an ivory tower.</h2>
-      <p class="f-p" data-ps>We didn't invent Vertex inside a theoretical laboratory. We built it directly from the machine shop floor.</p>
-      <p class="f-p" data-ps>Partnered with precision tooling plants and die-casters in Ahmedabad with over fifteen years of production archives, we saw firsthand why legacy OCR and generative tools fail in manufacturing: silent passes, hallucinated radiuses, and unverified assumptions that scrap hundred-thousand-dollar tooling dies.</p>
-      <p class="f-p" data-ps>We founded Vertex to replace probabilistic guesswork with mathematical determinism: the frontier AI model reads the drawing and authors Python code; build123d and OpenCASCADE generate exact boundary-representation (B-Rep) STEP solids; and our dual-gate referee system validates every stated dimension against ground truth.</p>
+      <span class="sec-tag" data-ps>02 // WHY US</span>
+      <h2 class="f-h2" data-ps>We grew up around machine shops.</h2>
+      <p class="f-p" data-ps>Shubh Patel and Raahil Desai both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
+      <p class="f-p" data-ps>We started Vertex to take that redrawing off the engineer&#8217;s desk, and to show plainly what FLIP measured and what it guessed.</p>
       <div class="tags">
-        <span data-ps>15+ Years Plant Archive</span>
-        <span data-ps>Shop Floor Provenance</span>
-        <span data-ps>Exalt Engineering Partner</span>
-        <span data-ps>OpenCASCADE B-Rep</span>
+        <span data-ps>CNC machining</span>
+        <span data-ps>Die casting</span>
+        <span data-ps>Atlanta · Ahmedabad</span>
       </div>
     </div>
 
@@ -249,12 +246,11 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="framed about-card third">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <span class="sec-tag" data-ps>PRINCIPLE // 01</span>
-      <h3 class="f-h3" data-ps>Code Over Hallucination</h3>
-      <p class="f-p" data-ps>The model authors; code generates. We believe geometry generation will commoditize while deterministic mathematical verification remains the durable wedge.</p>
+      <h3 class="f-h3" data-ps>Every Dimension Measured</h3>
+      <p class="f-p" data-ps>Every stated dimension is measured on the model and numbered on the drawing. Click a number and the face it was measured on lights up.</p>
       <div class="tags">
-        <span data-ps>build123d</span>
-        <span data-ps>OpenCASCADE</span>
-        <span data-ps>Zero Meshes</span>
+        <span data-ps>Numbered</span>
+        <span data-ps>Click to light</span>
       </div>
     </div>
 
@@ -262,12 +258,12 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="framed about-card third">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <span class="sec-tag" data-ps>PRINCIPLE // 02</span>
-      <h3 class="f-h3" data-ps>Four Honest Verdicts</h3>
-      <p class="f-p" data-ps>No silent approvals. Every run reports Verified, Needs Review, or Failed. Every unstated dimension is catalogued openly in an auditable ledger.</p>
+      <h3 class="f-h3" data-ps>Three Verdicts</h3>
+      <p class="f-p" data-ps>Verified, Needs review, or Not checked. Every size FLIP had to guess is listed and editable.</p>
       <div class="tags">
-        <span data-ps>Size Gate</span>
-        <span data-ps>Form Gate IoU</span>
-        <span data-ps>Audit Ledger</span>
+        <span data-ps>Verified</span>
+        <span data-ps>Needs review</span>
+        <span data-ps>Not checked</span>
       </div>
     </div>
 
@@ -275,18 +271,16 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="framed about-card third">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <span class="sec-tag" data-ps>PRINCIPLE // 03</span>
-      <h3 class="f-h3" data-ps>Air-Gapped IP Sovereignty</h3>
-      <p class="f-p" data-ps>Customer drawings and geometry never train external models. A self-contained 72.7 MB bundle engineered with zero network egress for defense and ITAR plants.</p>
+      <h3 class="f-h3" data-ps>Your Drawings</h3>
+      <p class="f-p" data-ps>Drawings are processed to make the model, and the Vertex team may look at one to fix a problem. A version that runs on your own machine is in development.</p>
       <div class="tags">
-        <span data-ps>Zero Retention</span>
-        <span data-ps>72.7 MB Bundle</span>
-        <span data-ps>ITAR Ready</span>
+        <span data-ps>Offline version: in development</span>
       </div>
     </div>
   </section>
 
   <section class="grid-layout founders-section" id="founders">
-    <div class="framed label" style="grid-column:1/-1;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Founders &amp; Leadership</h2></div>
+    <div class="framed label" style="grid-column:1/-1;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Founders</h2></div>
     
     <div class="founders-tab-nav" role="tablist" aria-label="Founder profiles">
       <button class="founder-tab-btn active" id="tab-btn-raahil" role="tab" aria-selected="true" aria-controls="panel-raahil" onclick="switchFounderTab('raahil')">
@@ -308,35 +302,21 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
         <div class="founder-grid">
           <div class="founder-photo-wrap framed" data-ps>
             <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-            <img crossorigin="anonymous" src="/images/Raahil_desai.png" alt="Raahil Desai - Co-Founder" class="founder-photo">
+            <img crossorigin="anonymous" src="/images/Raahil_desai.png" alt="Raahil Desai, co-founder and CTO" class="founder-photo">
             <span class="photo-tag">FOUNDER // 01</span>
           </div>
           <div class="founder-info">
             <div class="founder-header">
-              <span class="founder-role" data-ps>Co-Founder &amp; Engineering</span>
+              <span class="founder-role" data-ps>Co-founder &amp; CTO</span>
               <h3 class="founder-name f-h1" data-ps>Raahil Desai</h3>
               <div class="founder-badges">
-                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> NASA Space Apps finalist '25</span>
+                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> NASA Space Apps 2025 · top 45 of 9,000+ teams</span>
                 <span class="founder-badge" data-ps>Ahmedabad, India</span>
-                <span class="founder-badge" data-ps>Exalt Engineering Partner</span>
-              </div>
+                              </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Leading drawing intelligence architecture, vector extraction from legacy prints, and geometric solid generation with build123d &amp; OpenCASCADE. Partnered with discrete precision manufacturers to solve drawing redundancy at plant scale.</p>
+            <p class="founder-desc f-h4" data-ps>Raahil built and ran a software company to $7K MRR. Raahil and Shubh both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
             <div class="founder-footer">
-              <div class="founder-socials">
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Raahil on X (Twitter)" title="X / Twitter">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span>@raahildesai</span>
-                </a>
-                <a href="https://linkedin.com/in" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Raahil on LinkedIn" title="LinkedIn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Raahil on Instagram" title="Instagram">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                  <span>Instagram</span>
-                </a>
-              </div>
+              <div class="founder-socials"></div>
               <div class="founder-contact-direct">
                 <a href="mailto:founder@tryvertex.tech" class="direct-link"><span class="lbl">Direct channel:</span> <span class="val">founder@tryvertex.tech</span></a>
               </div>
@@ -351,35 +331,21 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
         <div class="founder-grid">
           <div class="founder-photo-wrap framed" data-ps>
             <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-            <img crossorigin="anonymous" src="/images/Shubh_patel.png" alt="Shubh Patel - Co-Founder" class="founder-photo">
+            <img crossorigin="anonymous" src="/images/Shubh_patel.png" alt="Shubh Patel, co-founder and CEO" class="founder-photo">
             <span class="photo-tag">FOUNDER // 02</span>
           </div>
           <div class="founder-info">
             <div class="founder-header">
-              <span class="founder-role" data-ps>Co-Founder &amp; Engineering / GTM</span>
+              <span class="founder-role" data-ps>Co-founder &amp; CEO</span>
               <h3 class="founder-name f-h1" data-ps>Shubh Patel</h3>
               <div class="founder-badges">
-                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> ASME Y14.5 / ISO GPS Lead</span>
+                <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> M.S. in AI</span>
                 <span class="founder-badge" data-ps>Atlanta, GA · USA</span>
-                <span class="founder-badge" data-ps>Manufacturing GTM</span>
-              </div>
+                              </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Leading ASME Y14.5 and ISO GPS engineering rule verification, customer architecture for mid-market discrete manufacturing, and North American factory pilot rollouts. Transforming fragmented technical archives into actionable CAD models.</p>
+            <p class="founder-desc f-h4" data-ps>Shubh holds an M.S. in AI and builds AI tools for business teams. Shubh and Raahil both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
             <div class="founder-footer">
-              <div class="founder-socials">
-                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Shubh on X (Twitter)" title="X / Twitter">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 24.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                  <span>@shubhpatel</span>
-                </a>
-                <a href="https://linkedin.com/in" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Shubh on LinkedIn" title="LinkedIn">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451c.979 0 1.778-.773 1.778-1.729V1.73C24 .774 23.205 0 22.225 0z"/></svg>
-                  <span>LinkedIn</span>
-                </a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="Shubh on Instagram" title="Instagram">
-                  <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                  <span>Instagram</span>
-                </a>
-              </div>
+              <div class="founder-socials"></div>
               <div class="founder-contact-direct">
                 <a href="mailto:founder@tryvertex.tech" class="direct-link"><span class="lbl">Direct channel:</span> <span class="val">founder@tryvertex.tech</span></a>
               </div>
@@ -394,9 +360,9 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <section class="grid-layout">
     <div class="framed contact-banner">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <h2 class="f-h2" data-ps>Talk to the Founders</h2>
-      <p class="f-h4" data-ps>Whether you are a discrete manufacturer interested in a two-week paid archive diagnostic, or a CAM programmer looking for early access to FLIP 2D-to-3D, get in touch directly.</p>
-      <div class="mail" data-ps><a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></div>
+      <h2 class="f-h2" data-ps>Bring your hardest drawing.</h2>
+      <p class="f-h4" data-ps>Book a 30-minute demo with the founders. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="mail" data-ps><a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">founder@tryvertex.tech</a></div>
       <p class="f-p" style="color:var(--g1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;">Raahil Desai (Ahmedabad) · Shubh Patel (Atlanta)</p>
     </div>
   </section>
@@ -409,14 +375,13 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
   <div class="grid-layout fcard-wrap" id="waitlist">
     <div class="fcard framed">
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p class="tag" data-ps>FLIP Early Access &amp; Waitlist</p>
-      <h3 class="f-h2" data-ps>Bring 2D legacy prints into 3D CAD.</h3>
-      <p class="sub f-h4" data-ps>Send any engineering drawing (DWG, DXF, or PDF) and receive a verified 3D STEP solid with honest dimension verification.</p>
-      <form class="signup" action="mailto:founder@tryvertex.tech" method="GET">
-        <input type="email" name="email" placeholder="engineer@plant.com" aria-label="Email address" required autocomplete="email">
-        <button type="submit">Join Waitlist</button>
-      </form>
-      <p class="fine">Zero data retention. Customer prints never train third-party models.</p>
+      <p class="tag" data-ps>Book a Demo</p>
+      <h3 class="f-h2" data-ps>Bring your hardest drawing.</h3>
+      <p class="sub f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="signup">
+        <a class="demo-btn" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a demo</a>
+      </div>
+      <p class="fine">Or write to <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
     </div>
   </div>
 
@@ -429,11 +394,12 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <a href="sublevel-studio.html#top">FLIP 2D→3D</a>
       <a href="resources.html">Resources</a>
       <a href="about.html">About</a>
-      <a href="sublevel-studio.html#showcase">Standards</a>
+      <a href="sublevel-studio.html#showcase">Formats</a>
       <a href="sublevel-studio.html#work">Features</a>
+      <a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a Demo</a>
       <a href="mailto:founder@tryvertex.tech">Contact</a>
     </div>
-    <p class="copy">© 2026 Vertex Technologies Inc. (tryvertex.tech) · Drawing Intelligence for Mid-Market Manufacturers</p>
+    <p class="copy">© 2026 Vertex · tryvertex.tech</p>
   </div>
 </footer>
 </div>

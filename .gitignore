@@ -66,3 +66,9 @@ dist-ssr/
 .idea/
 .vscode/
 *.sublime-workspace
+
+# round prompts
+/W*_PROMPT.md
+
+# W01 review screenshots
+/shots/

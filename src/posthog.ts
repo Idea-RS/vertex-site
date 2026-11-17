@@ -1,11 +1,11 @@
 /**
- * Website analytics: anonymous page views and two events, sent to PostHog's US region through this site's own /ingest.
+ * Website analytics: anonymous page views and main-button clicks, sent to PostHog's US region through this site's own /ingest.
  *
  * No cookie and no localStorage (persistence "memory"), no person profiles, never identify(). Every URL leaves with
  * only its utm_source, utm_medium, utm_campaign, utm_content and ref parameters; any other query parameter and the
  * fragment are cut. On only when NEXT_PUBLIC_POSTHOG_KEY is set and the page is on tryvertex.tech or www.tryvertex.tech.
  *
- * The page itself lives in a same-origin iframe (public/landing-pages/sublevel-studio.html); it reports its two events
+ * The page itself lives in a same-origin iframe (public/landing-pages/sublevel-studio.html); it reports button clicks
  * to this window with postMessage, and listen() below accepts only those, from that frame.
  */
 import posthog, { type CaptureResult } from "posthog-js";
@@ -13,10 +13,10 @@ import posthog, { type CaptureResult } from "posthog-js";
 export const HOSTS = ["tryvertex.tech", "www.tryvertex.tech"];
 export const KEEP_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"];
 /** the main buttons, by fixed name; the iframe page maps each to its element */
-export const CTAS = ["join_nav", "join_menu", "email_nav", "email_menu", "email_founders", "email_footer"] as const;
+export const CTAS = ["demo_nav", "demo_menu", "demo_card", "demo_contact", "email_nav", "email_menu", "email_founders", "email_footer"] as const;
 export type Cta = (typeof CTAS)[number];
 
-const EVENTS = new Set(["$pageview", "waitlist_joined", "cta_clicked"]);
+const EVENTS = new Set(["$pageview", "cta_clicked"]);
 const ALWAYS = new Set(["token", "distinct_id"]);
 const URL_KEY = /(url|referrer)$/i;
 /** what a `$session_entry_…` or `$initial_…` property may be about; PostHog also copies gclid, fbclid and the like there */
@@ -96,15 +96,14 @@ export function init(key: string | undefined = import.meta.env.NEXT_PUBLIC_POSTH
   return true;
 }
 
-/** Accept the iframe page's two events, from a frame on this page and this origin only. Returns the unsubscribe. */
+/** Accept the iframe page's button clicks, from a frame on this page and this origin only. Returns the unsubscribe. */
 export function listen(): () => void {
   const onMessage = (e: MessageEvent) => {
     if (!started || e.origin !== window.location.origin) return;
     const fromFrame = [...document.querySelectorAll("iframe")].some((f) => f.contentWindow === e.source);
     const d = e.data as { type?: unknown; event?: unknown; cta?: unknown } | null;
     if (!fromFrame || !d || d.type !== "vertex:analytics") return;
-    if (d.event === "waitlist_joined") posthog.capture("waitlist_joined");
-    else if (d.event === "cta_clicked" && (CTAS as readonly unknown[]).includes(d.cta)) posthog.capture("cta_clicked", { cta: d.cta as Cta });
+    if (d.event === "cta_clicked" && (CTAS as readonly unknown[]).includes(d.cta)) posthog.capture("cta_clicked", { cta: d.cta as Cta });
   };
   window.addEventListener("message", onMessage);
   return () => window.removeEventListener("message", onMessage);
