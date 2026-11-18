@@ -107,6 +107,9 @@ main{display:flex;flex-direction:column;gap:80px}
 .contact-banner p{color:var(--w2);max-width:48rem}
 .contact-banner .mail{font-family:var(--mono);font-size: clamp(1.2rem, 3vw, 2rem);font-weight:600;color:var(--w1);margin-top:12px}
 .contact-banner .mail a:hover{color:var(--o);text-decoration:underline}
+.contact-banner .alt{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--g1);margin:6px 0 0}
+.contact-banner .alt a{color:var(--w2);text-decoration:underline;text-underline-offset:3px}
+.contact-banner .alt a:hover{color:var(--o)}
 
 /* Founders Section */
 .founders-section{grid-column:1/-1;display:flex;flex-direction:column;gap:20px;position:relative}
@@ -188,7 +191,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
     <div class="right">
       <div class="term" title="System Status"><span class="led"></span><span class="prompt">agent@vertex</span><span class="txt">online</span></div>
       <a class="icon mail" href="mailto:founder@tryvertex.tech" aria-label="Email founders" title="founder@tryvertex.tech"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
-      <a class="btn-join" href="sublevel-studio.html#waitlist" title="Book a demo">Book a demo</a>
+      <a class="btn-join" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book title="Book a demo (opens the booking page)">Book a demo</a>
     </div>
   </div>
 </nav>
@@ -238,7 +241,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <div class="tags">
         <span data-ps>CNC machining</span>
         <span data-ps>Die casting</span>
-        <span data-ps>Atlanta · Ahmedabad</span>
+        <span data-ps>Georgia · Ahmedabad</span>
       </div>
     </div>
 
@@ -291,7 +294,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <button class="founder-tab-btn" id="tab-btn-shubh" role="tab" aria-selected="false" aria-controls="panel-shubh" onclick="switchFounderTab('shubh')">
         <span class="tab-idx">02</span>
         <span class="tab-name" data-ps>Shubh Patel</span>
-        <span class="tab-loc">Atlanta · US</span>
+        <span class="tab-loc">Georgia · USA</span>
       </button>
     </div>
 
@@ -314,7 +317,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
                 <span class="founder-badge" data-ps>Ahmedabad, India</span>
                               </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Raahil built and ran a software company to $7K MRR. Raahil and Shubh both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
+            <p class="founder-desc f-h4" data-ps>Raahil built and ran a software company to $7K MRR.</p>
             <div class="founder-footer">
               <div class="founder-socials"></div>
               <div class="founder-contact-direct">
@@ -340,10 +343,10 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
               <h3 class="founder-name f-h1" data-ps>Shubh Patel</h3>
               <div class="founder-badges">
                 <span class="founder-badge honor-badge" data-ps><span class="badge-dot"></span> M.S. in AI</span>
-                <span class="founder-badge" data-ps>Atlanta, GA · USA</span>
+                <span class="founder-badge" data-ps>Georgia, USA</span>
                               </div>
             </div>
-            <p class="founder-desc f-h4" data-ps>Shubh holds an M.S. in AI and builds AI tools for business teams. Shubh and Raahil both grew up around their fathers&#8217; CNC machining and die-casting shops.</p>
+            <p class="founder-desc f-h4" data-ps>Shubh holds an M.S. in AI and builds AI tools for business teams.</p>
             <div class="founder-footer">
               <div class="founder-socials"></div>
               <div class="founder-contact-direct">
@@ -362,8 +365,9 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
       <h2 class="f-h2" data-ps>Bring your hardest drawing.</h2>
       <p class="f-h4" data-ps>Book a 30-minute demo with the founders. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
-      <div class="mail" data-ps><a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">founder@tryvertex.tech</a></div>
-      <p class="f-p" style="color:var(--g1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;">Raahil Desai (Ahmedabad) · Shubh Patel (Atlanta)</p>
+      <div class="mail" data-ps><a href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a demo ↗</a></div>
+      <p class="alt" data-ps>or email <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
+      <p class="f-p" style="color:var(--g1);font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;">Raahil Desai (Ahmedabad) · Shubh Patel (Georgia, USA)</p>
     </div>
   </section>
 </main>
@@ -379,7 +383,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <h3 class="f-h2" data-ps>Bring your hardest drawing.</h3>
       <p class="sub f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
       <div class="signup">
-        <a class="demo-btn" href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a demo</a>
+        <a class="demo-btn" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a demo</a>
       </div>
       <p class="fine">Or write to <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
     </div>
@@ -396,7 +400,7 @@ footer{position:relative;z-index:1;margin-top:80px;display:flex;flex-direction:c
       <a href="about.html">About</a>
       <a href="sublevel-studio.html#showcase">Formats</a>
       <a href="sublevel-studio.html#work">Features</a>
-      <a href="mailto:founder@tryvertex.tech?subject=Book%20a%20demo">Book a Demo</a>
+      <a href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a Demo</a>
       <a href="mailto:founder@tryvertex.tech">Contact</a>
     </div>
     <p class="copy">© 2026 Vertex · tryvertex.tech</p>

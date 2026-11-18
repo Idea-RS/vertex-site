@@ -13,7 +13,10 @@ import posthog, { type CaptureResult } from "posthog-js";
 export const HOSTS = ["tryvertex.tech", "www.tryvertex.tech"];
 export const KEEP_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"];
 /** the main buttons, by fixed name; the iframe page maps each to its element */
-export const CTAS = ["demo_nav", "demo_menu", "demo_card", "demo_contact", "email_nav", "email_menu", "email_founders", "email_footer"] as const;
+export const CTAS = [
+  "demo_nav", "demo_menu", "demo_card", "demo_contact", "demo_footer",
+  "email_nav", "email_menu", "email_contact", "email_founders", "email_footer",
+] as const;
 export type Cta = (typeof CTAS)[number];
 
 const EVENTS = new Set(["$pageview", "cta_clicked"]);
