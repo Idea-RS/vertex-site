@@ -1,0 +1,209 @@
+/* The home page's sections, in the site's own format: the same grid, framed panels with corner ticks, mono kickers, grain.
+   FLIP orange (--o, #F25A29) only on buttons, the lit words, balloons and the FLIP column. */
+
+/* ---------- nav: six links after the logo, Log in, Book a demo ---------- */
+#topnav .pillbar{width:min(1240px,calc(100% - 24px))}
+#topnav .center{position:static;transform:none;margin-left:26px;gap:2px}
+#topnav .center a{padding:6px 11px}
+#topnav .login{display:inline-flex;align-items:center;height:32px;padding:0 11px;border-radius:2px;color:rgba(232,232,230,.78);font-size:12px;font-weight:600;letter-spacing:.02em;transition:background .2s,color .2s}
+#topnav .login:hover{background:rgba(255,255,255,.08);color:#fff}
+@media (min-width:1024px) and (max-width:1239px){#topnav .term{display:none}}
+@media (max-width:1023px){#topnav .login{display:none}}
+body.waitlist-mode #topnav .login{display:inline-flex !important}
+
+/* ---------- section scaffolding ---------- */
+.sec{row-gap:0;position:relative}
+.sec-head,.sec-title,.sec-note,.sec-split,.sec-sub{grid-column:1/-1}
+.sec-head{display:flex;align-items:center;gap:16px}
+.sec-head .rule{flex:1}
+.kick{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--o);white-space:nowrap;display:inline-block}
+.sec-title{color:var(--w1);margin:22px 0 30px;max-width:54rem;text-wrap:balance}
+.sec-split{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;margin:22px 0 30px}
+.sec-split .sec-title{margin:0}
+.sec-sub{color:var(--w2);max-width:30rem;font-size:15px;line-height:22px;font-weight:500;text-wrap:pretty}
+.sec-note{color:var(--g1);font-size:13px;line-height:20px;font-weight:500;max-width:48rem;margin-top:20px;text-wrap:pretty}
+.sec-link{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--w1);border-bottom:1px solid rgba(230,230,230,.25);padding-bottom:3px;transition:color .2s,border-color .2s}
+.sec-link:hover{color:var(--o);border-color:var(--o)}
+.logos h2.sec-title{color:var(--w1)}
+
+/* ---------- buttons: the clipped-corner orange one, and an outlined one ---------- */
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.cta-clip,.cta-ghost{display:inline-flex;align-items:center;gap:12px;height:50px;padding:0 24px;font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:background .2s,color .2s,transform .2s,box-shadow .2s}
+.cta-clip{color:#0b0b0b;background:var(--o);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.cta-clip:hover{background:#ff6a3d;transform:translateY(-1px)}
+.cta-clip .arr{font-size:14px}
+.cta-ghost{color:var(--w1);box-shadow:inset 0 0 0 1px rgba(230,230,230,.22);background:rgba(255,255,255,.02)}
+.cta-ghost:hover{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(230,230,230,.4)}
+.cta-clip.big{height:64px;padding:0 30px;font-size:14px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.contact .mail a.cta-clip{color:#0b0b0b}
+.contact .mail a.cta-clip:hover{color:#000}
+.contact .mail .cta-clip .arr{font-size:16px;vertical-align:0;color:inherit}
+.cta-clip:focus-visible,.cta-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- 01 the problem: words light up as it scrolls by ---------- */
+.problem .hl{grid-column:1/-1;margin-top:30px;max-width:66rem;font-size:clamp(1.75rem,3.3vw,3.1rem);line-height:1.13;letter-spacing:-.032em;font-weight:500;text-wrap:pretty}
+.problem .hl em{font-style:normal}
+.hl .w{color:#2d2d30;transition:color .35s ease}
+.hl .w.lit{color:var(--w1)}
+.hl .w.hot.lit{color:var(--o)}
+
+/* ---------- 02 the morph ---------- */
+.morph{position:relative}
+.morph-track{position:relative;height:460vh;margin-top:6px}
+.morph-pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:58px}
+.morph-stage{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 21rem;padding:0;height:calc(100svh - 92px);max-height:900px;background:#050506}
+.morph-view{position:relative;overflow:hidden;border-right:1px solid var(--line);min-height:0}
+.morph-view::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+.morph-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.morph-leads{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.morph-leads line{stroke:var(--o);stroke-width:1;opacity:0;transition:opacity .2s}
+.morph-balloons{position:absolute;inset:0;pointer-events:none}
+.bln{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .25s;will-change:transform}
+.bln.on{opacity:1}
+.bln .no{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0a0a0b;border:1.5px solid var(--o);color:var(--o);font-family:var(--mono);font-size:11px;font-weight:700;transition:background .2s,color .2s}
+.bln.active .no{background:var(--o);color:#0a0a0b}
+.bln .lab{position:absolute;left:22px;top:-13px;display:flex;align-items:center;gap:8px;height:26px;padding:0 9px;background:rgba(6,6,8,.9);border:1px solid rgba(230,230,230,.14);font-family:var(--mono);font-size:11px;line-height:1;white-space:nowrap;color:var(--w2)}
+.bln.left .lab{left:auto;right:22px}
+.bln .lab b{color:var(--w1);font-weight:700}
+.bln .lab i{font-style:normal;color:var(--g1)}
+.bln .lab em{font-style:normal;color:#7dd6a2}
+.bln:not(.active) .lab i,.bln:not(.active) .lab em{display:none}
+.morph-side{display:flex;flex-direction:column;padding:26px 24px 22px;min-height:0}
+.morph-steps{list-style:none;flex:1}
+.morph-steps li{padding:16px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.morph-steps li:first-child{border-top:0;padding-top:4px}
+.morph-steps .k{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--g1);margin-bottom:8px}
+.morph-steps h3{color:#4a4a4e;transition:color .3s}
+.morph-steps p{color:var(--w2);font-size:14px;line-height:21px;font-weight:500;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .3s;text-wrap:pretty}
+.morph-steps li.on .k{color:var(--o)}
+.morph-steps li.on h3{color:var(--w1)}
+.morph-steps li.on p{max-height:10rem;opacity:1;margin-top:10px}
+.morph-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:18px 0 12px}
+.morph-rail i{height:2px;background:var(--g2);transition:background .3s}
+.morph-rail i.on{background:var(--o)}
+.morph-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+.morph-still{display:none}
+.morph-loading{display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--o);animation:blink 1s steps(2) infinite}
+.morph.is-loading .morph-loading{display:block}
+/* reduced motion, no WebGL, a slow device: one picture and the four steps, no pinning */
+.morph.is-still .morph-track{height:auto}
+.morph.is-still .morph-pin{position:static;height:auto;padding-top:0}
+.morph.is-still .morph-stage{height:auto;max-height:none}
+.morph.is-still .morph-view{aspect-ratio:1600/1357;max-height:80vh}
+.morph.is-still .morph-gl,.morph.is-still .morph-leads,.morph.is-still .morph-balloons,.morph.is-still .morph-rail{display:none}
+.morph.is-still .morph-still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.morph.is-still .morph-steps p{max-height:none;opacity:1;margin-top:10px}
+.morph.is-still .morph-steps h3,.morph.is-still .morph-steps .k{color:var(--w1)}
+
+/* ---------- 03 what FLIP does: six cells ---------- */
+.cell-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pcell{display:flex;flex-direction:column;gap:14px;min-height:300px;padding:26px 24px 24px;transition:border-color .25s,background .25s}
+.pcell:hover{border-color:rgba(230,230,230,.18);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0))}
+.cell-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:58px}
+.pcell .no{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--g1)}
+.pcell .ico{width:46px;height:46px;fill:none;stroke:var(--w2);stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.pcell .ico .lit{fill:rgba(242,90,41,.28);stroke:var(--o)}
+.pcell:hover .ico{stroke:var(--w1)}
+.pcell h3{color:var(--w1)}
+.pcell .desc{color:var(--w2);font-size:14px;line-height:22px;font-weight:500;text-wrap:pretty}
+.pcell .cats{margin-top:auto;padding-top:6px;font-family:var(--mono);font-size:10.5px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1)}
+
+/* ---------- 04 samples: compare sliders and the viewer ---------- */
+.cmp-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cmp{padding:0;margin:0;display:flex;flex-direction:column}
+.cmp-box{--x:50%;position:relative;aspect-ratio:4/3;overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:#08080a}
+.cmp-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.cmp-a{padding:14px;filter:invert(1) grayscale(1) contrast(1.08) brightness(.92)}
+.cmp-b{background:#0b0b0d;clip-path:inset(0 0 0 var(--x))}
+.cmp-tag{position:absolute;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--w2);background:rgba(6,6,8,.75);padding:3px 7px;pointer-events:none}
+.cmp-tag.l{left:10px}.cmp-tag.r{right:10px}
+.cmp-handle{position:absolute;top:0;bottom:0;left:var(--x);width:0;outline:none}
+.cmp-handle::before{content:"";position:absolute;top:0;bottom:0;left:-.5px;width:1px;background:var(--o)}
+.cmp-handle i{position:absolute;top:50%;left:-15px;width:30px;height:30px;margin-top:-15px;border-radius:50%;background:#0a0a0b;border:1.5px solid var(--o);display:grid;place-items:center}
+.cmp-handle i::before{content:"\2194";color:var(--o);font-size:14px;line-height:1;font-style:normal}
+.cmp-handle:focus-visible i{box-shadow:0 0 0 3px rgba(255,255,255,.7)}
+.cmp figcaption{display:flex;align-items:center;gap:10px;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.cmp figcaption b{color:var(--w1);font-size:15px;font-weight:600}
+.verdict{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid}
+.verdict.ok{color:#7dd6a2;border-color:rgba(125,214,162,.45)}
+.verdict.nr{color:#f2b33d;border-color:rgba(242,179,61,.45)}
+.cmp figcaption .m{flex-basis:100%;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--g1)}
+.viewer{grid-column:1/-1;margin-top:12px;padding:0;position:relative;height:min(68vh,620px);background:#050506;overflow:hidden}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline:none}
+.viewer canvas:active{cursor:grabbing}
+.viewer canvas:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.viewer-tabs{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.viewer-tabs button{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--w2);padding:7px 11px;box-shadow:inset 0 0 0 1px rgba(230,230,230,.18);background:rgba(6,6,8,.7);transition:background .2s,color .2s}
+.viewer-tabs button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.viewer-tabs button[aria-selected="true"]{color:#0a0a0b;background:var(--w1)}
+.viewer-hint{position:absolute;left:14px;bottom:12px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--g1);pointer-events:none}
+.viewer-still{display:none}
+.viewer.is-still canvas{display:none}
+.viewer.is-still .viewer-still{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viewer.is-still .viewer-tabs,.viewer.is-still .viewer-hint{display:none}
+.viewer.is-loading::after{content:"loading the model";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--o);animation:blink 1s steps(2) infinite}
+
+/* ---------- 06 accuracy: numbers that count up ---------- */
+.num-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:30px}
+.num{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:210px;padding:24px 22px 22px}
+.num b{font-size:clamp(3rem,5.2vw,4.9rem);line-height:1;letter-spacing:-.045em;font-weight:500;color:var(--w1);font-variant-numeric:tabular-nums}
+.num.hot b{color:var(--o)}
+.num span{font-family:var(--mono);font-size:11px;line-height:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);text-wrap:balance}
+
+/* ---------- 07 compared: the table scrolls in its box on a phone ---------- */
+.tbl-wrap{grid-column:1/-1;padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl-wrap:focus-visible{outline:2px solid rgba(255,255,255,.5);outline-offset:2px}
+.cmp-table{width:100%;min-width:860px;border-collapse:collapse;font-size:14px;line-height:21px}
+.cmp-table th,.cmp-table td{padding:17px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.cmp-table thead th{border-top:0;font-family:var(--mono);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g1);padding-top:20px;padding-bottom:16px}
+.cmp-table tbody th{color:var(--w1);font-weight:600;width:17%}
+.cmp-table td{color:var(--w2);font-weight:500;width:20.75%}
+.cmp-table .flip{background:rgba(242,90,41,.055);box-shadow:inset 1px 0 0 rgba(242,90,41,.3),inset -1px 0 0 rgba(242,90,41,.3)}
+.cmp-table thead .flip{color:var(--o);box-shadow:inset 1px 0 0 rgba(242,90,41,.3),inset -1px 0 0 rgba(242,90,41,.3),inset 0 2px 0 var(--o)}
+.cmp-table td.flip{color:var(--w1)}
+.cmp-table .y{color:var(--o);font-weight:700}
+.cmp-table .n{color:var(--g1);font-weight:600}
+
+/* ---------- 08 your drawings ---------- */
+.sec-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sec-grid .framed{display:flex;flex-direction:column;gap:12px;min-height:180px}
+.sec-grid h3{color:var(--w1);text-wrap:balance}
+.sec-grid p{color:var(--w2);font-size:14px;line-height:22px;font-weight:500;text-wrap:pretty}
+
+/* ---------- founders head ---------- */
+.founders-section .sec-split{margin:6px 0 4px}
+
+/* ---------- tablet and phone ---------- */
+@media (max-width:1023px){
+  .cell-grid,.cmp-grid,.sec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .morph-stage{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - 84px)}
+  .morph-pin{padding-top:68px}
+  .morph-view{border-right:0;border-bottom:1px solid var(--line)}
+  .morph-side{padding:14px 16px 14px}
+  .morph-steps li{display:none;padding:0;border:0}
+  .morph-steps li.on{display:block}
+  .morph-steps .k{margin-bottom:4px}
+  .morph-steps li.on p{margin-top:6px;font-size:13px;line-height:19px}
+  .morph-rail{margin:12px 0 8px}
+  .morph.is-still .morph-steps li{display:block;padding:12px 0;border-top:1px solid var(--line)}
+  .morph.is-still .morph-stage{grid-template-rows:auto auto}
+}
+@media (max-width:767px){
+  .cell-grid,.cmp-grid,.sec-grid{grid-template-columns:1fr}
+  .num-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .num-grid .num:last-child{grid-column:1/-1}
+  .num{min-height:150px;padding:18px 16px}
+  .pcell{min-height:0}
+  .morph-track{height:380vh}
+  .morph-stage{height:calc(100svh - 80px)}
+  .bln .lab{font-size:10px;height:22px;top:-11px;padding:0 6px}
+  .bln .no{width:24px;height:24px;left:-12px;top:-12px;font-size:10px}
+  .bln.active .lab i{display:none}
+  .hero-ctas{flex-direction:column;align-items:stretch}
+  .hero-ctas a{justify-content:center}
+  .cta-clip.big{height:56px;padding:0 22px;font-size:13px}
+  .viewer{height:440px}
+  .viewer-hint{right:14px}
+  .problem .hl{font-size:1.6rem;line-height:1.18}
+}

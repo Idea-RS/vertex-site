@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --k:#060608;--w1:#e6e6e6;--w2:#c4c4c4;--g1:#757575;--g2:#2e2e2e;--o:#ff4d00;
+  --k:#060608;--w1:#e6e6e6;--w2:#c4c4c4;--g1:#757575;--g2:#2e2e2e;--o:#f25a29;
   --sans:"Geist","Geist Fallback",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --mono:"Geist Mono","Geist Mono Fallback",ui-monospace,SFMono-Regular,Menlo,monospace;
   --canvas-offset:100svh;
@@ -115,8 +115,8 @@ img,svg{display:block}
 #topnav .term .prompt::after{content:" ~ $";color:var(--g1)}
 #topnav .term .txt{color:#ececeb}
 #topnav .term .cur{width:6px;height:12px;background:#d8d8d6;animation:blink 1s steps(2) infinite}
-#topnav .term[aria-pressed="true"]{background:rgba(255,77,0,.14);box-shadow:inset 0 0 0 1px rgba(255,77,0,.4)}
-#topnav .term[aria-pressed="true"] .led{background:var(--o);box-shadow:0 0 8px rgba(255,77,0,.9)}
+#topnav .term[aria-pressed="true"]{background:rgba(242,90,41,.14);box-shadow:inset 0 0 0 1px rgba(242,90,41,.4)}
+#topnav .term[aria-pressed="true"] .led{background:var(--o);box-shadow:0 0 8px rgba(242,90,41,.9)}
 @keyframes pulse{50%{opacity:.5}}
 #topnav .icon{width:32px;height:32px;display:inline-grid;place-items:center;border-radius:2px;color:#dcdcda;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:background .2s}
 #topnav .icon:hover{background:rgba(255,255,255,.13)}
@@ -368,7 +368,7 @@ main{position:relative;z-index:1;display:flex;flex-direction:column;gap:180px;pa
 .founders-tab-nav{display:flex;gap:12px;flex-wrap:wrap;z-index:2}
 .founder-tab-btn{display:inline-flex;align-items:center;gap:12px;padding:10px 22px;background:rgba(18,18,20,.7);border:1px solid rgba(255,255,255,.14);border-radius:2px;color:var(--w2);cursor:pointer;transition:all .2s ease;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
 .founder-tab-btn:hover{background:rgba(32,32,36,.9);color:#fff;border-color:rgba(255,255,255,.28)}
-.founder-tab-btn.active{background:rgba(255,77,0,.15);border-color:var(--o);color:#fff;box-shadow:0 0 16px rgba(255,77,0,.3), inset 0 1px 0 rgba(255,255,255,.25)}
+.founder-tab-btn.active{background:rgba(242,90,41,.15);border-color:var(--o);color:#fff;box-shadow:0 0 16px rgba(242,90,41,.3), inset 0 1px 0 rgba(255,255,255,.25)}
 .founder-tab-btn .tab-idx{color:var(--o);font-weight:700}
 .founder-tab-btn .tab-loc{color:var(--g1);font-size:10px;letter-spacing:.08em}
 .founder-tab-btn.active .tab-loc{color:rgba(255,255,255,.7)}
@@ -380,14 +380,14 @@ main{position:relative;z-index:1;display:flex;flex-direction:column;gap:180px;pa
 .founder-photo-wrap{position:relative;width:100%;max-width:280px;aspect-ratio:1/1.15;background:#0d0e12;overflow:hidden;border:1px solid rgba(255,255,255,.12)}
 .founder-photo{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(15%) contrast(105%);transition:filter .4s ease,transform .4s ease}
 .founder-photo-wrap:hover .founder-photo{filter:grayscale(0%) contrast(108%);transform:scale(1.02)}
-.founder-photo-wrap .photo-tag{position:absolute;bottom:8px;left:8px;z-index:2;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--o);background:rgba(0,0,0,.8);padding:3px 8px;border:1px solid rgba(255,77,0,.4)}
+.founder-photo-wrap .photo-tag{position:absolute;bottom:8px;left:8px;z-index:2;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--o);background:rgba(0,0,0,.8);padding:3px 8px;border:1px solid rgba(242,90,41,.4)}
 
 .founder-info{display:flex;flex-direction:column;gap:18px}
 .founder-role{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--o)}
 .founder-name{color:var(--w1);margin-top:2px}
 .founder-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .founder-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.04em;padding:5px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--w1);border-radius:2px}
-.founder-badge.honor-badge{background:rgba(255,77,0,.15);border-color:rgba(255,77,0,.5);color:#ff8142;box-shadow:0 0 14px rgba(255,77,0,.25)}
+.founder-badge.honor-badge{background:rgba(242,90,41,.15);border-color:rgba(242,90,41,.5);color:#ff8142;box-shadow:0 0 14px rgba(242,90,41,.25)}
 .founder-badge .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--o);box-shadow:0 0 6px var(--o)}
 
 .founder-desc{color:var(--w2);font-weight:400;line-height:1.6;text-wrap:pretty}
@@ -439,7 +439,7 @@ footer .signup input{height:46px;width:100%;padding:0 14px;color:#fff;background
   border:1px solid rgba(230,230,230,.22);border-radius:0;outline:none;
   font:500 15px/46px var(--sans);letter-spacing:-.01em;transition:border-color .2s,background .2s}
 footer .signup input::placeholder{color:var(--g1)}
-footer .signup input:focus{border-color:rgba(255,77,0,.65);background:rgba(0,0,0,.66)}
+footer .signup input:focus{border-color:rgba(242,90,41,.65);background:rgba(0,0,0,.66)}
 
 /* Arcade controls: a moulded cap sitting on a coloured body, with a real throw.
    The body is the drop-shadow layer, so pressing moves the cap down onto it. */
@@ -629,7 +629,7 @@ body.machine #topnav,body.machine #layout{display:none}
 .threeui-background{position:relative;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;isolation:isolate;background:#030304}
 .threeui-background>canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 #crt-host{position:absolute;inset:0}
-#machine-close{position:absolute;top:18px;right:22px;z-index:2;font-family:var(--mono);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--o);background:rgba(5,2,0,.7);border:1px solid rgba(255,77,0,.4);border-radius:9999px;padding:8px 14px;cursor:pointer;text-shadow:0 0 10px rgba(255,77,0,.6)}
+#machine-close{position:absolute;top:18px;right:22px;z-index:2;font-family:var(--mono);font-size:12px;line-height:16px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--o);background:rgba(5,2,0,.7);border:1px solid rgba(242,90,41,.4);border-radius:9999px;padding:8px 14px;cursor:pointer;text-shadow:0 0 10px rgba(242,90,41,.6)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* responsive */
 @media (max-width:1023px){
@@ -913,6 +913,7 @@ body.waitlist-mode footer .bottom {
   z-index: 2;
 }
 </style>
+<link rel="stylesheet" href="site/home.css">
 </head>
 <body class="waitlist-mode">
 <script>
@@ -947,13 +948,17 @@ body.waitlist-mode footer .bottom {
     <i class="cnr tl" aria-hidden="true"></i><i class="cnr tr" aria-hidden="true"></i><i class="cnr bl" aria-hidden="true"></i><i class="cnr br" aria-hidden="true"></i>
     <a class="logo" href="#top" aria-label="VERTEX"><span class="wordmark">VERTEX</span></a>
     <div class="center">
-      <a class="active blink" href="#top">FLIP</a>
-      <a class="blink" href="resources.html">Resources</a>
+      <a class="blink" href="#product">FLIP</a>
+      <a class="blink" href="#morph">How it works</a>
+      <a class="blink" href="#samples">Samples</a>
+      <a class="blink" href="#security">Security</a>
       <a class="blink" href="about.html">About</a>
+      <a class="blink" href="resources.html">Resources</a>
     </div>
     <div class="right">
       <button class="term arcade metal" id="termstatus" aria-pressed="false" title="System Status"><span class="led"></span><span class="prompt">vertex</span><span class="txt">online</span><span class="cur"></span></button>
       <a class="icon mail blink arcade metal" href="mailto:founder@tryvertex.tech" aria-label="Email founders" title="founder@tryvertex.tech"><svg viewBox="0 0 20 20"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
+      <a class="login blink" href="https://app.tryvertex.tech/sign-in">Log in</a>
       <a class="btn-join arcade metal" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book title="Book a demo (opens the booking page)">Book a demo</a>
       <button class="icon burger arcade metal" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="1.6" rx=".8"/><rect x="3" y="9.2" width="14" height="1.6" rx=".8"/><rect x="3" y="13.4" width="14" height="1.6" rx=".8"/></svg></button>
     </div>
@@ -973,13 +978,13 @@ body.waitlist-mode footer .bottom {
     <nav class="menu-links" aria-label="Full menu">
       <img crossorigin="anonymous" class="menu-ill" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/faffa858930f6901e16271424a7b32687d9d86dde0e5dbd7c305959f25eac76c.webp" alt="" aria-hidden="true">
       <div class="menu-nav">
-        <a href="#top">FLIP 2D→3D</a>
-        <a href="resources.html">Resources</a>
+        <a href="#product">FLIP</a>
+        <a href="#morph">How It Works</a>
+        <a href="#samples">Samples</a>
+        <a href="#security">Security</a>
         <a href="about.html">About</a>
-        <a href="#showcase">Formats &amp; Standards</a>
-        <a href="#work">What FLIP Does</a>
-        <a href="#services">How It Works</a>
-        <a href="#founders">Founders</a>
+        <a href="resources.html">Resources</a>
+        <a href="https://app.tryvertex.tech/sign-in">Log In</a>
         <a href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a Demo</a>
         <a href="mailto:founder@tryvertex.tech">Contact</a>
       </div>
@@ -1000,120 +1005,222 @@ body.waitlist-mode footer .bottom {
     <img crossorigin="anonymous" class="ill ill-cat" src="https://ublctyddhtbgaersvxxb.supabase.co/storage/v1/object/public/threeui-media/scene-images/embedded/985d9a577c6d076ab3833fbec7fc7b49b53957990ff81b2df65b642fa4f4c1e8.webp" alt="" aria-hidden="true">
     <div class="eyebrow"><span>Vertex — FLIP</span><hr class="rule" data-line><span>2D → 3D CAD</span></div>
     <article>
-      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" data-ps>2D drawings in. Checked 3D CAD out.</h1></div>
-      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>FLIP turns a PDF, DWG, DXF, scan or phone photo of an engineering drawing into a STEP model, then measures every stated dimension on it.</p></div>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" id="headline" data-ps>2D drawings in. Checked 3D CAD out.</h1></div>
+      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" id="subline" data-ps>FLIP turns a PDF, DWG, DXF, scan or phone photo of an engineering drawing into a STEP model, then measures every stated dimension on it.</p></div>
+      <script>
+      /* Headline drafts for review: ?h=2 or ?h=3 shows the other two. Runs before the page's scroll effects copy the text. */
+      (function () {
+        var D = {
+          '2': ['Stop redrawing parts in 3D by hand.', 'Give FLIP the 2D drawing. It builds the STEP model and measures every stated dimension on it.'],
+          '3': ['From the print to STEP, every dimension checked.', 'FLIP turns a 2D engineering drawing into a 3D CAD model, measures every stated dimension on it, and lists every size it had to guess.']
+        };
+        var h = new URLSearchParams(location.search).get('h'), d = D[h];
+        if (d) { document.getElementById('headline').textContent = d[0]; document.getElementById('subline').textContent = d[1]; }
+      })();
+      </script>
+      <div class="hero-ctas">
+        <a class="cta-clip" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book><span>Book a demo</span><span class="arr" aria-hidden="true">↗</span></a>
+        <a class="cta-ghost" href="#morph">See it on a real drawing <span class="arr" aria-hidden="true">↓</span></a>
+      </div>
     </article>
   </section>
 
-  <section class="grid-layout logos" id="showcase">
-    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Formats &amp; Standards</h2></div>
-    <hr class="rule" data-line>
-    <div class="grid">
-      <a href="#top" aria-label="PDF drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">PDF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Vector or scanned</span></div></div></a>
-      <a href="#top" aria-label="DWG and DXF files"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">DWG / DXF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">CAD drawing files</span></div></div></a>
-      <a href="#top" aria-label="Scans and phone photos"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SCANS &amp; PHOTOS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Shop prints</span></div></div></a>
-      <a href="#top" aria-label="ASME Y14.5"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ASME Y14.5</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Tolerances &amp; GD&amp;T</span></div></div></a>
-      <a href="#top" aria-label="ISO drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ISO</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">ISO drawings</span></div></div></a>
-      <a href="#top" aria-label="Chinese GB drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">GB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Chinese standard</span></div></div></a>
-      <a href="#top" aria-label="STEP output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STEP</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">3D CAD model out</span></div></div></a>
-      <a href="#top" aria-label="STL and GLB output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STL / GLB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Mesh &amp; web 3D out</span></div></div></a>
-      <a href="#top" aria-label="Opens in SolidWorks"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SOLIDWORKS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
-      <a href="#top" aria-label="Opens in Inventor"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">INVENTOR</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
-      <a href="#top" aria-label="Opens in NX and Fusion"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">NX · FUSION</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
-      <a href="#top" aria-label="Opens in Creo and Onshape"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">CREO · ONSHAPE</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
-    </div>
+  <section class="grid-layout sec problem" id="problem">
+    <div class="sec-head"><span class="kick">01 · The problem</span><hr class="rule" data-line></div>
+    <p class="hl">Shops tell us redrawing one part in 3D by hand takes an engineer <em>2 to 8 hours</em>, about <em>$80 to $300 a part</em>. And the drawings keep coming in 2D: customer prints, old PDFs, scans from the archive, each one waiting for someone to model it.</p>
+    <p class="sec-note">From the founders&#8217; interviews with manufacturers.</p>
   </section>
 
-  <div class="grid-layout featured" id="work">
-    <hr class="rule topline" data-line>
-    <div class="head">
-      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h1" data-ps>What FLIP Does</h2></div>
-      <div class="framed sub"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>A 2D engineering drawing in, a 3D CAD model out, and every stated dimension measured on the model.</p></div>
+  <section class="morph" id="morph" data-sample="/samples/engine/" aria-labelledby="morph-title">
+    <div class="grid-layout sec">
+      <div class="sec-head"><span class="kick">02 · On a real drawing</span><hr class="rule" data-line></div>
+      <h2 class="f-h2 sec-title" id="morph-title" data-ps>A four-stroke engine, from its drawing to a checked model.</h2>
     </div>
-    <div class="masonry">
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>PDF · DWG · DXF · Scan · Photo → STEP</p>
-          <h3 class="f-h3" data-ps>Drawing to 3D</h3>
-          <p class="desc f-p" data-ps>Upload a 2D drawing as a PDF, DWG, DXF, scan or phone photo. FLIP builds the 3D model and exports STEP, also STL and GLB. It reads ASME and ISO drawings, tolerances and GD&amp;T callouts, and Chinese GB drawings too.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Verified · Needs review · Not checked</p>
-          <h3 class="f-h3" data-ps>Every dimension checked</h3>
-          <p class="desc f-p" data-ps>Every stated dimension is measured on the model and numbered on the drawing. Click a number and the face it was measured on lights up. Each model gets a verdict: Verified, Needs review or Not checked.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Listed · Editable</p>
-          <h3 class="f-h3" data-ps>What FLIP guessed</h3>
-          <p class="desc f-p" data-ps>When a drawing doesn&#8217;t state a size, FLIP has to pick one. Every size it guessed is listed, and you can edit it.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Photo · Plain words · Standard tables</p>
-          <h3 class="f-h3" data-ps>Photo and text to CAD</h3>
-          <p class="desc f-p" data-ps>Attach a photo, say what part you need and answer a few short questions; FLIP builds it. Threads, clearance holes and bearings come from standard tables.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Click a face · Edit a size · Every version kept</p>
-          <h3 class="f-h3" data-ps>Click-a-face edits</h3>
-          <p class="desc f-p" data-ps>Click a face and describe the change in plain words, or edit a size directly. Every version is kept.</p>
-        </div>
-      </article>
-      <article class="card">
-        <div class="meta framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <p class="cats" data-ps>Standard · High effort</p>
-          <h3 class="f-h3" data-ps>Two engines</h3>
-          <p class="desc f-p" data-ps>Standard, and High effort for complex drawings.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <div class="grid-layout caps" id="services">
-    <div class="framed label"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>How It Works</h2></div>
-    <hr class="rule topline" data-line>
-    <div class="big f-h1 framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-      <p data-ps>On 10 drawings FLIP had never seen, its models matched 91% of 205 stated dimensions.</p>
-      <p data-ps>In a 41-model audit, FLIP never marked a wrong model Verified.</p>
-    </div>
-    <div class="cols">
-      <div class="inner">
-        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><span class="actionable">01 · Read</span></h3>
-          <p class="f-h4" data-ps>FLIP reads ASME and ISO drawings, including tolerances and GD&amp;T callouts. Chinese GB drawings too.</p>
-          <div class="tags f-p"><span>PDF</span><span>DWG</span><span>DXF</span><span>Scan</span><span>Phone photo</span></div>
-        </div>
-        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><span class="actionable">02 · Build</span></h3>
-          <p class="f-h4" data-ps>It builds the 3D model and exports STEP, also STL and GLB. Two engines: Standard, and High effort for complex drawings.</p>
-          <div class="tags f-p"><span>STEP</span><span>STL</span><span>GLB</span><span>Standard</span><span>High effort</span></div>
-        </div>
-        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><span class="actionable">03 · Measure</span></h3>
-          <p class="f-h4" data-ps>Every stated dimension is measured on the model and numbered on the drawing. Click a number and the face it was measured on lights up.</p>
-          <div class="tags f-p"><span>Every dimension</span><span>Numbered</span><span>Click to light</span></div>
-        </div>
-        <div class="cap framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
-          <h3 class="f-h4" data-ps><span class="actionable">04 · Verdict</span></h3>
-          <p class="f-h4" data-ps>Each model gets a verdict: Verified, Needs review or Not checked. Every size FLIP had to guess is listed and editable.</p>
-          <div class="tags f-p"><span>Verified</span><span>Needs review</span><span>Not checked</span><span>Guesses listed</span></div>
+    <div class="morph-track">
+      <div class="morph-pin">
+        <div class="grid-layout">
+          <div class="morph-stage framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+            <div class="morph-view">
+              <canvas class="morph-gl" aria-hidden="true"></canvas>
+              <svg class="morph-leads" aria-hidden="true"></svg>
+              <div class="morph-balloons" aria-hidden="true"></div>
+              <img class="morph-still" src="/samples/engine/morph-still.webp" alt="The four-stroke engine model FLIP built from its drawing, with six numbered dimensions, each on the face it was measured on." loading="lazy" decoding="async" width="1600" height="1357">
+              <p class="morph-loading" aria-hidden="true">loading the engine</p>
+            </div>
+            <div class="morph-side">
+              <ol class="morph-steps">
+          <li><span class="k">01 · Read</span><h3 class="f-h3">The drawing</h3><p>FLIP reads the sheet: the views, every stated dimension, the tolerances and GD&amp;T callouts.</p></li>
+          <li><span class="k">02 · Build</span><h3 class="f-h3">The 3D model</h3><p>It builds the solid, and you download it as STEP, also STL and GLB.</p></li>
+          <li><span class="k">03 · Measure</span><h3 class="f-h3">Every stated dimension</h3><p>Each is numbered on the drawing and measured on the model. Each number lights the face it was measured on.</p></li>
+          <li><span class="k">04 · Verdict</span><h3 class="f-h3">Needs review</h3><p>78 of 82 stated dimensions matched. FLIP couldn&#8217;t find 4 on the model, so it says Needs review instead of Verified, and lists the 8 sizes it had to guess.</p></li>
+              </ol>
+              <div class="morph-rail" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="morph-meta">Four-stroke engine · our own drawing · High effort · 45 min</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
+
+  <section class="grid-layout sec product" id="product">
+    <div class="sec-head"><span class="kick">03 · What FLIP does</span><hr class="rule" data-line></div>
+    <h2 class="f-h2 sec-title" data-ps>One drawing in. A model you can check.</h2>
+    <div class="cell-grid">
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">01</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h15v25H5z"/><path d="M8 12h9M8 16h6M8 20h8"/><path d="M24 16l7-4 7 4v9l-7 4-7-4z"/><path d="M24 16l7 4 7-4M31 20v9"/></svg></div>
+        <h3 class="f-h3" data-ps>Drawing to 3D</h3>
+        <p class="desc" data-ps>Upload a 2D drawing as a PDF, DWG, DXF, scan or phone photo. FLIP builds the 3D model and exports STEP, also STL and GLB.</p>
+        <p class="cats">PDF · DWG · DXF · scan · photo → STEP</p>
+      </article>
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">02</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="11" width="19" height="15" rx="1"/><circle cx="13.5" cy="18.5" r="4"/><path d="M8 11l2-3h7l2 3"/><path d="M27 12h9M27 17h6M27 22h9"/></svg></div>
+        <h3 class="f-h3" data-ps>Photo and text to CAD</h3>
+        <p class="desc" data-ps>Attach a photo, say what part you need and answer a few short questions; FLIP builds it. Threads, clearance holes and bearings come from standard tables.</p>
+        <p class="cats">Photo · plain words · standard tables</p>
+      </article>
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">03</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 14l12-7 12 7v14l-12 7-12-7z"/><path d="M7 14l12 7 12-7M19 21v14"/><path class="lit" d="M19 21l12-7v14l-12 7z"/><path d="M27 23l6 8.5-3 .4 1.7 3.4-1.5.8-1.7-3.5-2.3 2z"/></svg></div>
+        <h3 class="f-h3" data-ps>Click-a-face edits</h3>
+        <p class="desc" data-ps>Click a face and describe the change in plain words, or edit a size directly. Every version is kept.</p>
+        <p class="cats">Click a face · edit a size · every version kept</p>
+      </article>
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">04</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31h30M5 27v8M35 27v8"/><path d="M9 31l3-1.8v3.6zM31 31l-3-1.8v3.6z"/><circle cx="20" cy="15" r="7"/><path d="M16.8 15.2l2.3 2.3 4.4-4.6"/></svg></div>
+        <h3 class="f-h3" data-ps>Every dimension checked</h3>
+        <p class="desc" data-ps>Every stated dimension is numbered on the drawing and measured on the model. Click a number and the face it was measured on lights up.</p>
+        <p class="cats">Verified · Needs review · Not checked</p>
+      </article>
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">05</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31h30" stroke-dasharray="2 2.5"/><path d="M5 27v8M35 27v8"/><circle cx="20" cy="15" r="7" stroke-dasharray="2.2 2"/><path d="M17.8 13.3a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.8M20 19.6v.3"/></svg></div>
+        <h3 class="f-h3" data-ps>What FLIP guessed</h3>
+        <p class="desc" data-ps>When a drawing doesn&#8217;t state a size, FLIP has to pick one. Every size it guessed is listed, and you can edit it.</p>
+        <p class="cats">Listed · editable</p>
+      </article>
+      <article class="pcell framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cell-top"><span class="no">06</span><svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="9"/><rect x="5" y="22" width="30" height="9"/><path d="M9 13.5h6M9 26.5h15"/><circle cx="30.5" cy="13.5" r="1.3"/><circle cx="30.5" cy="26.5" r="1.3"/></svg></div>
+        <h3 class="f-h3" data-ps>Two engines</h3>
+        <p class="desc" data-ps>Standard for most drawings, and High effort for complex ones.</p>
+        <p class="cats">Standard · High effort</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="grid-layout sec samples" id="samples">
+    <div class="sec-head"><span class="kick">04 · Samples</span><hr class="rule" data-line></div>
+    <div class="sec-split">
+      <h2 class="f-h2 sec-title" data-ps>Real drawings, and the models FLIP built from them.</h2>
+      <p class="sec-sub" data-ps>Drag across a drawing to see its model. Turn any of them in 3D below.</p>
+    </div>
+    <div class="cmp-grid">
+      <figure class="cmp framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cmp-box" style="--x:50%">
+          <img class="cmp-a" src="/samples/engine/sheet-1200.webp" alt="The four-stroke engine&#8217;s 2D drawing" loading="lazy" decoding="async" width="1200" height="845">
+          <img class="cmp-b" src="/samples/engine/model.webp" alt="The 3D model FLIP built from it" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="cmp-tag l">Drawing</span><span class="cmp-tag r">Model</span>
+          <div class="cmp-handle" role="slider" tabindex="0" aria-label="Drawing or model: Four-stroke engine" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+        </div>
+        <figcaption><b>Four-stroke engine</b><span class="verdict nr">Needs review</span><span class="m">High effort · 45 min</span></figcaption>
+      </figure>
+      <figure class="cmp framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cmp-box" style="--x:50%">
+          <img class="cmp-a" src="/samples/bracket/sheet.webp" alt="The bracket&#8217;s 2D drawing" loading="lazy" decoding="async" width="750" height="750">
+          <img class="cmp-b" src="/samples/bracket/model.webp" alt="The 3D model FLIP built from it" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="cmp-tag l">Drawing</span><span class="cmp-tag r">Model</span>
+          <div class="cmp-handle" role="slider" tabindex="0" aria-label="Drawing or model: Bracket" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+        </div>
+        <figcaption><b>Bracket</b><span class="verdict ok">Verified</span><span class="m">14 min</span></figcaption>
+      </figure>
+      <figure class="cmp framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="cmp-box" style="--x:50%">
+          <img class="cmp-a" src="/samples/tube/sheet.webp" alt="The tube&#8217;s 2D drawing" loading="lazy" decoding="async" width="1179" height="795">
+          <img class="cmp-b" src="/samples/tube/model.webp" alt="The 3D model FLIP built from it" loading="lazy" decoding="async" width="1200" height="900">
+          <span class="cmp-tag l">Drawing</span><span class="cmp-tag r">Model</span>
+          <div class="cmp-handle" role="slider" tabindex="0" aria-label="Drawing or model: Tube" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+        </div>
+        <figcaption><b>Tube</b><span class="verdict nr">Needs review</span><span class="m">11 min</span></figcaption>
+      </figure>
+    </div>
+    <div class="viewer framed" aria-label="3D viewer"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="viewer-tabs" role="tablist" aria-label="Sample">
+        <button type="button" role="tab" aria-selected="true" data-model="/samples/engine/model.glb">Four-stroke engine</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-model="/samples/bracket/model.glb">Bracket</button>
+        <button type="button" role="tab" aria-selected="false" tabindex="-1" data-model="/samples/tube/model.glb">Tube</button>
+      </div>
+      <canvas tabindex="0" aria-label="The selected sample&#8217;s 3D model. Drag or use the arrow keys to turn it."></canvas>
+      <img class="viewer-still" src="/samples/engine/model.webp" alt="The four-stroke engine model FLIP built" loading="lazy" decoding="async" width="1200" height="900">
+      <p class="viewer-hint">Drag to turn · click, then scroll or pinch to zoom · view only</p>
+      <p class="viewer-status sr-only" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="grid-layout logos" id="showcase">
+    <div class="sec-head"><span class="kick">05 · Formats &amp; standards</span><hr class="rule" data-line></div>
+    <h2 class="f-h2 sec-title" data-ps>What goes in, and what comes out.</h2>
+    <div class="grid">
+      <a href="#samples" aria-label="PDF drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">PDF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Vector or scanned</span></div></div></a>
+      <a href="#samples" aria-label="DWG and DXF files"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">DWG / DXF</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">CAD drawing files</span></div></div></a>
+      <a href="#samples" aria-label="Scans and phone photos"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SCANS &amp; PHOTOS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Shop prints</span></div></div></a>
+      <a href="#samples" aria-label="ASME Y14.5"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ASME Y14.5</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Tolerances &amp; GD&amp;T</span></div></div></a>
+      <a href="#samples" aria-label="ISO drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">ISO</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">ISO drawings</span></div></div></a>
+      <a href="#samples" aria-label="Chinese GB drawings"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">GB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Chinese standard</span></div></div></a>
+      <a href="#samples" aria-label="STEP output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STEP</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">3D CAD model out</span></div></div></a>
+      <a href="#samples" aria-label="STL and GLB output"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">STL / GLB</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Mesh &amp; web 3D out</span></div></div></a>
+      <a href="#samples" aria-label="Opens in SolidWorks"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">SOLIDWORKS</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
+      <a href="#samples" aria-label="Opens in Inventor"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">INVENTOR</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Opens the STEP</span></div></div></a>
+      <a href="#samples" aria-label="Opens in NX and Fusion"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">NX · FUSION</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
+      <a href="#samples" aria-label="Opens in Creo and Onshape"><div class="cell with-dots"><div class="lines with-diagonal-lines"></div><div class="brand mono" data-ps style="flex-direction:column;gap:5px;align-items:center;text-align:center;"><span class="n" style="font-size:15px;color:var(--w1);letter-spacing:0.06em;">CREO · ONSHAPE</span><span style="font-family:var(--mono);font-size:10px;color:var(--g1);letter-spacing:0.08em;text-transform:uppercase;">Open the STEP</span></div></div></a>
+    </div>
+    <p class="sec-note">FLIP reads ASME Y14.5 and ISO drawings with their tolerances and GD&amp;T callouts, and Chinese GB drawings. Its STEP opens in SolidWorks, Inventor, NX, Fusion, Creo and Onshape.</p>
+  </section>
+
+
+  <section class="grid-layout sec numbers" id="numbers">
+    <div class="sec-head"><span class="kick">06 · Accuracy</span><hr class="rule" data-line></div>
+    <div class="num-grid">
+      <div class="num framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><b data-count="10">10</b><span>drawings FLIP had never seen</span></div>
+      <div class="num framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><b data-count="205">205</b><span>stated dimensions on them</span></div>
+      <div class="num framed hot"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><b data-count="91" data-suffix="%">91%</b><span>of them matched on FLIP&#8217;s models</span></div>
+      <div class="num framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><b data-count="41">41</b><span>models in an audit</span></div>
+      <div class="num framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><b data-count="0">0</b><span>wrong models marked Verified</span></div>
+    </div>
+    <p class="sec-note">On 10 drawings FLIP had never seen, its models matched 91% of 205 stated dimensions. In a 41-model audit, FLIP never marked a wrong model Verified.</p>
+  </section>
+
+  <section class="grid-layout sec compare" id="compare">
+    <div class="sec-head"><span class="kick">07 · Compared</span><hr class="rule" data-line></div>
+    <h2 class="f-h2 sec-title" data-ps>Four ways to get a 3D model from a 2D drawing.</h2>
+    <div class="tbl-wrap framed" role="region" aria-label="FLIP compared with three other ways" tabindex="0"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <table class="cmp-table">
+        <thead><tr><th scope="col"><span class="sr-only">Question</span></th><th scope="col" class="flip">FLIP</th><th scope="col">Redrawing by hand</th><th scope="col">An outsourced CAD service</th><th scope="col">A generic AI chatbot</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Time per part</th><td class="flip">Minutes to under an hour (11 to 45 min on the samples above)</td><td>2 to 8 hours of an engineer&#8217;s time, shops tell us</td><td>The service&#8217;s turnaround</td><td>Minutes</td></tr>
+          <tr><th scope="row">Checked against the drawing</th><td class="flip"><b class="y">Yes:</b> every stated dimension, measured on the model</td><td>Only if someone checks it</td><td>Depends on the service</td><td><b class="n">No</b></td></tr>
+          <tr><th scope="row">Lists what it guessed</th><td class="flip"><b class="y">Yes:</b> every guessed size, editable</td><td><b class="n">No</b></td><td>Only if you ask</td><td><b class="n">No</b></td></tr>
+          <tr><th scope="row">Editable afterwards</th><td class="flip"><b class="y">Yes:</b> click a face and describe the change, or edit a size; every version kept</td><td>Yes, in your CAD</td><td>Send it back with notes</td><td>Ask it again</td></tr>
+          <tr><th scope="row">Cost per part</th><td class="flip">We go through it on the demo call</td><td>About $80 to $300 of engineer time, shops tell us</td><td>A fee per part</td><td>A subscription</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note">FLIP&#8217;s times are the three samples on this page. The hand-redraw figures are what shops tell us.</p>
+  </section>
+
+  <section class="grid-layout sec security" id="security">
+    <div class="sec-head"><span class="kick">08 · Your drawings</span><hr class="rule" data-line></div>
+    <h2 class="f-h2 sec-title" data-ps>Your drawings are for making your model.</h2>
+    <div class="sec-grid">
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h3 class="f-h3" data-ps>Processed to make the model</h3><p data-ps>FLIP reads your drawing to build the 3D model and check it.</p></div>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h3 class="f-h3" data-ps>A person looks only to fix a problem</h3><p data-ps>The Vertex team may look at a drawing to fix a problem with it. You agree to this when you sign up.</p></div>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h3 class="f-h3" data-ps>An offline version is in development</h3><p data-ps>A version of FLIP that runs on your shop&#8217;s own machine is in development.</p></div>
+    </div>
+  </section>
 
   <hr class="rule grid-layout" data-line style="display:block;height:1px">
 
   <!-- Founders Section -->
   <section class="grid-layout founders-section" id="founders">
-    <div class="framed label" style="grid-column:1/-1;"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h2 class="f-h3" data-ps>Founders</h2></div>
+    <div class="sec-head"><span class="kick">09 · Founders</span><hr class="rule" data-line></div>
+    <div class="sec-split"><h2 class="f-h2 sec-title" data-ps>Who builds FLIP.</h2><a class="sec-link" href="about.html">About Vertex →</a></div>
     
     <div class="founders-tab-nav" role="tablist" aria-label="Founder profiles">
       <button class="founder-tab-btn arcade metal active" id="tab-btn-raahil" role="tab" aria-selected="true" aria-controls="panel-raahil" onclick="switchFounderTab('raahil')">
@@ -1201,7 +1308,7 @@ body.waitlist-mode footer .bottom {
       <p class="tag" data-ps>Book a Demo</p>
       <h3 class="lead f-h1" data-ps>Bring your hardest drawing.</h3>
       <p class="desc f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live, then go through every dimension FLIP measured.</p>
-      <div class="mail f-h1" data-ps><a href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book><span class="actionable">Book a demo</span> <span class="arr" aria-hidden="true">↗</span></a></div>
+      <div class="mail"><a class="cta-clip big" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book><span>Book a demo</span><span class="arr" aria-hidden="true">↗</span></a></div>
       <p class="alt f-p" data-ps>or email <a href="mailto:founder@tryvertex.tech">founder@tryvertex.tech</a></p>
       <p class="byline f-p" data-ps>Raahil Desai (Ahmedabad) · Shubh Patel (Georgia, USA) · tryvertex.tech</p>
     </div>
@@ -1238,7 +1345,7 @@ body.waitlist-mode footer .bottom {
   </div>
 
   <div class="grid-layout bottom">
-    <div class="links f-h3"><a class="blink" href="#top">FLIP 2D→3D</a><a class="blink" href="#showcase">Formats</a><a class="blink" href="#work">Features</a><a class="blink" href="#services">How It Works</a><a class="blink" href="#founders">Founders</a><a class="blink" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a Demo</a><a class="blink" href="mailto:founder@tryvertex.tech">Contact</a></div>
+    <div class="links f-h3"><a class="blink" href="#product">FLIP</a><a class="blink" href="#morph">How It Works</a><a class="blink" href="#samples">Samples</a><a class="blink" href="#security">Security</a><a class="blink" href="about.html">About</a><a class="blink" href="resources.html">Resources</a><a class="blink" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book>Book a Demo</a><a class="blink" href="mailto:founder@tryvertex.tech">Contact</a></div>
     <div class="social"><a href="mailto:founder@tryvertex.tech" aria-label="Email" title="Email"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a><a href="https://www.linkedin.com/company/tryvertextech/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.3 2.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5ZM2.8 7.5h3v9.9h-3V7.5Zm5.1 0h2.87v1.36h.04c.4-.73 1.38-1.5 2.83-1.5 3.03 0 3.59 1.9 3.59 4.38v5.66h-3v-5.02c0-1.2-.02-2.74-1.7-2.74-1.7 0-1.96 1.3-1.96 2.65v5.11h-3V7.5Z"/></svg></a><a href="https://www.instagram.com/vertexailabs?stkn=MXRiZThjMDJha2MxMA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></a></div>
     <p class="copy f-p">© 2026 Vertex · tryvertex.tech</p>
   </div>
@@ -2584,6 +2691,7 @@ FORMAT ........ 30 MINUTES. BRING YOUR HARDEST DRAWING;
 
 
 <script type="importmap">{"imports":{"three":"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js"}}</script>
+<script type="module" src="site/home.js"></script>
 <script type="module">
 import * as THREE from 'three';
 
@@ -2995,7 +3103,7 @@ const phoneTex = canvasTex(64, 128, (g, w, h) => { g.fillStyle = '#0b0f1a'; g.fi
 function drawPhone(t) {
   const g = phoneTex.userData.ctx, w = 64, h = 128; g.fillStyle = '#0b0f1a'; g.fillRect(0, 0, w, h);
   const y0 = -((t * 22) % 46);
-  for (let i = 0; i < 5; i++) { const y = y0 + i * 46; g.fillStyle = i % 2 ? '#1c2540' : '#22304f'; g.fillRect(6, y + 6, 52, 34); g.fillStyle = '#9fb4ff'; g.fillRect(10, y + 12, 22, 4); g.fillRect(10, y + 20, 40, 3); g.fillStyle = '#ff4d00'; g.fillRect(10, y + 30, 12, 5); }
+  for (let i = 0; i < 5; i++) { const y = y0 + i * 46; g.fillStyle = i % 2 ? '#1c2540' : '#22304f'; g.fillRect(6, y + 6, 52, 34); g.fillStyle = '#9fb4ff'; g.fillRect(10, y + 12, 22, 4); g.fillRect(10, y + 20, 40, 3); g.fillStyle = '#f25a29'; g.fillRect(10, y + 30, 12, 5); }
   g.fillStyle = '#0b0f1a'; g.fillRect(0, 0, w, 10); g.fillStyle = '#9fb4ff'; g.fillRect(24, 3, 16, 3);
   phoneTex.needsUpdate = true;
 }
@@ -3010,17 +3118,17 @@ const sideArtTex = canvasTex(1024, 2048, (g, w, h) => {
   speckle(g, w, h, 60000, ['#141414', '#0a0a0a', '#181818'], 1.8);
   g.save(); g.translate(0, h); g.scale(1, -1); // now y up, matches UV v
   const band = (x0, y0, x1, y1, wdt, col) => { g.strokeStyle = col; g.lineWidth = wdt; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
-  band(w * 0.05, 0, w * 0.95, h * 0.62, 150, '#ff4d00');
+  band(w * 0.05, 0, w * 0.95, h * 0.62, 150, '#f25a29');
   band(w * 0.05, -h * 0.12, w * 0.95, h * 0.5, 22, '#ffffff');
   band(w * 0.05, h * 0.16, w * 0.95, h * 0.78, 10, 'rgba(255,255,255,0.35)');
-  g.fillStyle = '#ff4d00'; g.beginPath(); g.moveTo(w * 0.3, h * 0.82); g.lineTo(w * 0.42, h * 0.98); g.lineTo(w * 0.18, h * 0.98); g.closePath(); g.fill();
+  g.fillStyle = '#f25a29'; g.beginPath(); g.moveTo(w * 0.3, h * 0.82); g.lineTo(w * 0.42, h * 0.98); g.lineTo(w * 0.18, h * 0.98); g.closePath(); g.fill();
   g.fillStyle = 'rgba(255,255,255,0.8)'; g.beginPath(); g.moveTo(w * 0.62, h * 0.86); g.lineTo(w * 0.7, h * 0.97); g.lineTo(w * 0.54, h * 0.97); g.closePath(); g.fill();
   g.restore();
   // vertical brand text along the back edge (drawn in canvas space; text reads bottom-to-top)
   g.save(); g.translate(150, h * 0.62); g.rotate(-Math.PI / 2);
   g.font = '700 190px "Geist", Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center';
   g.fillStyle = '#ffffff'; g.fillText('VERTEX', 0, 0);
-  g.font = '700 74px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('F L I P', 0, 150);
+  g.font = '700 74px "Geist Mono", monospace'; g.fillStyle = '#f25a29'; g.fillText('F L I P', 0, 150);
   g.restore();
   g.fillStyle = 'rgba(0,0,0,0.25)'; for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 2);
 });
@@ -3028,25 +3136,25 @@ sideArtTex.repeat.set(1 / 0.91, 1 / 2.06); sideArtTex.offset.set(0.38 / 0.91, 0)
 const bezelTex = canvasTex(1024, 768, (g, w, h) => {
   g.fillStyle = '#0a0a0a'; g.fillRect(0, 0, w, h);
   speckle(g, w, h, 20000, ['#101010', '#060606'], 1.6);
-  g.strokeStyle = '#ff4d00'; g.lineWidth = 6; g.strokeRect(70, 78, w - 140, h - 156);
+  g.strokeStyle = '#f25a29'; g.lineWidth = 6; g.strokeRect(70, 78, w - 140, h - 156);
   g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 2; g.strokeRect(58, 66, w - 116, h - 132);
-  g.font = '700 44px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX  ·  FLIP', w / 2, 40);
+  g.font = '700 44px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#f25a29'; g.fillText('VERTEX  ·  FLIP', w / 2, 40);
   g.font = '600 26px "Geist Mono", monospace'; g.fillStyle = '#e6e6e6'; g.fillText('◀ ▶ MOVE      ● FIRE      1 PLAYER      ESC LEAVE', w / 2, h - 40);
   g.fillStyle = '#050505'; g.fillRect(76, 84, w - 152, h - 168);
 });
 const panelTex = canvasTex(1024, 320, (g, w, h) => {
   g.fillStyle = '#121212'; g.fillRect(0, 0, w, h);
   speckle(g, w, h, 12000, ['#181818', '#0c0c0c'], 1.6);
-  g.strokeStyle = 'rgba(255,77,0,0.55)'; g.lineWidth = 3;
+  g.strokeStyle = 'rgba(242,90,41,0.55)'; g.lineWidth = 3;
   for (let i = 0; i < 6; i++) { g.beginPath(); for (let x = 0; x <= w; x += 8) { const y = h * 0.5 + Math.sin(x * 0.012 + i * 0.8) * (40 + i * 12); if (x === 0) g.moveTo(x, y); else g.lineTo(x, y); } g.stroke(); }
   g.font = '700 30px "Geist Mono", monospace'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#e6e6e6';
   g.fillText('MOVE', 190, h - 40); g.fillText('FIRE', 640, h - 40);
-  g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX', 370, 28); g.fillStyle = '#e6e6e6'; g.fillText('1 PLAYER', 940, 28);
+  g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#f25a29'; g.fillText('VERTEX', 370, 28); g.fillStyle = '#e6e6e6'; g.fillText('1 PLAYER', 940, 28);
   g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 2; g.strokeRect(20, 20, w - 40, h - 40);
 });
 const coinTex = canvasTex(256, 128, (g, w, h) => {
   g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, w, h); g.fillStyle = '#080808'; g.fillRect(70, 30, 20, 50); g.fillRect(166, 30, 20, 50);
-  g.fillStyle = '#ff4d00'; g.fillRect(40, 96, w - 80, 4); g.font = '700 16px "Geist Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#e6e6e6'; g.fillText('INSERT COIN', w / 2, 20);
+  g.fillStyle = '#f25a29'; g.fillRect(40, 96, w - 80, 4); g.font = '700 16px "Geist Mono", monospace'; g.textAlign = 'center'; g.fillStyle = '#e6e6e6'; g.fillText('INSERT COIN', w / 2, 20);
 });
 const signTex = canvasTex(512, 768, (g, w, h) => {
   g.clearRect(0, 0, w, h); g.fillStyle = '#e6e6e6';
@@ -3172,7 +3280,7 @@ const wallR = plane(24, 8, matWallR, 13.6, 3.8, -1); wallR.rotation.y = -Math.PI
     else if (kind === 'can') { cyl(0.07, 0.07, 0.28, canMat, cx, cy + 0.16, cz); }
     else { rbox(0.34, 0.34, 0.24, 0.03, darkMat, cx, cy + 0.19, cz); }
   }
-  const bannerTex = canvasTex(256, 1536, (g, w, h) => { g.fillStyle = '#0f0f0f'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2); g.font = '700 150px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('VERTEX', 0, 0); g.restore(); g.fillStyle = '#ff4d00'; g.fillRect(20, 40, w - 40, 6); g.fillRect(20, h - 46, w - 40, 6); });
+  const bannerTex = canvasTex(256, 1536, (g, w, h) => { g.fillStyle = '#0f0f0f'; g.fillRect(0, 0, w, h); g.save(); g.translate(w / 2, h / 2); g.rotate(-Math.PI / 2); g.font = '700 150px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#ffffff'; g.fillText('VERTEX', 0, 0); g.restore(); g.fillStyle = '#f25a29'; g.fillRect(20, 40, w - 40, 6); g.fillRect(20, h - 46, w - 40, 6); });
   const banner = plane(0.4, 2.4, std({ map: bannerTex, roughness: 0.6 }), -4.05, 6.1, z - depth + 0.12); banner.rotation.y = 0.04;
 })();
 
@@ -3661,7 +3769,7 @@ const pendants = [], pendantHit = [];
 const plasticTex = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); speckle(g, w, h, 40000, ['#e9e9e9', '#f4f4f4', '#dcdcdc', '#ffffff'], 1.5); g.fillStyle = 'rgba(0,0,0,0.035)'; for (let y = 0; y < h; y += 3) g.fillRect(0, y, w, 1); }, { repeat: [2, 2] });
 const grilleTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#1c1c1c'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 12) { g.fillStyle = '#050505'; g.fillRect(0, y, w, 6); g.fillStyle = '#2a2a2a'; g.fillRect(0, y + 6, w, 1); } }, { repeat: [1, 1] });
 const ventTex = grilleTex.clone(); ventTex.repeat.set(3, 1); ventTex.wrapS = ventTex.wrapT = THREE.RepeatWrapping; ventTex.needsUpdate = true;
-const brandTex = canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 58px "Geist"'; g.fillStyle = '#d8d8d8'; g.fillText('VRTX', 18, 50); g.font = '600 24px "Geist Mono"'; g.fillStyle = '#9a9a9a'; g.fillText('VISION · COLOR 14"', 20, 100); g.fillStyle = '#ff4d00'; g.fillRect(232, 30, 44, 40); g.fillStyle = '#000'; g.font = '700 30px "Geist"'; g.fillText('S', 244, 51); });
+const brandTex = canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'left'; g.font = '700 58px "Geist"'; g.fillStyle = '#d8d8d8'; g.fillText('VRTX', 18, 50); g.font = '600 24px "Geist Mono"'; g.fillStyle = '#9a9a9a'; g.fillText('VISION · COLOR 14"', 20, 100); g.fillStyle = '#f25a29'; g.fillRect(232, 30, 44, 40); g.fillStyle = '#000'; g.font = '700 30px "Geist"'; g.fillText('S', 244, 51); });
 const dialTex = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = '#cfcfcf'; g.lineWidth = 3; g.beginPath(); g.arc(128, 128, 118, 0, Math.PI * 2); g.stroke(); g.fillStyle = '#e6e6e6'; g.font = '700 22px "Geist Mono"'; g.textAlign = 'center'; g.textBaseline = 'middle'; for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + k / 12 * Math.PI * 2; g.fillText(String(k + 2), 128 + Math.cos(a) * 96, 128 + Math.sin(a) * 96); g.fillRect(128 + Math.cos(a) * 116 - 2, 128 + Math.sin(a) * 116 - 2, 4, 4); } });
 const crtStyles = {
   wood: { body: std({ map: woodTex, color: 0x9c7150, roughness: 0.6 }), bezel: std({ color: 0xa89c86, roughness: 0.6 }), panel: std({ color: 0x9d9280, roughness: 0.6 }) },
@@ -3722,14 +3830,14 @@ function makeCRT(g, w, h, d, style, ctex, i) {
 /* ================= CRT screens: seven FLIP facts drawn on canvases ================= */
 function flipScreen(n, title, line) { return function (g, w, h, t) {
   g.fillStyle = '#070707'; g.fillRect(0, 0, w, h);
-  g.strokeStyle = 'rgba(255,77,0,0.10)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(242,90,41,0.10)'; g.lineWidth = 1;
   for (let x = 0; x <= w; x += 32) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, h); g.stroke(); }
   for (let y = 0; y <= h; y += 32) { g.beginPath(); g.moveTo(0, y + 0.5); g.lineTo(w, y + 0.5); g.stroke(); }
   g.textBaseline = 'top'; g.textAlign = 'left';
-  g.fillStyle = '#ff4d00'; g.font = '700 16px "Geist Mono", monospace'; g.fillText('FLIP // ' + n, 32, 32);
+  g.fillStyle = '#f25a29'; g.font = '700 16px "Geist Mono", monospace'; g.fillText('FLIP // ' + n, 32, 32);
   g.fillStyle = '#e6e6e6'; g.font = '700 56px "Geist", Arial, sans-serif'; title.split('\n').forEach((s, i) => g.fillText(s, 32, 150 + i * 66));
   g.fillStyle = '#9a9a9a'; g.font = '700 17px "Geist Mono", monospace'; g.fillText(line, 32, 400);
-  if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#ff4d00'; g.fillRect(32 + g.measureText(line).width + 8, 400, 10, 18); }
+  if (Math.floor(t * 2) % 2 === 0) { g.fillStyle = '#f25a29'; g.fillRect(32 + g.measureText(line).width + 8, 400, 10, 18); }
 }; }
 const PORTFOLIO = [
   { title: 'Drawing to 3D', kind: 'FLIP', desc: 'A 2D engineering drawing in (PDF, DWG, DXF, a scan or a phone photo), a 3D CAD model out in STEP.', draw: flipScreen('01', 'Drawing\nto 3D', 'PDF · DWG · DXF → STEP') },
@@ -3859,7 +3967,7 @@ function gameStep(dt) {
 function gameDraw(t) {
   const g = G;
   g.fillStyle = '#1a0805'; g.fillRect(0, 0, GW, GH);
-  g.strokeStyle = 'rgba(255,77,0,0.18)'; g.lineWidth = 1;
+  g.strokeStyle = 'rgba(242,90,41,0.18)'; g.lineWidth = 1;
   for (let x = 0; x <= GW; x += 32) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, GH); g.stroke(); }
   for (let y = (t * 40) % 32; y <= GH; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(GW, y); g.stroke(); }
   g.font = '700 16px "Geist Mono", monospace'; g.textBaseline = 'top'; g.textAlign = 'left';
@@ -3871,7 +3979,7 @@ function gameDraw(t) {
     g.globalAlpha = 0.9; g.beginPath();
     for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, -1], [0, 1]]) { g.moveTo(cx, cy); g.lineTo(cx + dx * 320, cy + dy * 240); }
     g.stroke(); g.globalAlpha = 1;
-    g.fillStyle = '#ff4d00'; g.font = '700 54px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.font = '700 46px "Geist", Arial, sans-serif'; g.fillText('VERTEX', cx, 118); g.fillText('F L I P', cx, 166);
+    g.fillStyle = '#f25a29'; g.font = '700 54px "Geist", Arial, sans-serif'; g.textAlign = 'center'; g.font = '700 46px "Geist", Arial, sans-serif'; g.fillText('VERTEX', cx, 118); g.fillText('F L I P', cx, 166);
     if (Math.floor(t * 2) % 2 === 0) { g.font = '700 22px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('2D DRAWING  →  3D CAD', cx, 300); }
     g.font = '700 14px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('TRYVERTEX.TECH', cx, 340);
   } else {
@@ -3879,15 +3987,15 @@ function gameDraw(t) {
     g.textAlign = 'right'; g.fillText('LIVES ' + '♥'.repeat(Math.max(0, game.lives)), GW - 16, 12); g.textAlign = 'left';
     // player ship
     const px = game.px, py = GH - 44;
-    g.fillStyle = '#ff4d00'; g.beginPath(); g.moveTo(px, py - 18); g.lineTo(px + 18, py + 12); g.lineTo(px, py + 4); g.lineTo(px - 18, py + 12); g.closePath(); g.fill();
+    g.fillStyle = '#f25a29'; g.beginPath(); g.moveTo(px, py - 18); g.lineTo(px + 18, py + 12); g.lineTo(px, py + 4); g.lineTo(px - 18, py + 12); g.closePath(); g.fill();
     g.fillStyle = '#ffd0b0'; g.fillRect(px - 3, py - 6, 6, 10);
     g.fillStyle = '#ffb090'; for (const b of game.bullets) g.fillRect(b.x - 2, b.y - 8, 4, 12);
-    for (const e of game.enemies) { g.fillStyle = '#ff4d00'; g.fillRect(e.x - e.s / 2, e.y - e.s / 2, e.s, e.s); g.fillStyle = '#0c0302'; g.fillRect(e.x - e.s / 4, e.y - e.s / 6, e.s / 8, e.s / 5); g.fillRect(e.x + e.s / 8, e.y - e.s / 6, e.s / 8, e.s / 5); }
+    for (const e of game.enemies) { g.fillStyle = '#f25a29'; g.fillRect(e.x - e.s / 2, e.y - e.s / 2, e.s, e.s); g.fillStyle = '#0c0302'; g.fillRect(e.x - e.s / 4, e.y - e.s / 6, e.s / 8, e.s / 5); g.fillRect(e.x + e.s / 8, e.y - e.s / 6, e.s / 8, e.s / 5); }
     for (const p of game.parts) { g.fillStyle = `rgba(255,120,60,${p.l * 2})`; g.fillRect(p.x, p.y, 4, 4); }
-    g.strokeStyle = 'rgba(255,77,0,0.5)'; g.beginPath(); g.moveTo(0, GH - 24); g.lineTo(GW, GH - 24); g.stroke();
+    g.strokeStyle = 'rgba(242,90,41,0.5)'; g.beginPath(); g.moveTo(0, GH - 24); g.lineTo(GW, GH - 24); g.stroke();
     g.textAlign = 'center';
-    if (!game.running && !game.over) { g.font = '900 40px "Geist", Arial, sans-serif'; g.fillStyle = '#ff4d00'; g.fillText('VERTEX', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; if (Math.floor(t * 2) % 2 === 0) g.fillText('PRESS SPACE TO START', 256, 200); g.font = '700 13px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('← →  MOVE     SPACE  FIRE     ESC  LEAVE', 256, 240); }
-    if (game.over) { g.font = '900 44px "Geist", Arial, sans-serif'; g.fillStyle = '#ff4d00'; g.fillText('GAME OVER', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('SCORE ' + game.score + '   BEST ' + game.best, 256, 190); if (Math.floor(t * 2) % 2 === 0) g.fillText('SPACE TO RESTART', 256, 230); }
+    if (!game.running && !game.over) { g.font = '900 40px "Geist", Arial, sans-serif'; g.fillStyle = '#f25a29'; g.fillText('VERTEX', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; if (Math.floor(t * 2) % 2 === 0) g.fillText('PRESS SPACE TO START', 256, 200); g.font = '700 13px "Geist Mono", monospace'; g.fillStyle = '#ff6a2a'; g.fillText('← →  MOVE     SPACE  FIRE     ESC  LEAVE', 256, 240); }
+    if (game.over) { g.font = '900 44px "Geist", Arial, sans-serif'; g.fillStyle = '#f25a29'; g.fillText('GAME OVER', 256, 130); g.font = '700 18px "Geist Mono", monospace'; g.fillStyle = '#ffb090'; g.fillText('SCORE ' + game.score + '   BEST ' + game.best, 256, 190); if (Math.floor(t * 2) % 2 === 0) g.fillText('SPACE TO RESTART', 256, 230); }
   }
   // scanlines + vignette
   g.fillStyle = 'rgba(0,0,0,0.22)'; for (let y = 0; y < GH; y += 4) g.fillRect(0, y, GW, 2);
@@ -4729,7 +4837,7 @@ window.ThreeUICrt = { mountCrt, createCrtRenderer, CRT_STYLES, CRT_DEFAULTS, CRT
 (function () {
 /* once a row is this far into the band it is committed and the floor speed takes over */
 const COMMIT = 0.4;
-const DEFAULTS = { point: 0.68, band: 260, density: 2, size: 1.25, spread: 220, gravity: 0.35, drift: 0.7, swirl: 60, stagger: 0.55, fade: 0.85, settle: 0.7, hold: 1.15, smoothing: 0.26, tintA: [1.0, 0.3, 0.0], tintB: [1.0, 0.82, 0.2] };
+const DEFAULTS = { point: 0.68, band: 260, density: 2, size: 1.25, spread: 220, gravity: 0.35, drift: 0.7, swirl: 60, stagger: 0.55, fade: 0.85, settle: 0.7, hold: 1.15, smoothing: 0.26, tintA: [0.95, 0.35, 0.16], tintB: [1.0, 0.82, 0.2] };
 const HASH = `
 float hash (vec2 p) {
   return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -5790,7 +5898,7 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
   // Canvas UI Particle Scroll over the page content: text and images below the formation line dissolve
   // into orange/yellow grains and reassemble as they scroll up; the live DOM blurs in once a block has landed.
   if (window.ParticleScroll && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.body.classList.contains('waitlist-mode')) {
-    window.__ps = window.ParticleScroll.mountParticleScroll('[data-ps]', { point: 0.68, band: 330, density: 2, size: 1.25, spread: 200, gravity: 0.35, drift: 0.9, swirl: 70, stagger: 0.55, fade: 0.42, settle: 0.7, hold: 1.15, smoothing: 0.26, tintA: [1.0, 0.3, 0.0], tintB: [1.0, 0.82, 0.2] });
+    window.__ps = window.ParticleScroll.mountParticleScroll('[data-ps]', { point: 0.68, band: 330, density: 2, size: 1.25, spread: 200, gravity: 0.35, drift: 0.9, swirl: 70, stagger: 0.55, fade: 0.42, settle: 0.7, hold: 1.15, smoothing: 0.26, tintA: [0.95, 0.35, 0.16], tintB: [1.0, 0.82, 0.2] });
   }
   // ThreeUI <TerrainPlumeCanvas variant="sunset-drive" /> behind the footer copy.
   if (window.ThreeUITerrainPlume && !window.__plume) {
@@ -5993,6 +6101,9 @@ window.__sheet = {group, mat, uni, renderer, scene, camera, mesh,
   }
   var CTAS = [
     ['#topnav .btn-join', 'demo_nav'],
+    ['.hero-ctas .cta-clip', 'demo_hero'],
+    ['.hero-ctas .cta-ghost', 'see_drawing'],
+    ['#topnav a.login', 'login_nav'],
     ['.menu-nav a[data-book]', 'demo_menu'],
     ['#waitlist .threeui-page-button', 'demo_card'],
     ['#people .mail a', 'demo_contact'],
