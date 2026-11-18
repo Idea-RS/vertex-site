@@ -44,7 +44,7 @@ export default [{
       ${vcard('nr', 'Needs review', 'Something needs a person&#8217;s eye: a dimension FLIP couldn&#8217;t find on the model, one that doesn&#8217;t match, or a review that wasn&#8217;t confirmed by a second one. FLIP lists what to check.')}
       ${vcard('nc', 'Not checked', 'No size was measured on this model, so FLIP makes no claim about it.')}
     </div>
-    <figure class="shot framed" style="grid-column:1/-1;margin-top:12px">${C}<img class="frame-img" src="/images/app/needs-review.webp" alt="The tube sample in FLIP: Needs review, with the notes to check" loading="lazy" decoding="async" width="1600" height="1000"><figcaption>The tube sample in FLIP: Needs review, with what to check.</figcaption></figure>
+    <p class="sec-note"><a class="sec-link" href="/samples/engine/">A Needs review sample, every check listed →</a></p>
   </section>
 
   <section class="grid-layout sec" id="checked">

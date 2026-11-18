@@ -2,11 +2,13 @@ import { C, kick, hero, closing, mail } from '../layout.mjs';
 
 // Every line here is an approved fact (W01_PROMPT.md) or checked in the product repo: docs/DATA_MAP.md (the server on
 // AWS Lightsail, us-east-2; the library in Supabase; pictures and text of a drawing to the AI model provider; delete
-// is a move to Trash), infra/Caddyfile (HTTPS). The AI provider's training terms are left out on purpose (W01 decision).
+// is a move to Trash), infra/Caddyfile (HTTPS). The delete and training answers are W01 decisions (19 Nov); the AI provider stays
+// unnamed here, and no list of companies or the Supabase region (W01 decision).
 const FAQ = [
   ['Where do my drawings go?', `<p>To FLIP&#8217;s storage and its processing server. Your library (drawings, models and results) is stored with Supabase. The server that builds and checks models runs on AWS Lightsail, in the Ohio region (us-east-2).</p><p>To read a drawing and build the model, FLIP sends pictures and text from the drawing to an AI model provider. Connections to FLIP use HTTPS.</p>`],
   ['Who can see them?', `<p>You and the people in your FLIP workspace. The Vertex team may look at a drawing to fix a problem with it; you agree to this before you start.</p>`],
-  ['Can I delete them?', `<p>Deleting a part in FLIP moves it to Trash. To have your account and your library deleted, write to ${mail('email_page')}.</p>`],
+  ['Can I delete them?', `<p>Deleting a part moves it to Trash. Email ${mail('email_page')} and we&#8217;ll delete your library and the files on our processing server.</p>`],
+  ['Do you train on them?', `<p>We don&#8217;t train AI models on your drawings. If a job fails, a founder may look at it to fix the problem.</p>`],
   ['Can FLIP run offline?', `<p>Not yet. A version that runs on your shop&#8217;s own machine is in development.</p>`],
 ];
 

@@ -41,7 +41,7 @@ const privacy = {
         <li><strong>Microsoft:</strong> the demo booking page.</li>
       </ul>
       <h2>How long we keep it, and deleting it</h2>
-      <p>Deleting a part in FLIP moves it to Trash. To have your account and library deleted, write to ${mail('email_page')}. ${TODO('retention periods for each kind of data, and what a deletion request removes (server copies, backups, providers)')}.</p>
+      <p>Deleting a part moves it to Trash. Email ${mail('email_page')} and we&#8217;ll delete your library and the files on our processing server. ${TODO('retention periods for each kind of data, and what a deletion request removes from backups and providers')}.</p>
       <h2>Your rights</h2>
       <p>${TODO('which laws apply (for example GDPR, UK GDPR, CCPA) and the rights and response times we commit to')}.</p>
       <h2>Changes</h2>

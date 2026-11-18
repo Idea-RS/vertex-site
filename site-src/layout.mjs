@@ -126,7 +126,7 @@ function footer() {
   <div class="grid-layout bottom">
     <div class="links f-h3">${[...MENU.map(([, h, l]) => `<a class="blink" href="${h}">${l}</a>`), book('demo_footer', 'blink', 'Book a Demo'), `<a class="blink" href="mailto:${MAIL}" data-cta="email_footer">Contact</a>`].join('')}</div>
     <div class="social"><a href="mailto:${MAIL}" aria-label="Email" title="Email" data-cta="email_footer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a></div>
-    <p class="copy f-p">© 2026 Vertex · tryvertex.tech · <a href="/privacy/">Privacy (draft)</a> · <a href="/terms/">Terms (draft)</a></p>
+    <p class="copy f-p">© 2026 Vertex · tryvertex.tech</p>
   </div>
 </footer>`;
 }

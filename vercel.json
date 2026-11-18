@@ -48,7 +48,7 @@
       "permanent": true
     },
     {
-      "source": "/samples/:s(engine|bracket|tube)",
+      "source": "/samples/:s(engine|bracket)",
       "destination": "/samples/:s/",
       "permanent": true
     },

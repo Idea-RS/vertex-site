@@ -17,12 +17,6 @@ const SAMPLES = [
     lede: 'Verified: every stated dimension FLIP could measure matches, and two independent reviews found nothing wrong.',
     alt: 'The bracket drawing: front, top and side views with their dimensions, and an isometric view',
   },
-  {
-    k: 'tube', name: 'Tube', cls: 'nr', meta: '11 min', source: 'Our own drawing',
-    sheet: '/samples/tube/sheet.webp', w: 1179, h: 795,
-    lede: 'Needs review: 43 of 50 checks match. Four went to the reviewers and three are notes; one visual review found nothing wrong, and Verified needs a second that agrees.',
-    alt: 'The tube drawing: top and two side views with their dimensions, and a rendered view',
-  },
 ];
 
 const RESULT = { match: 'Matches', differs: 'Doesn&#8217;t match', not_found: 'Not found on the model', not_measured: 'To the reviewers', note: 'Note', review: 'To the reviewers', not_modelled: 'Not modelled' };
@@ -99,15 +93,15 @@ const index = {
   path: '/samples/',
   nav: 'samples',
   title: 'Samples: real drawings and the 3D models FLIP built | Vertex',
-  description: 'Three engineering drawings and the 3D models FLIP built from them, with every dimension it checked and every size it had to guess. View only.',
+  description: 'Two engineering drawings and the 3D models FLIP built from them, with every dimension it checked and every size it had to guess. View only.',
   body: `
   ${hero({
     eyebrow: 'Samples', right: 'View only',
     h1: 'Real drawings, and the models FLIP built from them.',
-    lede: 'Three drawings that are ours to show. Open one to see every dimension FLIP checked, each linked to the face it was measured on.',
+    lede: 'Two drawings that are ours to show. Open one to see every dimension FLIP checked, each linked to the face it was measured on.',
   })}
   <section class="grid-layout sec">
-    ${kick('', 'Three samples')}
+    ${kick('', 'Two samples')}
     <div class="sample-cards" style="margin-top:22px">
       ${SAMPLES.map((s) => `<a class="scard framed" href="/samples/${s.k}/">${C}
         <div class="pic"><img class="d" src="${s.k === 'engine' ? '/samples/engine/sheet-1200.webp' : s.sheet}" alt="${s.alt}" loading="lazy" decoding="async"><img class="m" src="/samples/${s.k}/model.webp" alt="" loading="lazy" decoding="async"></div>

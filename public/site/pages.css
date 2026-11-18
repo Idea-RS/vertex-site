@@ -85,7 +85,7 @@ body.menu-open{overflow:hidden}
 .limits .framed p,.two p{color:var(--w2);font-size:15px;line-height:23px;font-weight:500;text-wrap:pretty}
 
 /* ---------- samples ---------- */
-.sample-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sample-cards{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .scard{display:flex;flex-direction:column;padding:0;transition:border-color .25s}
 .scard:hover{border-color:rgba(230,230,230,.22)}
 .scard .pic{position:relative;aspect-ratio:4/3;background:#08080a;overflow:hidden}
@@ -197,7 +197,7 @@ body.menu-open{overflow:hidden}
   .feature .copy,.feature.flip-side .copy{grid-column:1/-1;grid-row:auto;padding:0}
   .feature .shot,.feature.flip-side .shot{grid-column:1/-1;grid-row:auto}
   .steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .verdicts,.sample-cards,.guides{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .verdicts,.guides{grid-template-columns:repeat(2,minmax(0,1fr))}
   .people{grid-template-columns:1fr}
   .prose,.byline{grid-column:1/-1}
   .sp-grid{grid-template-columns:1fr}
