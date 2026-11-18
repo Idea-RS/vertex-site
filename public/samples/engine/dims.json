@@ -1,0 +1,123 @@
+{
+ "sample": "engine",
+ "verdict": "Needs review",
+ "engine": "high",
+ "seconds": 2685.0,
+ "counts": {
+  "stated": 82,
+  "matched": 78,
+  "not_found": 4,
+  "failed": 0
+ },
+ "guessed": 8,
+ "sheet_px": [
+  4096,
+  2864
+ ],
+ "crop": [
+  58,
+  15,
+  4040,
+  2821
+ ],
+ "balloons": [
+  {
+   "n": 63,
+   "label": "Piston land Ø79 (1)",
+   "written": "Ø79",
+   "measured": "79 mm",
+   "result": "pass",
+   "faces": [
+    178
+   ],
+   "box": [
+    2889.0,
+    1201.0,
+    2962.0,
+    1240.0
+   ]
+  },
+  {
+   "n": 44,
+   "label": "Rod beam thickness 18",
+   "written": "18",
+   "measured": "18 mm",
+   "result": "pass",
+   "faces": [
+    84,
+    87
+   ],
+   "box": [
+    1344.0,
+    1745.0,
+    1397.0,
+    1783.0
+   ]
+  },
+  {
+   "n": 33,
+   "label": "Rod centres 201.20",
+   "written": "201.20",
+   "measured": "201.2 mm",
+   "result": "pass",
+   "faces": [
+    1,
+    94
+   ],
+   "box": [
+    882.0,
+    1351.0,
+    1016.0,
+    1389.0
+   ]
+  },
+  {
+   "n": 1,
+   "label": "Crank web counterweight R80",
+   "written": "R80",
+   "measured": "80 mm",
+   "result": "pass",
+   "faces": [
+    73
+   ],
+   "box": [
+    218.0,
+    349.0,
+    291.0,
+    388.0
+   ]
+  },
+  {
+   "n": 3,
+   "label": "Crank main journal Ø72",
+   "written": "Ø72",
+   "measured": "72 mm",
+   "result": "pass",
+   "faces": [
+    79
+   ],
+   "box": [
+    1151.0,
+    556.0,
+    1224.0,
+    594.0
+   ]
+  },
+  {
+   "n": 15,
+   "label": "Rear flange Ø144",
+   "written": "Ø144",
+   "measured": "144 mm",
+   "result": "pass",
+   "faces": [
+    18
+   ],
+   "box": [
+    2723.0,
+    492.0,
+    2817.0,
+    530.0
+   ]
+  }
+ ]
+}
