@@ -59,7 +59,7 @@ export function mountViewer(root) {
 
     const draw = () => {
       if (!current) return;
-      const d = fitDistance(camera, current.radius * 1.5, current.radius * 1.5, 1.0) * state.zoom;
+      const d = fitDistance(camera, current.radius * 1.8, current.radius * 1.8, 1.0) * state.zoom;
       orbitCamera(camera, new THREE.Vector3(), d, state.az, state.el);
       renderer.render(scene, camera);
     };

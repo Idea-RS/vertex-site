@@ -41,7 +41,8 @@ body.waitlist-mode #topnav .login{display:inline-flex !important}
 .cta-clip:focus-visible,.cta-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
 /* ---------- 01 the problem: words light up as it scrolls by ---------- */
-.problem .hl{grid-column:1/-1;margin-top:30px;max-width:66rem;font-size:clamp(1.75rem,3.3vw,3.1rem);line-height:1.13;letter-spacing:-.032em;font-weight:500;text-wrap:pretty}
+.problem .problem-title{margin:24px 0 0;max-width:62rem}
+.problem .hl{grid-column:1/-1;margin-top:34px;max-width:60rem;font-size:clamp(1.45rem,2.5vw,2.35rem);line-height:1.13;letter-spacing:-.032em;font-weight:500;text-wrap:pretty}
 .problem .hl em{font-style:normal}
 .hl .w{color:#2d2d30;transition:color .35s ease}
 .hl .w.lit{color:var(--w1)}
@@ -205,5 +206,17 @@ body.waitlist-mode #topnav .login{display:inline-flex !important}
   .cta-clip.big{height:56px;padding:0 22px;font-size:13px}
   .viewer{height:440px}
   .viewer-hint{right:14px}
-  .problem .hl{font-size:1.6rem;line-height:1.18}
+  .problem .hl{font-size:1.4rem;line-height:1.22}
 }
+
+/* ---------- links into the other pages ---------- */
+a.pcell{color:inherit}
+.pcell .go{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--g1);transition:color .2s}
+.pcell:hover .go,.pcell:focus-visible .go{color:var(--o)}
+.pcell:focus-visible{outline:2px solid rgba(255,255,255,.5);outline-offset:2px}
+.cmp figcaption b a{color:inherit}
+.cmp figcaption b a:hover{color:var(--o)}
+.morph-meta a{color:var(--w2);text-decoration:underline;text-underline-offset:3px}
+.morph-meta a:hover{color:var(--o)}
+footer .copy a{color:var(--w2)}
+footer .copy a:hover{color:var(--o)}

@@ -15,8 +15,8 @@ export const KEEP_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_con
 /** the main buttons, by fixed name; the iframe page maps each to its element */
 export const CTAS = [
   "demo_nav", "demo_hero", "demo_menu", "demo_card", "demo_contact", "demo_footer",
-  "see_drawing", "login_nav",
-  "email_nav", "email_menu", "email_contact", "email_founders", "email_footer",
+  "demo_page", "see_drawing", "login_nav",
+  "email_nav", "email_menu", "email_contact", "email_page", "email_founders", "email_footer",
 ] as const;
 export type Cta = (typeof CTAS)[number];
 

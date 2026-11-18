@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to convert a PDF drawing to a STEP file | Vertex</title>
+<meta name="description" content="How to turn a 2D engineering drawing in a PDF into a 3D STEP model: vector and scanned PDFs, building the model view by view, the common mistakes, and checking it against the drawing.">
+<link rel="canonical" href="https://www.tryvertex.tech/resources/pdf-to-step/">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vertex">
+<meta property="og:title" content="How to convert a PDF drawing to a STEP file | Vertex">
+<meta property="og:description" content="How to turn a 2D engineering drawing in a PDF into a 3D STEP model: vector and scanned PDFs, building the model view by view, the common mistakes, and checking it against the drawing.">
+<meta property="og:url" content="https://www.tryvertex.tech/resources/pdf-to-step/">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site/base.css">
+<link rel="stylesheet" href="/site/components.css">
+<link rel="stylesheet" href="/site/pages.css">
+</head>
+<body class="page ">
+<a class="skip" href="#main">Skip to the content</a>
+<div class="grain" aria-hidden="true"></div>
+<nav id="topnav" class="f-nav" aria-label="Main">
+  <div class="pillbar">
+    <i class="ex ex-b" aria-hidden="true"></i>
+    <i class="frame" aria-hidden="true"></i>
+    <i class="glint" aria-hidden="true"></i>
+    <i class="cnr tl" aria-hidden="true"></i><i class="cnr tr" aria-hidden="true"></i><i class="cnr bl" aria-hidden="true"></i><i class="cnr br" aria-hidden="true"></i>
+    <a class="logo" href="/" aria-label="Vertex, home"><span class="wordmark">VERTEX</span></a>
+    <div class="center">
+      <a class="blink" href="/flip/">FLIP</a>
+      <a class="blink" href="/how-it-works/">How it works</a>
+      <a class="blink" href="/samples/">Samples</a>
+      <a class="blink" href="/security/">Security</a>
+      <a class="blink" href="/about/">About</a>
+      <a class="blink active" href="/resources/" aria-current="page">Resources</a>
+    </div>
+    <div class="right">
+      <span class="term arcade metal" aria-hidden="true"><span class="led"></span><span class="prompt">vertex</span><span class="txt">online</span><span class="cur"></span></span>
+      <a class="icon mail blink arcade metal" href="mailto:founder@tryvertex.tech" aria-label="Email the founders" title="founder@tryvertex.tech" data-cta="email_nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a>
+      <a class="login blink" href="https://app.tryvertex.tech/sign-in" data-cta="login_nav">Log in</a>
+      <a class="btn-join arcade metal" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_nav">Book a demo</a>
+      <button class="icon burger arcade metal" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="1.6" rx=".8"/><rect x="3" y="9.2" width="14" height="1.6" rx=".8"/><rect x="3" y="13.4" width="14" height="1.6" rx=".8"/></svg></button>
+    </div>
+  </div>
+</nav>
+
+<div class="menu" id="menu" hidden>
+  <div class="menu-panel framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <button class="menu-close" type="button" aria-label="Close menu">[✕] close</button>
+    <nav class="menu-nav" aria-label="Full menu">
+      <a href="/">Home</a>
+      <a href="/flip/">FLIP</a>
+      <a href="/how-it-works/">How it works</a>
+      <a href="/samples/">Samples</a>
+      <a href="/security/">Security</a>
+      <a href="/about/">About</a>
+      <a href="/resources/">Resources</a>
+      <a href="/use-cases/">Use cases</a>
+      <a href="https://app.tryvertex.tech/sign-in">Log in</a>
+      <a class="" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_menu">Book a demo</a>
+    </nav>
+    <div class="menu-foot">
+      <p><b>founder@tryvertex.tech</b></p>
+      <p>Ahmedabad, India &amp; Georgia, USA</p>
+      <p>2D drawings → 3D CAD</p>
+    </div>
+  </div>
+</div>
+
+<div id="layout">
+<div class="vrules" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<main id="main">
+
+  
+  <section class="grid-layout phero">
+    <div class="eyebrow"><span><a href="/resources/">Resources</a> / Guide</span><hr class="rule" data-line><span>PDF → STEP</span></div>
+    <article>
+      <div class="framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><h1 class="f-h0" data-ps>How to convert a PDF drawing to a STEP file</h1></div>
+      <div class="framed lede"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i><p class="f-h4" data-ps>What is in a PDF drawing, how a 3D model is built from it by hand, what goes wrong, and how to check the result.</p></div>
+      
+    </article>
+  </section>
+  <section class="grid-layout sec">
+    <p class="byline">From the Vertex team · November 2026</p>
+    <article class="prose">
+      <p>A PDF drawing is a picture of a part: its views, its dimensions, its notes. A STEP file is the part itself, as a 3D solid that CAD and CAM programs can open. There is no button that turns one into the other: the solid has to be built from what the drawing says.</p>
+      <h2>What is in the PDF</h2>
+      <p>PDF drawings come in two kinds. A <strong>vector PDF</strong>, exported from CAD, keeps its lines and text as geometry; many CAD programs can import its lines as a 2D sketch. A <strong>scanned PDF</strong> is pixels, like a photo of a print; its lines have to be traced or rebuilt.</p>
+      <p>Either way, the numbers on the drawing are what count. Many drawings say so in the title block (&#8220;do not scale drawing&#8221;): build to the stated dimensions, not to what the picture measures.</p>
+      <h2>Building the model by hand</h2>
+      <ol>
+        <li><strong>Read the sheet first.</strong> Find the units, the scale and the projection. ISO drawings usually use first-angle projection and ASME drawings third-angle; mixing them up mirrors the part.</li>
+        <li><strong>Pick the base feature.</strong> Sketch the main profile from the view that shows it best, using the stated dimensions.</li>
+        <li><strong>Add the features view by view.</strong> Extrude or revolve, then add holes, slots, fillets and chamfers from the views and sections that show them.</li>
+        <li><strong>Write down what you assumed.</strong> Drawings often leave sizes out. Note every size you had to choose.</li>
+        <li><strong>Check every dimension</strong> on the model against the drawing (see <a href="/resources/checking-a-model/">Checking a 3D model against its drawing</a>).</li>
+        <li><strong>Export STEP.</strong> It opens in SolidWorks, Inventor, NX, Fusion, Creo and Onshape.</li>
+      </ol>
+      <p>Shops tell us this takes an engineer 2 to 8 hours a part, about $80 to $300.</p>
+      <h2>What goes wrong</h2>
+      <ul>
+        <li>A projection or a view read the wrong way round.</li>
+        <li>A hidden feature missed: a counterbore, a blind hole, a slot seen only in a section.</li>
+        <li>A size measured off the picture instead of read from the drawing.</li>
+        <li>An assumption nobody wrote down, so nobody checks it later.</li>
+      </ul>
+      <h2>With FLIP</h2>
+      <p>Upload the PDF, vector or scanned. FLIP builds the solid, exports STEP (also STL and GLB), measures every stated dimension on the model, and lists every size it had to guess. Each model gets a verdict: Verified, Needs review or Not checked.</p>
+      <div class="callout"><p><strong>Bring a drawing to a demo.</strong> A 30-minute call: we convert it to a 3D CAD model live and go through every dimension FLIP measured.</p></div>
+    </article>
+  </section>
+  <section class="grid-layout sec"><div class="hero-ctas"><a class="cta-clip" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_page"><span>Book a demo</span><span class="arr" aria-hidden="true">↗</span></a><a class="cta-ghost" href="/resources/">All guides <span class="arr" aria-hidden="true">→</span></a></div></section>
+  
+  <section class="grid-layout contact" id="people">
+    <div class="box framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="lines with-diagonal-lines"></div>
+      <p class="tag">Book a Demo</p>
+      <h2 class="lead f-h1" data-ps>Bring your hardest drawing.</h2>
+      <p class="desc f-h4" data-ps>A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live, then go through every dimension FLIP measured.</p>
+      <div class="mail"><a class="cta-clip big" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_page"><span>Book a demo</span><span class="arr" aria-hidden="true">↗</span></a></div>
+      <p class="alt f-p">or email <a href="mailto:founder@tryvertex.tech" data-cta="email_page">founder@tryvertex.tech</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer id="blog">
+  <div class="grid-layout"><hr class="rule" data-line style="grid-column:1/-1"></div>
+  <div class="grid-layout fcard-wrap" id="waitlist">
+    <div class="fcard framed"><i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <p class="tag">Book a Demo</p>
+      <h3 class="f-h2">Bring your hardest drawing.</h3>
+      <p class="sub f-h4">A 30-minute call. Bring a 2D drawing and we convert it to a 3D CAD model live.</p>
+      <div class="signup">
+        <div class="threeui-page-button-stage threeui-page-button-stage--ember-keycap" data-mode="dark" data-variant="ember-keycap">
+          <span class="threeui-page-button-ember-wrap">
+            <a class="threeui-page-button threeui-page-button--ember-keycap" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_card">
+              <svg class="threeui-page-button__spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" /></svg>
+              <span class="lbl">Book a demo</span>
+              <span class="threeui-page-button__price">30 min</span>
+            </a>
+            <span class="threeui-page-button-ember-glow" aria-hidden="true"></span>
+            <span class="threeui-page-button-ember-bloom" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+      <p class="fine">Or write to <a href="mailto:founder@tryvertex.tech" data-cta="email_footer">founder@tryvertex.tech</a></p>
+    </div>
+  </div>
+  <div class="grid-layout mark-wrap">
+    <div class="mark"><svg viewBox="0 0 1673 149" xmlns="http://www.w3.org/2000/svg" aria-label="VERTEX"><text x="50%" y="132" text-anchor="middle" font-family="Geist, 'Geist Fallback', Arial, sans-serif" font-weight="600" font-size="168" letter-spacing="40">VERTEX</text></svg></div>
+  </div>
+  <div class="grid-layout bottom">
+    <div class="links f-h3"><a class="blink" href="/flip/">FLIP</a><a class="blink" href="/how-it-works/">How it works</a><a class="blink" href="/samples/">Samples</a><a class="blink" href="/security/">Security</a><a class="blink" href="/about/">About</a><a class="blink" href="/resources/">Resources</a><a class="blink" href="/use-cases/">Use cases</a><a class="blink" href="https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink" target="_blank" rel="noopener" data-book data-cta="demo_footer">Book a Demo</a><a class="blink" href="mailto:founder@tryvertex.tech" data-cta="email_footer">Contact</a></div>
+    <div class="social"><a href="mailto:founder@tryvertex.tech" aria-label="Email" title="Email" data-cta="email_footer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm.6 1.5 6.4 4.9L16.4 6H3.6ZM3.5 7.6v7.3h13V7.6L10 12.5 3.5 7.6Z"/></svg></a></div>
+    <p class="copy f-p">© 2026 Vertex · tryvertex.tech · <a href="/privacy/">Privacy (draft)</a> · <a href="/terms/">Terms (draft)</a></p>
+  </div>
+</footer>
+</div>
+<script src="/js/particle-scroll.js" defer></script>
+<script src="/site/site.js" defer></script>
+</body>
+</html>

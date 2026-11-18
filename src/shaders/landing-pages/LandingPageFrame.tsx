@@ -40,7 +40,9 @@ export type LandingPageProps = Omit<
   "sourceUrl" | "title" | "customization" | "backgroundCanvasSelector" | "backgroundVisualSelector"
 >;
 
-const URL_FRAME_SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-same-origin allow-scripts";
+// The home page links out of its frame (nav, cells: target="_top") and opens the booking page in a new tab:
+// top navigation only from a click, and a new tab is a normal tab rather than one that inherits this sandbox.
+const URL_FRAME_SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts allow-top-navigation-by-user-activation";
 const SRCDOC_FRAME_SANDBOX = "allow-downloads allow-forms allow-modals allow-popups allow-scripts";
 
 const BACKGROUND_PRESENTATION_STYLE_ID = "threeui-background-presentation";

@@ -17,4 +17,11 @@ export default defineConfig({
     port: 3000,
     open: false,
   },
+  build: {
+    rollupOptions: {
+      // the home shell, and the analytics the other pages (plain HTML in public/) load under a fixed name
+      input: { main: path.resolve(__dirname, 'index.html'), 'site-analytics': path.resolve(__dirname, 'src/site-analytics.ts') },
+      output: { entryFileNames: (c) => (c.name === 'site-analytics' ? 'assets/site-analytics.js' : 'assets/[name]-[hash].js') },
+    },
+  },
 });

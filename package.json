@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "pages": "node site-src/build.mjs"
   },
   "dependencies": {
     "posthog-js": "1.434.12",
