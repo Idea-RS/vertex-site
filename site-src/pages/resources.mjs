@@ -43,7 +43,7 @@ const GUIDES = [
         <li><strong>Units.</strong> A DWG stores a unit setting, but it isn&#8217;t always the one the drawing was made in. Check a known dimension before you trust the rest.</li>
         <li><strong>Model space and layouts.</strong> The views may sit in model space at full size while the sheet, with its title block and notes, is a layout at a scale. Read the dimensions where they were placed.</li>
         <li><strong>Overridden dimensions.</strong> A dimension&#8217;s text can be typed over, so it no longer matches the line it labels. Under ASME Y14.5 and ISO 129 the stated value governs, not the drawn length.</li>
-        <li><strong>Layers.</strong> Hidden lines, centre lines and construction geometry are often on their own layers; turn them on before you read the part.</li>
+        <li><strong>Layers.</strong> Hidden lines, center lines and construction geometry are often on their own layers; turn them on before you read the part.</li>
       </ul>
       <h2>From DWG to a model</h2>
       <p>By hand, most CAD programs can import a DWG or DXF view as a 2D sketch to extrude or revolve, then add the other features from the other views. Check every dimension afterwards, overrides included.</p>

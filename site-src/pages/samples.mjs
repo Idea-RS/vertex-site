@@ -19,17 +19,21 @@ const SAMPLES = [
   },
 ];
 
+// the product writes British spelling; the site is American
+const us = (s) => String(s).replace(/centred/g, 'centered').replace(/centre/g, 'center').replace(/Centre/g, 'Center');
+
 const RESULT = { match: 'Matches', differs: 'Doesn&#8217;t match', not_found: 'Not found on the model', not_measured: 'To the reviewers', note: 'Note', review: 'To the reviewers', not_modelled: 'Not modelled' };
 
 function measured(r) {
   if (r.result !== 'match' || !r.measured) return '—';
   let m = String(r.measured);
   if (r.kind === 'angle') m = m.replace(/ mm$/, '°');
+  m = us(m);
   return esc(m.length > 60 ? `${m.slice(0, 57)}…` : m);
 }
 
 function rows(d) {
-  return d.rows.map((r, i) => `<tr data-i="${i}"${r.faces.length ? ` class="has-face" tabindex="0"` : ''}><td class="n">${r.n}</td><td>${esc(r.what)}</td><td class="v">${esc(r.written ?? '')}</td><td class="v">${measured(r)}</td><td><span class="res ${r.result}">${RESULT[r.result] || esc(r.result)}</span></td></tr>`).join('\n          ');
+  return d.rows.map((r, i) => `<tr data-i="${i}"${r.faces.length ? ` class="has-face" tabindex="0"` : ''}><td class="n">${r.n}</td><td>${esc(us(r.what))}</td><td class="v">${esc(r.written ?? '')}</td><td class="v">${measured(r)}</td><td><span class="res ${r.result}">${RESULT[r.result] || esc(r.result)}</span></td></tr>`).join('\n          ');
 }
 
 function samplePage(s) {
@@ -76,7 +80,7 @@ function samplePage(s) {
   <section class="grid-layout sec" id="guesses">
     ${kick('02', 'What FLIP guessed')}
     <h2 class="f-h2 sec-title" data-ps>${d.guesses.length} sizes the drawing doesn&#8217;t state.</h2>
-    <ul class="guess-list">${d.guesses.map((g) => `<li class="framed">${C}${esc(g.charAt(0).toUpperCase() + g.slice(1))}</li>`).join('')}</ul>
+    <ul class="guess-list">${d.guesses.map((g) => `<li class="framed">${C}${esc(us(g.charAt(0).toUpperCase() + g.slice(1)))}</li>`).join('')}</ul>
   </section>
 
   <section class="grid-layout sec">
