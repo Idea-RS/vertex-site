@@ -11,7 +11,7 @@ export const GATED = false;
 
 /** a Book a demo link: opens the booking page in a new tab; cta names the click for analytics */
 export const book = (cta, cls = '', label = 'Book a demo') =>
-  `<a class="${cls}" href="${BOOK}" target="_blank" rel="noopener" data-book data-cta="${cta}">${label}</a>`;
+  `<a class="${cls}" href="${BOOK}" target="_blank" rel="noopener noreferrer" data-book data-cta="${cta}">${label}</a>`;
 export const mail = (cta, label = MAIL) => `<a href="mailto:${MAIL}" data-cta="${cta}">${label}</a>`;
 
 export const C = '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>';
@@ -107,7 +107,7 @@ function footer() {
       <div class="signup">
         <div class="threeui-page-button-stage threeui-page-button-stage--ember-keycap" data-mode="dark" data-variant="ember-keycap">
           <span class="threeui-page-button-ember-wrap">
-            <a class="threeui-page-button threeui-page-button--ember-keycap" href="${BOOK}" target="_blank" rel="noopener" data-book data-cta="demo_card">
+            <a class="threeui-page-button threeui-page-button--ember-keycap" href="${BOOK}" target="_blank" rel="noopener noreferrer" data-book data-cta="demo_card">
               <svg class="threeui-page-button__spark" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L61 39 L96 50 L61 61 L50 96 L39 61 L4 50 L39 39 Z" /></svg>
               <span class="lbl">Book a demo</span>
               <span class="threeui-page-button__price">30 min</span>
