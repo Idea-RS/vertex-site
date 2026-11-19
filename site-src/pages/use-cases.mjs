@@ -19,7 +19,7 @@ const CASES = [
   {
     id: 'spare-parts', n: '04', who: 'Maintenance and spare parts', h: 'A part that is only on paper.',
     p: 'When a worn part only has a drawing, FLIP builds a model to make the replacement from. With no drawing at all, attach a photo, say what the part is, and answer a few questions.',
-    t: ['Phone photos of prints', 'Photo and text to CAD, with threads, clearance holes and bearings from standard tables', 'Guessed sizes listed, so you know what to measure on the old part'],
+    t: ['Phone photos of prints', 'Photo and text to CAD', 'Guessed sizes listed, so you know what to measure on the old part'],
   },
 ];
 

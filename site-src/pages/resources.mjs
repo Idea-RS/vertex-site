@@ -72,7 +72,7 @@ const GUIDES = [
         <li>A unit mix-up that scales the whole part.</li>
       </ul>
       <h2>How FLIP does it</h2>
-      <p>FLIP numbers every stated dimension on the drawing and measures it on the model; click a number and the face it was measured on lights up. Each model gets a verdict: Verified, Needs review or Not checked. Every size it had to guess is listed and editable. See it on the <a href="/samples/engine/">four-stroke engine sample</a>.</p>`,
+      <p>FLIP numbers every stated dimension on the drawing and measures it on the model; click a number and the face it was measured on lights up. Each model gets a verdict: Verified, Needs review or Not checked. Every size it had to guess is listed. See it on the <a href="/samples/engine/">four-stroke engine sample</a>.</p>`,
   },
 ];
 
@@ -82,7 +82,7 @@ const FAQ = [
   ['Which drawings can it read?', 'ASME and ISO drawings, with their tolerances and GD&amp;T callouts, and Chinese GB drawings.'],
   ['How accurate is it?', 'On 10 drawings FLIP had never seen, its models matched 91% of 205 stated dimensions. In a 41-model audit, FLIP never marked a wrong model Verified.'],
   ['What does Verified mean?', 'Every stated dimension was measured on the model and matches, nothing on the drawing is missing, and two independent reviews agree. <a href="/how-it-works/#verdicts">More on the verdicts</a>.'],
-  ['What if the drawing leaves a size out?', 'FLIP picks one, says so, and lists it with where it came from. You can edit every guessed size.'],
+  ['What if the drawing leaves a size out?', 'FLIP picks one, says so, and lists it with where it came from.'],
   ['Can I change the model?', 'Click a face and describe the change in plain words, or edit a size directly. Every version is kept.'],
   ['Can it do assemblies?', 'Assemblies are not available to everyone yet.'],
   ['Where do my drawings go?', 'See <a href="/security/">Security &amp; data</a>.'],

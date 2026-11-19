@@ -57,12 +57,12 @@ export default [{
   })}
   ${feature({
     id: 'guesses', n: '03', label: 'What FLIP guessed', h2: 'Every size it had to guess, listed.',
-    body: ['Drawings don&#8217;t always state every size. When FLIP has to pick one, it says so: every guessed size is listed with where it was taken from, and you can edit it. A guess never makes a model Verified.'],
+    body: ['Drawings don&#8217;t always state every size. When FLIP has to pick one, it says so: every guessed size is listed with where it was taken from. A guess never makes a model Verified.'],
     media: shot('/images/app/what-flip-guessed.webp', 'The bracket sample in FLIP: five sizes the drawing does not state, each with where it was taken from', 'The bracket&#8217;s five guessed sizes, each with where it came from.'),
   })}
   ${feature({
     id: 'photo-to-cad', n: '04', label: 'Photo and text to CAD', flip: true, h2: 'No drawing? A photo and a few words.',
-    body: ['Attach a photo, say what part you need, and answer a few short questions. FLIP builds it. Threads, clearance holes and bearings come from standard tables.'],
+    body: ['Attach a photo, say what part you need, and answer a few short questions. FLIP builds it.'],
     media: art(PHOTO_ART, 'A photo and a description in, a solid out.'),
   })}
   ${feature({
