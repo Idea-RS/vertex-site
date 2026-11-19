@@ -6,8 +6,8 @@ export const SITE = 'https://www.tryvertex.tech';
 export const BOOK = 'https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous';
 export const MAIL = 'founder@tryvertex.tech';
 export const LOGIN = 'https://app.tryvertex.tech/sign-in';
-/** while tryvertex.tech still shows the gate on home (body.waitlist-mode), the other pages ask not to be indexed */
-export const GATED = true;
+/** true while tryvertex.tech shows the gate on home (body.waitlist-mode on its <body>): every page then asks not to be indexed. Privacy and Terms stay noindex on their own (legal.mjs) */
+export const GATED = false;
 
 /** a Book a demo link: opens the booking page in a new tab; cta names the click for analytics */
 export const book = (cta, cls = '', label = 'Book a demo') =>
