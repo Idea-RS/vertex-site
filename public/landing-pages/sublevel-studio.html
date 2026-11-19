@@ -2159,7 +2159,8 @@ function createDriveTerrain(root, tcv, rcv, options) {
     last = now;
 
     if (inView) {
-      if (now - lastFrameAt >= 15.5) {   /* cap terrain work at ~60fps */
+      /* while the wipe waits to start, the scene is hidden under it: leave the main thread to the page */
+      if (!armed && now - lastFrameAt >= 15.5) {   /* cap terrain work at ~60fps */
         lastFrameAt = now;
         idleT += dt;
         const want = idleT > DRIFT_HOLD ? 0 : 1;
@@ -2202,7 +2203,35 @@ function createDriveTerrain(root, tcv, rcv, options) {
     if (!armed) return;
     armed = false; done = false; playing = true; revealT = 0; last = 0; lastFrameAt = 0;
     rcv.style.display = ""; drawReveal(0);
+    if (typeof window.__onBgRevealStart === "function") window.__onBgRevealStart(DUR);
   }
+
+  /* The wipe is only worth starting once the page has stopped working. This script runs while the document is still
+     being parsed, and the scripts after it (and the module scripts before DOMContentLoaded) hold the main thread for
+     a second or more; a wipe started then stalls partway and finishes in a rush. So it waits for the load event, the
+     web fonts, and three smooth frames in a row, with a ceiling on each wait, and the cover stays down until then. */
+  let settled = null;
+  function whenSettled() {
+    if (settled) return settled;
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const loaded = document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise((r) => window.addEventListener("load", r, { once: true }));
+    settled = Promise.race([loaded, wait(15000)])
+      .then(() => Promise.race([document.fonts ? document.fonts.ready : null, wait(1500)]))
+      .then(() => new Promise((resolve) => {
+        let prev = 0, calm = 0;
+        const t1 = performance.now();
+        const tick = (now) => {
+          calm = prev && now - prev < 50 ? calm + 1 : 0;
+          prev = now;
+          if (calm >= 3 || now - t1 > 2500) resolve(); else requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }));
+    return settled;
+  }
+  const startWhenSettled = () => { whenSettled().then(start); };
 
   /* ----------------------------------------------------------- input ---- */
   const onPointerMove = (event) => {
@@ -2233,6 +2262,7 @@ function createDriveTerrain(root, tcv, rcv, options) {
     if (PARALLAX) window.addEventListener("pointermove", onPointerMove, { passive: true });
     drawReveal(0);
     renderTerrain();
+    whenSettled();   /* start watching now, so the full site's footer doesn't wait when it scrolls into view */
 
     viewObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -2246,13 +2276,13 @@ function createDriveTerrain(root, tcv, rcv, options) {
     viewObserver.observe(root);
 
     startObserver = new IntersectionObserver((entries) => {
-      for (const entry of entries) if (entry.isIntersecting) start();
+      for (const entry of entries) if (entry.isIntersecting) startWhenSettled();
     }, { threshold: 0, rootMargin: "0px 0px -33% 0px" });
     startObserver.observe(root);
 
     if (document.body.classList.contains('waitlist-mode')) {
       inView = true;
-      start();
+      startWhenSettled();
     }
 
     rafId = requestAnimationFrame(frame);
@@ -2560,13 +2590,14 @@ if (window.ThreeUITerrainPlume && !window.__plume) {
         fcard.classList.add('is-revealing');
         fcard.appendChild(cvCard);
 
-        let t0 = 0;
+        // time runs per frame, capped at 48 ms a frame, so a busy frame slows the sweep instead of jumping it
+        let elapsed = 0, lastNow = 0;
         let running = true;
 
         function frame(now) {
           if (!running) return;
-          if (!t0) t0 = now;
-          const elapsed = now - t0;
+          elapsed += lastNow ? Math.min(48, now - lastNow) : 0;
+          lastNow = now;
           const p = Math.min(1, elapsed / W_DUR);
           const ep = easeOut(p);
 
@@ -2598,17 +2629,27 @@ if (window.ThreeUITerrainPlume && !window.__plume) {
       }
     }
 
-    // Sequence callback: trigger sequentially AFTER background reveal completes
+    // The card follows the background: it sweeps when the background's wipe is done. The background waits for the
+    // page to settle before it starts (see whenSettled), so the fallbacks count from its start, not from page load: a
+    // timer from page load fired mid-stall and ran both wipes at once.
+    let fallback = 0;
+    window.__onBgRevealStart = (dur) => {
+      clearTimeout(fallback);
+      fallback = setTimeout(startSweep, (dur || 1400) + 1500);
+    };
     window.__onBgRevealDone = () => {
+      clearTimeout(fallback);
       setTimeout(startSweep, 100);
     };
 
-    // Safety timeout in case background animation was reduced or finished early
-    setTimeout(() => {
-      if (!started && document.body.classList.contains('waitlist-mode')) {
-        startSweep();
-      }
-    }, 2200);
+    if (!window.__plume) {
+      // the background never mounted: don't leave the card hidden
+      if (document.readyState === 'complete') startSweep();
+      else window.addEventListener('load', startSweep, { once: true });
+    } else {
+      // last resort if the background mounted but never starts (it waits at most ~19 s for the page to settle)
+      fallback = setTimeout(startSweep, 21000);
+    }
   })();
 </script>
 
