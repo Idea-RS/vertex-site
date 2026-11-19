@@ -7,7 +7,7 @@ import { C, kick, hero, closing, mail } from '../layout.mjs';
 const FAQ = [
   ['Where do my drawings go?', `<p>To FLIP&#8217;s storage and its processing server. Your library (drawings, models and results) is stored with Supabase. The server that builds and checks models runs on AWS Lightsail, in the Ohio region (us-east-2).</p><p>To read a drawing and build the model, FLIP sends pictures and text from the drawing to an AI model provider. Connections to FLIP use HTTPS.</p>`],
   ['Who can see them?', `<p>You and the people in your FLIP workspace. The Vertex team may look at a drawing to fix a problem with it; you agree to this before you start.</p>`],
-  ['Can I delete them?', `<p>Deleting a part moves it to Trash. Email ${mail('email_page')} and we&#8217;ll delete your library and the files on our processing server.</p>`],
+  ['Can I delete them?', `<p>Deleting a part moves it to Trash. Email ${mail('email_page')} and we&#8217;ll delete your library and the files on our processing server. Backups clear within 7 days.</p>`],
   ['Do you train on them?', `<p>We don&#8217;t train AI models on your drawings. If a job fails, a founder may look at it to fix the problem.</p>`],
   ['Can FLIP run offline?', `<p>Not yet. A version that runs on your shop&#8217;s own machine is in development.</p>`],
 ];

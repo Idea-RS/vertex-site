@@ -3,7 +3,7 @@
 // file (public/landing-pages/sublevel-studio.html) because of the 3D loft.
 
 export const SITE = 'https://www.tryvertex.tech';
-export const BOOK = 'https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous&amp;ismsaljsauthenabled&amp;ep=mlink';
+export const BOOK = 'https://bookings.cloud.microsoft/bookwithme/user/b8199dfdbb07462ba17cbdcd5a7cf1e8@tryvertex.tech/meetingtype/EudswSDco0ucZoZGBuzbCQ2?anonymous';
 export const MAIL = 'founder@tryvertex.tech';
 export const LOGIN = 'https://app.tryvertex.tech/sign-in';
 /** while tryvertex.tech still shows the gate on home (body.waitlist-mode), the other pages ask not to be indexed */
