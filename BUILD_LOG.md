@@ -2,6 +2,199 @@
 
 Newest round first. Each round: what landed, its commits, how it was checked, the preview, and what it left in `DEFERRED.md`.
 
+## W04 — the full site: five pages, new copy, scroll animations (30 Nov 2026)
+
+**Branch `w04`**, from `main` (ceb59ac, W03 live). Raahil approved new copy for the whole site on 30 Nov
+(`docs/copy.md`): the single home becomes Home, Product, Manufacturing, Security and Company, with Product ▾ and
+Industries ▾ menus, every section rewritten and some new, in the W02 look. Not live: merging `w04` into `main` is the
+production deploy (Raahil's).
+
+| Commit | What |
+|---|---|
+| `3bac39c` | `docs/copy.md` |
+| `4647fd8` | library components: shadcn/ui navigation-menu, sheet, tabs; Magic UI marquee; Radix nav-menu 1.2.3, dialog 1.1.4, tabs 1.1.2 |
+| `6365c5d` | `src/content/` (typed copy) |
+| `3cfc94a` | motion helpers (`ScrollRevealLines`, `Rise`, `Heading`), `Clip`, scroll settling; eyebrows "01 · Label"; absolute art paths |
+| `1a53aa1` | nav (menus, phone sheet) and footer |
+| `0ff5ba1`, `1546a8d`, `e297291`, `776db5b` | sections: home and the shared ones; Product; Manufacturing; Company |
+| `8515c5a` | the five pages and the build: Vite multi-page, heads, sitemap/robots, FLIP `security` and `about` retired, `vercel.json`, `contact_email` |
+| `a94e70e` | the share card |
+| `d1b277b`, `5c5ec40`, `f5e4d3f`, `9a73f7b` | fixes from the checks (below) |
+| `e9ace9b` | the checks: `scripts/check-copy.mjs`, `scripts/checks/*`, `scripts/shots/pages.cjs` |
+| records | `CLAUDE.md`, `DEFERRED.md`, this entry |
+
+**What landed.**
+- **Pages:** `index.html`, `product/`, `manufacturing/`, `security/`, `company/` (each its own head: title and
+  description from the copy, canonical, `og:url`, the shared `og.png`, icons, the hero art and two fonts preloaded),
+  entries in `src/pages/`, one shared chunk. `public/sitemap.xml` and `robots.txt` are new.
+- **Retired:** `/security/` (now the new Security page) and `/about/`. `/about`, `/about/`, `/about.html` and
+  `/landing-pages/about.html` answer 301 to `/company/` (`statusCode: 301`, one hop; the old `/about…` rules are gone).
+  `product|manufacturing|company` joined the trailing-slash rule; `about` left it. The other FLIP pages regenerate
+  byte-identical (`npm run pages`: 12 pages, no diff).
+- **Nav:**
+  - desktop: Logo · Product ▾ · Industries ▾ · Security · Company · Book a demo;
+  - the panels are framed cells with the hatch, centred under the pill bar, and open in 180 ms;
+  - the flashlight stays;
+  - `aria-current="page"` marks the page being shown;
+  - below md, a menu button opens a full-height sheet (240 ms). Focus is trapped, Escape closes it, and a link closes
+    it, then scrolls once the sheet has gone;
+  - below 360 px the logo is the mark alone.
+- **Footer:** "Where every system meets.", the links, the © line, the painted wordmark (its painting now loads only
+  near the footer).
+- **Words:** `docs/copy.md`, word for word (the copy check below). The design decisions sent before building, as built:
+  - eyebrows read "01 · Label";
+  - the problem panels' mono lines, the old layer tags, the Weir band's subline and the hand's mono line are gone
+    (no copy);
+  - the FAQ and Security 01/02 use their eyebrow as the h2;
+  - non-home heroes have a page-name eyebrow;
+  - the scroll-reveal start is 18% of the line's colour over paper;
+  - home's "lights-out." keeps its period in the light shade.
+- **Paintings:** no painting twice on a page. The security cards are Klee, af Klint and Guillaumin on home, and Weir,
+  af Klint and Kandinsky on Security. Product's layer band is Klee.
+- **`--ink-light` #8a847b:** **3.09:1** on `--paper` #eeeae3 (large text only; the hero is 42–80 px). Measured with the
+  WCAG formula.
+- **Share card:** "The back office, / running lights-out." with "lights-out" in #8a847b (`og.png`, 1200x630, no
+  wrapping, looked at). It replaces the live card at the same URL, so re-scrape it in LinkedIn's Post Inspector after
+  the merge.
+
+**Checks** (this Mac; build `9a73f7b` unless said; `dist/` matches the Vercel preview's file names exactly):
+- `npm run build`: passes. The only warning is DEFERRED 7's DEP0205.
+- **Copy check** (`node scripts/check-copy.mjs`): it reads `docs/copy.md` itself, opens both menus, every tab and every
+  FAQ item. Home 106/106, Product 95/95, Manufacturing 110/110, Security 42/42, Company 25/25. Titles and descriptions
+  match. No "[". A one-word change in a job headline made it fail, as it should.
+- **Screenshots**, `shots/w04/` (536 frames):
+  - every page at 1440x900 and 390x844, 85% steps, 900 ms waits;
+  - Chromium and WebKit, each with motion and with reduced motion.
+
+  Console: no errors in any run. WebKit alone warns that the preloaded `geist.woff2`/`geist-mono-500.woff2` went
+  "unused" (Chromium uses them; the preloads stay as asked). No failed requests, no 404s. What the frames caught, and
+  what changed for each:
+  - headings ending in one word ("places.", "PO.", "desk.", "problem.", "dock.", "caught."): every h1–h3 now wraps
+    balanced, animated headings come in line by line along the balanced lines, and phones get `narrowLines` where
+    needed;
+  - the Systems category line ran off a phone's edge (no break points between items): fixed;
+  - the Security details were squeezed into ~300 px (a `ch` width measured in body text): fixed;
+  - the Weir band heading broke in three: now two lines;
+  - the Company closing at 390 px in WebKit: fixed;
+  - under reduced motion the browser clip covered the end of its subline (Aceternity's header held at its start
+    offset; the final state is −100 px): fixed, recorded in the provenance table;
+  - at 320 px the wordmark touched Book a demo: the mark alone below 360 px.
+
+  No overlaps or side-fading paintings remain. Text over a painting is only the Weir band (#efe9df and #d8d1c5 on the
+  dark forge, text-shadowed).
+- **Layout check** (`scripts/checks/layout.cjs`):
+  - 5 pages × 320/390/768/1024/1440 × Chromium/WebKit × motion on/off;
+  - **no text cut off anywhere;**
+  - no single-word last line at 390 px and up;
+  - at 320 px, five headings still end in one word (DEFERRED 16).
+- **Scroll reveal** (`scripts/checks/reveal.cjs`, before/halfway/done shots in `shots/w04/reveal/`, both sizes): all
+  four blocks start at 1.33–1.46:1 and end AA. Home's problem lines, "Meet Vertex" and Security's details end at ink,
+  15.59:1. Product's brain subline ends at ink-2, 8.30:1. Halfway, the first lines are dark and the rest light. After
+  resizing from 1440 to 390 mid-page, it still runs and ends dark.
+- **Accessibility** (`scripts/checks/a11y.cjs`, axe-core 4.14.0):
+  - **0 violations on every page at rest**, desktop and phone, at load and scrolled to the end, and with the phone sheet
+    open;
+  - with a desktop menu open: 1, Radix's focus proxy (`aria-hidden` + `tabindex=0`, inside
+    `@radix-ui/react-navigation-menu`), DEFERRED 15;
+  - keyboard:
+    - menus: Tab to Product, Enter opens, Tab enters the panel (the current page's link has `aria-current`), Escape
+      closes and returns focus, ArrowRight moves to Industries, and at 768 px the panel sits inside the screen
+      (226–542);
+    - phone sheet: Enter opens, focus stays inside for 25 Tabs, Escape returns focus to the button;
+    - tabs: ArrowRight/End select, only the active panel shows, Tab enters the panel, and at 320 px the last tab scrolls
+      into view;
+    - FAQ: Enter toggles, Tab + Enter opens the next and closes the first;
+    - every Tab stop on the five pages (14–24 each) has a 2 px ring and comes on screen.
+- **DEFERRED 6 found and fixed.** Smooth scrolls through the pinned layer section stopped part way in Chromium: "Watch
+  it work" stopped at scrollY 4580 of 7709, and phone links did the same. The cause was motion's frame-by-frame height
+  animation on the open layer, and on phones a list that opened and closed under the reader. Now "Watch it work" from
+  the top lands centred on the clip with the card flat (rotateX ≈ 0, centre 42 px off). The same holds from mid-tilt,
+  in Chromium and WebKit.
+- **Links** (`scripts/checks/links.cjs` against `scripts/checks/serve.cjs`, which applies `vercel.json`):
+  - every internal link on the five pages (desktop, both menus, phone sheet) answers 200, and every `#fragment` exists;
+  - every Book a demo is `BOOK` in a new tab with `noopener` and a `data-cta`;
+  - `/about`, `/about/`, `/about.html` and `/landing-pages/about.html` answer **301 → /company/** in one hop;
+  - `/product` etc. answer 308 to the slash;
+  - the 12 FLIP pages answer 200.
+
+  **On the preview itself** the redirect could not be checked: Deployment Protection answers every unauthenticated
+  request with a 302 to Vercel's login, and I didn't make a bypass link. Signed in to Vercel, open
+  `<preview>/about/`; or after the merge run `curl -sI https://www.tryvertex.tech/about/`.
+- **Analytics** (`scripts/checks/analytics.cjs`, W02's method): a fake-key build served as www.tryvertex.tech with
+  `/ingest` answered locally and every outside request refused. On each page: 1 `$pageview`, and one `cta_clicked` per
+  click with the right name:
+  - home: `demo_nav`, `demo_hero`, `demo_contact`, `demo_footer`;
+  - Product and Manufacturing: those plus `demo_card`;
+  - Security: `demo_nav`, `demo_contact`, `demo_footer`;
+  - Company: `demo_nav`, `demo_contact`, `contact_email`, `demo_footer`.
+
+  URLs kept only `utm_source`, there was no `$set`, nothing was stored, and nothing left the machine (30/30). The
+  keyless build has no PostHog code in the site's chunks. No real event was sent.
+- **Other ways it could break:**
+  - **marquee at 320 px:** it scrolls inside its mask, nothing cut; it pauses on hover and on focus (the strip is a
+    focusable group), and under reduced motion it is a still, wrapped row;
+  - **tabs at 320 px:** the row scrolls sideways and the selected last tab scrolls into view;
+  - **nav panel near the right edge:** panels are centred under the pill bar, inside the screen at 768 px;
+  - **a long headline at 768 px:** none ends in a lone word;
+  - **the dark closing panel in WebKit:** it renders as in Chromium;
+  - **smooth scroll to the clip mid-tilt:** it lands flat (above);
+  - **the scroll reveal after a resize:** it works (above);
+  - **the typewriter in a background tab:** with frames withheld for 2 s, it resumes where it stopped (36 → 39 of 98
+    characters, then finishes) instead of skipping ahead;
+  - **several clips on a phone:** there are no recordings yet (DEFERRED 1), so every clip is a `ClipSlot`. The two-at-a-
+    time player (`src/components/vx/Clip.tsx`) is in place and wasn't exercised with real video.
+
+**Lighthouse (mobile, `scripts/checks/serve.cjs` with brotli; Lighthouse 13.6.0).** Accessibility is **100 on every page
+in every run**, and CLS is **0** in every run. Performance depends on this Mac's load: Docker's VM ran at 140% CPU for
+the later runs, and Lighthouse's own CPU benchmark fell from ~3,300 to ~1,600. It still applies its fixed 4× slowdown, so
+the later runs emulate a phone about twice as slow.
+
+| Page | quiet host (build `d1b277b`, index ~3,300) | final build, loaded host (best of 3, index ~1,500) | final build, loaded host, CPU slowdown 2× (best of 2) |
+|---|---|---|---|
+| Home | **97** · FCP 1.6 s · LCP 1.6 s · TBT 110 ms | 63 · LCP 0.9 s · TBT 3.2 s | **95** · LCP 0.9 s · TBT 130 ms |
+| Product | **97** · LCP 1.7 s · TBT 60 ms | 80 · LCP 0.8 s · TBT 600 ms | **94** · LCP 0.8 s · TBT 150 ms |
+| Manufacturing | **94** · LCP 1.9 s · TBT 200 ms | 76 · LCP 1.0 s · TBT 840 ms | **94** · LCP 1.0 s · TBT 150 ms |
+| Security | **99** · LCP 0.8 s · TBT 60 ms | 88 · LCP 0.8 s · TBT 360 ms | 76 · LCP 0.8 s · TBT 690 ms |
+| Company | **98** · LCP 1.6 s · TBT 20 ms | **95** · LCP 1.7 s · TBT 170 ms | **97** · LCP 1.6 s · TBT 60 ms |
+
+What changed between those two builds lowers the work. Headings measure their lines once, as they near the screen. The
+hero keeps its animated headline: handing back to a plain one had made a late LCP of 6.1 s, now 0.9 s. The grain starts
+when the browser is idle. The run-to-run spread at the same index is wide: Security 71–99, Home's TBT 1.1–6.3 s. So **the
+≥ 90 target is met on a quiet machine, and not shown on this loaded one.** Run Lighthouse or PageSpeed Insights on
+production after the merge.
+
+Other fixes from the checks:
+- Lighthouse first scored home 80 / 96. Every below-the-fold block was armed at once at load: a ~1 s long task, plus the
+  reveal lines' light tint sitting where axe reads it. Blocks now arm as they near the viewport.
+- The keyless build ships no analytics code.
+
+**Packages and components** (all new code pinned):
+- npm, exact versions: `@radix-ui/react-navigation-menu` 1.2.3, `@radix-ui/react-dialog` 1.1.4 and
+  `@radix-ui/react-tabs` 1.1.2 (Dec 2024, the accordion's release);
+- shadcn/ui new-york-v4 navigation-menu, sheet and tabs at shadcn-ui/ui `e62c943`;
+- Magic UI marquee at magicuidesign/magicui `6f7b531`.
+
+Provenance and edits: `CLAUDE.md`.
+
+**Preview:** https://vertex-site-7b343iblm-vertex-745f.vercel.app (git, `w04` at `f5e4d3f`, target preview, Ready). A
+later push of these records makes a newer one; `vercel ls vertex-site --scope vertex-745f` lists it. Both are behind
+Vercel's protection.
+
+**DEFERRED:**
+- 3 updated (`/security/` and `/about/` retired);
+- 6 done;
+- new: 9 job pages, 10 stat cells, 11 certifications, 12 a general home hero, 13 prerendering, 14 careers, 15 axe with a
+  nav menu open (Radix), 16 headings at 320 px.
+
+**To go live (Raahil):** merging `w04` into `main` is the production deploy. It is a fast-forward (`main` is
+`w04`'s base). In a terminal, from `~/Raahil CP/Projects/vertex`, pull first:
+`git fetch origin && git switch main && git pull --ff-only && git merge --ff-only origin/w04 && git push origin main`.
+Then:
+- open the five pages on www.tryvertex.tech;
+- check that `curl -sI https://www.tryvertex.tech/about/` answers 301 → /company/;
+- re-scrape the home URL in LinkedIn's Post Inspector for the new card;
+- run PageSpeed Insights on each page.
+
 ## W03 — a favicon and a share card from the real logo; the logo grid stays (30 Nov 2026)
 
 **Branch `w03`**, from `w02` (6e0af7b). Raahil's round, in his order: (1) the systems logo grid stays as it is

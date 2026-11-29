@@ -30,13 +30,18 @@ actually been run on.
 
 **W03 (30 Nov).** Raahil's call: the logo grid stays. No change to `SYSTEMS`.
 
-### 3. Whether to link the FLIP pages from the new site — **OPEN (Raahil's call)**
+### 3. Whether to link the FLIP pages from the new site — **OPEN (Raahil's call); W04 retired `/security/` and `/about/`**
 
 **What.** `/flip/`, `/how-it-works/`, `/samples/`, `/security/`, `/about/`, `/resources/`, `/use-cases/`, `/privacy/`
 and `/terms/` still answer at their URLs, but the new nav and footer don't link them (as approved). Their own nav still
 links home. The old home (`public/landing-pages/sublevel-studio.html`) is also served and linked from nowhere.
 
 **Done when** Raahil decides: link them (and from where), redirect them, or take them down.
+
+**W04 (30 Nov).** The FLIP `/security/` and `/about/` are gone: `/security/` is now the new Security page, and `/about`,
+`/about/`, `/about.html` and `/landing-pages/about.html` answer 301 to `/company/`. The rest (`/flip/`, `/how-it-works/`,
+`/samples/`, `/use-cases/`, `/resources/`, `/privacy/`, `/terms/`) are unchanged and still unlinked from the new nav and
+footer; their own nav still lists Security and About, which now land on the new pages.
 
 ### 4. A favicon from the Vertex mark — **DONE for home (W03, 30 Nov); the FLIP pages are item 8**
 
@@ -61,7 +66,7 @@ FLIP pages have `og:title`/`og:description` and no image.
 **W03.** `public/og.png` (1200x630: the logo and the home headline), and home's `og:` tags with `twitter:card`
 `summary_large_image`. No canonical link was added (not asked for). Check it on a real unfurl once it is live.
 
-### 6. Tabbing out of the layer list leaves the FAQ question off screen — **OPEN (S; same on the approved page)**
+### 6. Tabbing out of the layer list leaves the FAQ question off screen — **DONE (W04); the accordion offset remains (XS)**
 
 **What.** With smooth scrolling on (no `prefers-reduced-motion`), Tab from "05 Your yes" to the first FAQ question:
 focus moves, and the page scrolls about 300–500 px and stops, so the focused question stays far below the screen.
@@ -75,6 +80,12 @@ Also small: the accordion's `focus-visible:outline-offset-4` never applies, beca
 
 **Done when** a tweaks round fixes it (for example scrolling the focused element into view on focus, or
 `scroll-behavior: auto` while the layer section is pinned), checked by Tab from the top to the end of the page.
+
+**W04.** The cause was the layer list's open text: motion's frame-by-frame height animation inside the pinned section
+cancelled Chromium's smooth scrolls through it (any of them: focus, "Watch it work", in-page links). It now opens with a
+CSS grid-row transition, and below lg every layer's text stays open. Checked: "Watch it work" from the top runs to the
+clip (scrollY 7709, card flat); Tab from layer 05 lands on "See every job" on screen; every Tab stop on the five pages is
+on screen with a ring. The `outline-offset-4` note above is unchanged.
 
 ### 7. Build noise from Tailwind's Node package under Node 26 — **OPEN (XS)**
 
@@ -96,3 +107,58 @@ and `/terms/` keep `<link rel="icon" href="data:,">` (no tab icon) and have `og:
 `twitter:card`) go in `page()` in `site-src/layout.mjs`, and `npm run pages` regenerates them; check the regenerated
 pages differ only in their head.
 
+
+## From W04, the five-page site (30 Nov 2026)
+
+### 9. The job pages — **OPEN (M; needs copy)**
+
+**What.** `/manufacturing/expediter` and one page per job card (eleven). The cards link nowhere yet.
+
+**Done when** each job has approved copy in `docs/copy.md` and a page; the bento cards link to them.
+
+### 10. The stat cells — **OPEN (S once there are numbers)**
+
+**What.** "Proof and rollout" (home 07, Manufacturing 04) has its stat cells in code behind `PROOF_STATS` in
+`src/content/sections.ts`, empty, so nothing renders. Planned: hours of supplier chasing saved a week · late orders caught
+before the customer called · $ found in stock at job shops and unmatched invoices · days from kickoff to the first
+coworker live.
+
+**Done when** there are real pilot numbers, approved, in `docs/copy.md`; then fill `PROOF_STATS` (and consider the number
+tickers Part 4 left out).
+
+### 11. Certifications on Security — **OPEN (when achieved)**
+
+**What.** `docs/copy.md` holds a place for certifications under Security 02; nothing ships until one is achieved.
+
+### 12. A general home hero — **OPEN (when a second industry opens)**
+
+**What.** Home's hero speaks to manufacturers only, and Industries ▾ lists Manufacturing alone. When a second industry
+opens, home needs a general hero and the industry pages carry their own.
+
+### 13. Prerendering each page to static HTML — **OPEN (M)**
+
+**What.** The five pages render in the browser: the HTML Vite ships is an empty `#root` with the head. Search engines that
+run JavaScript see the page; others see only the title and description. Prerendering (at build time) would also let the
+text show before the script runs.
+
+**Done when** `npm run build` writes each page's markup into its HTML, hydration matches, and the motion rules still hold
+(the starting states are applied after mount only, so this should be safe).
+
+### 14. Careers on the Company page — **OPEN (needs copy)**
+
+### 15. axe's one hit with a nav menu open — **OPEN (XS; in Radix)**
+
+**What.** With Product ▾ or Industries ▾ open, axe reports `aria-hidden-focus` on Radix NavigationMenu's focus proxy (a
+visually hidden `<span aria-hidden tabindex=0>` after the open trigger, which forwards Tab into the panel). It is part of
+`@radix-ui/react-navigation-menu` (1.2.3 and current), not this site's markup; the pages at rest have 0 violations.
+
+**Done when** Radix changes the proxy, or a round accepts patching it (for example removing `aria-hidden` from it after
+open), then `scripts/checks/a11y.cjs` reports 0 with a menu open.
+
+### 16. Headings at 320 px — **OPEN (XS)**
+
+**What.** At 320 px (the narrowest phones) a few headings still end with one word on their own line, where the words
+are too long to balance: home's hero ("lights-out."), Manufacturing's hero ("handled."), two job cards ("checked.",
+"does."), and in WebKit home's security band ("required."). None at 390 px or wider (`scripts/checks/layout.cjs`).
+
+**Done when** Raahil wants them fixed: smaller hero type below 360 px, or `narrowLines` for those strings.
