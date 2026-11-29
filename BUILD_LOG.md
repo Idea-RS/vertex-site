@@ -134,9 +134,24 @@ leaves the question off screen (DEFERRED 6).
 markup differs only in the booking links (`href`, `target`, `rel`, `data-cta`) and `<Analytics />`, which renders
 nothing. The build is `index.html` plus CSS and JS files instead of the approved one-file page (as instructed).
 
-**Preview:** PREVIEW_URL
+**Preview:** https://vertex-site-i5o5x3bg8-vertex-745f.vercel.app (`vercel` from a detached worktree of
+`bceb6b6`, target preview, Ready). Pushing `w02` also made a git preview of the same commit,
+https://vertex-site-pljgkabwc-vertex-745f.vercel.app. Both built `main-CLJjLTnK.js` and `main-ClG-kQdk.css`, the same
+content hashes as the build the checks above ran on, and neither has a PostHog key. Both sit behind Vercel's
+Deployment Protection, so open them signed in to Vercel. (No share link or bypass secret was made to check them.)
 
 **DEFERRED:** 1 demo clips, 2 the logo grid against what Vertex has run on, 3 linking the FLIP pages, 4 favicon,
 5 Open Graph image, 6 Tab from the layers to the FAQ, 7 Tailwind's DEP0205 warning under Node 26.
 
-**For production (Raahil, when approved):** PROD_STEP
+**For production (Raahil, when approved):** Vercel's git integration is on for `vertex-site` (Idea-RS/vertex-site, production
+branch `main`), so **merging `w02` into `main` deploys production by itself**. Merge only when the page is approved.
+W01 went live by CLI; the same way for W02:
+**terminal**, from `~/Raahil CP/Projects/vertex`:
+```
+git fetch origin && git worktree add --detach ../vertex-w02-prod origin/w02
+cd ../vertex-w02-prod && vercel link --yes --project vertex-site --scope vertex-745f && rm -f .env.local && git checkout .gitignore
+vercel --prod --scope vertex-745f
+```
+Then on https://www.tryvertex.tech: the new home; Book a demo opens the booking page in a new tab; PostHog's live
+events show the `$pageview` and a `cta_clicked`; `/flip/` and `/security/` still answer. Then
+`git worktree remove ../vertex-w02-prod`.

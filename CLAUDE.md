@@ -86,7 +86,13 @@ The only differences from the reference, all W02 integration edits:
 
 ## Previews and commits
 
-- Previews: `vercel` (never `--prod`) from a detached worktree under the scratchpad, linked with
-  `vercel link --yes --project vertex-site`; never from this checkout (the untracked `demo/` is 1.7 GB). Out of a TTY
-  the CLI prints JSON; take the URL from a saved log.
+- **Git integration is on** (Idea-RS/vertex-site, production branch `main`): pushing a branch makes a preview of it,
+  and **a push or merge to `main` deploys production**. Merging to `main` is a production deploy, so it is Raahil's.
+- Previews by CLI: `vercel --scope vertex-745f` (never `--prod`) from a detached worktree under the scratchpad, linked
+  with `vercel link --yes --project vertex-site --scope vertex-745f`; never from this checkout (the untracked `demo/`
+  is 1.7 GB). `vercel link` pulls the Development env into `.env.local` and edits `.gitignore`: delete the file unread
+  and `git checkout .gitignore` before deploying. Out of a TTY the CLI prints JSON; take the URL from a saved log.
+- Previews sit behind Vercel's Deployment Protection (a plain request gets a 302 to the login page). Check one with
+  `vercel inspect <url>` and `vercel inspect <url> --logs` (read-only); `vercel curl` and the Vercel connector's
+  fetch create a bypass secret or a share link, so don't use them unless Raahil says so.
 - Never commit `.claude/` or `demo/`. Each round on its own branch (`w0x`), small commits, records in the round's commits.
