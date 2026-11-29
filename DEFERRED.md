@@ -17,7 +17,7 @@ placeholder:
 **Done when** each has a recording (no customer data; demo tenant only) and is passed as `src` (`Clip` plays it muted
 on a loop). The `Safari` slot takes the same `Clip`. A new file goes in `public/` beside `art/`; sizes stay as approved.
 
-### 2. The systems logo grid against what Vertex has really run on — **OPEN (a check, then XS)**
+### 2. The systems logo grid against what Vertex has really run on — **CLOSED (Raahil, 30 Nov, W03): the grid stays as it is**
 
 **What.** The systems section (`SYSTEMS` in `src/sections/Top.tsx`) shows 18 apps (SAP, NetSuite, Dynamics 365, Odoo,
 Sage, Epicor, Coupa, SAP Ariba, Salesforce, HubSpot, Zoho CRM, QuickBooks, Outlook, Gmail, Teams, Slack, Excel,
@@ -27,6 +27,8 @@ actually been run on.
 **Why it matters.** A logo reads as "works with". It has to be true.
 
 **Done when** Raahil marks each as run on, or the list is cut to the ones that are.
+
+**W03 (30 Nov).** Raahil's call: the logo grid stays. No change to `SYSTEMS`.
 
 ### 3. Whether to link the FLIP pages from the new site — **OPEN (Raahil's call)**
 
