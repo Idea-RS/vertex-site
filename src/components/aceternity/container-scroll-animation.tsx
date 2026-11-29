@@ -20,7 +20,8 @@ export const ContainerScroll = ({ titleComponent, children }: { titleComponent: 
   const scaleDimensions = () => (isMobile ? [0.9, 1] : [1.05, 1]);
   const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [20, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : scaleDimensions());
-  const translate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -100]);
+  // W04: reduced motion shows the final state (the header lifted clear of the card), not the starting one
+  const translate = useTransform(scrollYProgress, [0, 1], reduce ? [-100, -100] : [0, -100]);
 
   return (
     <div className="relative flex h-[54rem] items-center justify-center p-2 md:h-[76rem] md:p-20" ref={containerRef}>

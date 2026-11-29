@@ -44,7 +44,8 @@ export function Nav({ page }: { page: PageKey }) {
         <span className="cnr tl" aria-hidden="true" /><span className="cnr tr" aria-hidden="true" /><span className="cnr bl" aria-hidden="true" /><span className="cnr br" aria-hidden="true" />
         <a href="/" aria-label="Vertex, home" aria-current={page === 'home' ? 'page' : undefined} className="relative z-[1] flex items-center gap-2.5 text-[var(--ink)] no-underline">
           <VertexMark size={26} />
-          <VertexWordmark height={12} />
+          {/* below 360 px the mark alone, so the wordmark doesn't run into Book a demo */}
+          <span className="max-[359px]:hidden"><VertexWordmark height={12} /></span>
         </a>
         <NavigationMenu aria-label="Main" className="hidden md:flex">
           <NavigationMenuList className="relative z-[1]">

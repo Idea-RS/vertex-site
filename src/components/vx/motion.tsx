@@ -169,7 +169,7 @@ function RevealLine({ progress, range, colors, children, className, lineRef }: {
     update(progress.get());
     return progress.on('change', update);
   }, [colors, progress, range, color]);
-  return <motion.span ref={lineRef} className={cn('block', className)} style={colors ? { color } : undefined}>{children}</motion.span>;
+  return <motion.span ref={lineRef} className={cn('block [text-wrap:balance]', className)} style={colors ? { color } : undefined}>{children}</motion.span>;
 }
 
 /**
