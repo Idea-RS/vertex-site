@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Arrow, Eyebrow, Framed, Painting, Seal, VRules } from '@/components/vx/primitives';
+import { BOOK } from '@/lib/links';
 import { cn } from '@/lib/utils';
 
 const PROMISES = [
@@ -147,7 +148,7 @@ export function Hand() {
         </div>
       </div>
       <div className="wrap relative z-[1] mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="#book" className="btn btn-orange !min-h-[54px] !px-6 !text-[16px]">Book a demo <Arrow /></a>
+        <a href={BOOK} target="_blank" rel="noopener noreferrer" className="btn btn-orange !min-h-[54px] !px-6 !text-[16px]">Book a demo <Arrow /></a>
         <span className="t-mono text-[var(--ink-3)]">Read-only · Nothing leaves without your yes</span>
       </div>
     </section>
@@ -166,7 +167,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
           <Framed hatch className="flex flex-col justify-between gap-8 p-6 md:col-span-6 md:p-8">
             <p className="relative z-[1] max-w-[30ch] text-[22px] leading-[1.3] tracking-[-0.02em]">Reads every system your team signs into, and tells you what needs you.</p>
-            <a href="#demo" className="btn btn-ink relative z-[1] self-start">Book a demo <Arrow /></a>
+            <a href={BOOK} target="_blank" rel="noopener noreferrer" className="btn btn-ink relative z-[1] self-start">Book a demo <Arrow /></a>
           </Framed>
           <Framed hatch className="p-6 md:col-span-3 md:p-8">
             <p className="t-mono relative z-[1] text-[var(--ink-3)]">Product</p>
@@ -182,7 +183,7 @@ export function Footer() {
             <ul className="relative z-[1] mt-5 space-y-2.5 text-[16px]">
               <li><a className="actionable" href="#security">Security</a></li>
               <li><a className="actionable" href="#faq">Questions</a></li>
-              <li><a className="actionable" href="#demo">Book a demo</a></li>
+              <li><a className="actionable" href={BOOK} target="_blank" rel="noopener noreferrer">Book a demo</a></li>
               <li><a className="actionable" href="#top">tryvertex.tech</a></li>
             </ul>
           </Framed>

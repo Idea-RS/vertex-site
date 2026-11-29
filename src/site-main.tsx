@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './index.css';
+import './site.css';
+import { Analytics } from './Analytics';
 import Noise from '@/components/reactbits/Noise';
 import { Hero, Nav, Problem, Systems } from '@/sections/Top';
 import { Features, Layers, Reads } from '@/sections/Middle';
@@ -29,4 +30,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode><App /><Analytics /></StrictMode>);
