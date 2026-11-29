@@ -17,8 +17,10 @@ const ROOT = path.resolve(__dirname, '../..');
 const PUB = path.join(ROOT, 'public');
 const LOGO = process.argv[2] || path.resolve(ROOT, '../Startup-IDEA/Vertex-logos/vertex_avatar_logo.svg');
 
-// The home headline, as in src/sections/Top.tsx (Hero)
-const HEADLINE = ['Twelve systems.', 'One coworker who reads them all.'];
+// The home headline, as in src/content/sections.ts (HEROES.home), one string per line; {braces} mark the words in the
+// light shade (--ink-light, #8a847b), as "lights-out" is on the page
+const HEADLINE = ['The back office,', 'running {lights-out}.'];
+const LIGHT = '#8a847b';
 
 const svg = fs.readFileSync(LOGO, 'utf8').replace(/<metadata>[\s\S]*?<\/metadata>/, '');
 const colours = Object.fromEntries([...svg.matchAll(/\.(cls-\d)\{fill:(#[0-9a-fA-F]{3,6});\}/g)].map((m) => [m[1], m[2]]));
@@ -96,15 +98,15 @@ function ico(pngs) {
     .logo { position: absolute; left: 72px; top: 68px; display: flex; align-items: center; gap: 22px; }
     .logo svg { display: block; }
     h1 { position: absolute; left: 72px; right: 72px; bottom: 76px; margin: 0; font-weight: 400; font-size: 76px; line-height: 0.96; letter-spacing: -0.045em; color: #141210; }
-    h1 span { display: block; white-space: nowrap; width: max-content; }
-    h1 span + span { color: #47423b; }
+    h1 > span { display: block; white-space: nowrap; width: max-content; }
+    h1 .lo { color: ${LIGHT}; }
   </style></head><body>
     <div class="rules"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="logo">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(box.m.x)} ${r(box.m.y)} ${r(box.m.w)} ${r(box.m.h)}" height="${markH}" width="${r((markH * box.m.w) / box.m.h)}">${MARK.map((s) => el(s, markInk)).join('')}</svg>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(box.w.x)} ${r(box.w.y)} ${r(box.w.w)} ${r(box.w.h)}" height="${wordH}" width="${r((wordH * box.w.w) / box.w.h)}">${WORD.map((s) => el(s, wordInk)).join('')}</svg>
     </div>
-    <h1>${HEADLINE.map((l) => `<span>${l}</span>`).join('')}</h1>
+    <h1>${HEADLINE.map((l) => `<span>${l.replace(/\{(.+?)\}/g, '<span class="lo">$1</span>')}</span>`).join('')}</h1>
   </body></html>`;
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(card);
@@ -112,7 +114,7 @@ function ico(pngs) {
   // each line stays on one line: the size is the largest (up to 76 px) at which the longer line fits the card's width
   const fit = await page.evaluate(() => {
     const h1 = document.querySelector('h1');
-    const spans = [...h1.querySelectorAll('span')];
+    const spans = [...h1.querySelectorAll(':scope > span')];
     const room = h1.clientWidth;
     const widest = () => Math.max(...spans.map((s) => s.getBoundingClientRect().width));
     const size = Math.min(76, Math.floor((76 * room) / widest()));
