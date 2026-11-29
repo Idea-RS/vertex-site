@@ -149,9 +149,9 @@ a { color: inherit; }
 /* headings wrap balanced, so no line ends with a word on its own where it can be helped */
 h1, h2, h3 { text-wrap: balance; }
 
-/* home's headline: "lights-out" lands in ink, then dims over 900 ms (src/sections/Hero.tsx) */
-.lights .lo { color: var(--ink); transition: color .9s cubic-bezier(.22,1,.36,1); }
-.lights.off .lo { color: var(--ink-light); }
+/* home's headline: its last word ("lights-out.") lands in ink, then dims over 900 ms (src/sections/Hero.tsx) */
+.lights .lo, .lights .blur-text:last-child > span:last-child { color: var(--ink); transition: color .9s cubic-bezier(.22,1,.36,1); }
+.lights.off .lo, .lights.off .blur-text:last-child > span:last-child { color: var(--ink-light); }
 
 /* the layer list (src/sections/HowItWorks.tsx): the open layer's text */
 .vx-open { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), opacity .35s cubic-bezier(.22,1,.36,1); }

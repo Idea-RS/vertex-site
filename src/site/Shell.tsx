@@ -12,13 +12,23 @@ import { settleScroll } from './scroll';
 function Shell({ page, children }: { page: PageKey; children: ReactNode }) {
   // after the first render: put the page where it belongs (a fragment, or a reload's position), then let motion arm
   useEffect(() => { settleScroll(); }, []);
-  // the film grain starts once the page has loaded, so its frames don't compete with the first render
+  // the film grain starts once the page has loaded and the main thread is idle (3 s at most), so its frames don't
+  // compete with the first render
   const [grain, setGrain] = useState(false);
   useEffect(() => {
     let t = 0;
-    const go = () => { t = window.setTimeout(() => setGrain(true), 400); };
+    let idle = 0;
+    const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const go = () => {
+      if (ric) idle = ric(() => setGrain(true), { timeout: 3000 });
+      else t = window.setTimeout(() => setGrain(true), 1500);
+    };
     if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
-    return () => { window.removeEventListener('load', go); window.clearTimeout(t); };
+    return () => {
+      window.removeEventListener('load', go);
+      window.clearTimeout(t);
+      if (idle) (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(idle);
+    };
   }, []);
   return (
     <>

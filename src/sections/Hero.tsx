@@ -12,8 +12,10 @@ const HERO_FX = { delay: 90, animateBy: 'words' as const, direction: 'bottom' as
 
 /**
  * The headline, word by word (React Bits' BlurText, as W02's hero). The plain headline (balanced) is laid out first and
- * its lines read before the first paint, then each line comes in; once the last word has landed it is plain again.
- * Plain throughout under reduced motion. `light` is the last word in --ink-light (home's "lights-out").
+ * its lines read before the first paint; then each line comes in, and stays: handing back to a new plain headline
+ * would be a late paint of the page's largest text (Lighthouse's LCP went from 1.6 s to 6 s). It hands back only if
+ * the window's width changes, so it can rewrap. Plain throughout under reduced motion. `light` marks the last word
+ * ("lights-out.", with its period) for site.css: it lands in ink, then about 400 ms later dims to --ink-light.
  */
 function HeroHeadline({ lines, narrowLines, className, light = false }: { lines: string[]; narrowLines?: string[]; className?: string; light?: boolean }) {
   const reduce = useReducedMotion();
@@ -21,34 +23,32 @@ function HeroHeadline({ lines, narrowLines, className, light = false }: { lines:
   const list = narrow && narrowLines ? narrowLines : lines;
   const ref = useRef<HTMLHeadingElement>(null);
   const [measured, setMeasured] = useState<string[] | null>(null);
-  const [landed, setLanded] = useState(false);
+  const [plain, setPlain] = useState(false);
   const [off, setOff] = useState(false);
   useLayoutEffect(() => {
-    if (!reduce && !measured && !landed && ref.current) setMeasured(measureLines(ref.current));
-  }, [reduce, measured, landed]);
+    if (!reduce && !measured && !plain && ref.current) setMeasured(measureLines(ref.current));
+  }, [reduce, measured, plain]);
   useEffect(() => {
-    if (!landed || !light) return;
-    const t = window.setTimeout(() => setOff(true), 400);
-    return () => window.clearTimeout(t);
-  }, [landed, light]);
+    const w = window.innerWidth;
+    const on = () => { if (window.innerWidth !== w) setPlain(true); };
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, []);
+  const land = () => { if (light) window.setTimeout(() => setOff(true), 400); };
   const plainLine = (l: string, last: boolean) => {
     if (!light || !last) return l;
     const cut = l.lastIndexOf(' ');
-    const word = l.slice(cut + 1).replace(/\.$/, '');
-    return <>{l.slice(0, cut + 1)}<span className="lo">{word}</span>{l.endsWith('.') ? '.' : ''}</>;
+    return <>{l.slice(0, cut + 1)}<span className="lo">{l.slice(cut + 1)}</span></>;
   };
-  if (reduce || landed || !measured) {
-    return (
-      <h1 ref={ref} className={cn('t-hero', light && 'lights', (reduce || off) && 'off', className)}>
-        {list.map((l, i) => <span key={l} className="block">{plainLine(l, i === list.length - 1)}</span>)}
-      </h1>
-    );
+  const cls = cn('t-hero', light && 'lights', (reduce || off) && 'off', className);
+  if (reduce || plain || !measured) {
+    return <h1 ref={ref} className={cls}>{list.map((l, i) => <span key={l} className="block">{plainLine(l, i === list.length - 1)}</span>)}</h1>;
   }
   return (
-    <h1 className={cn('t-hero', light && 'lights', className)}>
+    <h1 className={cls}>
       {measured.map((l, i) => (
         <BlurText key={`${i}${l}`} as="span" text={l} {...HERO_FX} className="!flex !flex-nowrap"
-          onAnimationComplete={i === measured.length - 1 ? () => setLanded(true) : undefined} />
+          onAnimationComplete={i === measured.length - 1 ? land : undefined} />
       ))}
     </h1>
   );
