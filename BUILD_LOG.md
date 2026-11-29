@@ -5,7 +5,10 @@ Newest round first. Each round: what landed, its commits, how it was checked, th
 ## W02 — the new homepage, exactly as approved (29–30 Nov 2026)
 
 **Branch `w02`**, from local `w01` (8664da0). `w01` has no upstream and isn't on `origin`, so pushing `w02` also
-publishes W01's 14 commits. Not deployed to production; the preview is below.
+publishes W01's 14 commits. **Live since 30 Nov 2026, 00:11 IST** (18:41 UTC on the 29th): on Raahil's word, `main`
+was fast-forwarded to `w02` (`8fa31c7..c6daad2`, 21 commits, W01 and W02) and pushed, and Vercel's git integration
+built production (`vertex-site-3bfw5ypz4`, target production, Ready, served at www.tryvertex.tech). Launch checks at
+the end of this entry.
 
 **What landed.** Vertex's new homepage (an AI coworker for manufacturers) is the home at `/`, copied byte for byte from
 `~/Raahil CP/Projects/vertex-site-reference/source/`: `src/components/**`, `src/sections/**`, `src/lib/utils.ts`,
@@ -143,15 +146,25 @@ Deployment Protection, so open them signed in to Vercel. (No share link or bypas
 **DEFERRED:** 1 demo clips, 2 the logo grid against what Vertex has run on, 3 linking the FLIP pages, 4 favicon,
 5 Open Graph image, 6 Tab from the layers to the FAQ, 7 Tailwind's DEP0205 warning under Node 26.
 
-**For production (Raahil, when approved):** Vercel's git integration is on for `vertex-site` (Idea-RS/vertex-site, production
-branch `main`), so **merging `w02` into `main` deploys production by itself**. Merge only when the page is approved.
-W01 went live by CLI; the same way for W02:
-**terminal**, from `~/Raahil CP/Projects/vertex`:
-```
-git fetch origin && git worktree add --detach ../vertex-w02-prod origin/w02
-cd ../vertex-w02-prod && vercel link --yes --project vertex-site --scope vertex-745f && rm -f .env.local && git checkout .gitignore
-vercel --prod --scope vertex-745f
-```
-Then on https://www.tryvertex.tech: the new home; Book a demo opens the booking page in a new tab; PostHog's live
-events show the `$pageview` and a `cta_clicked`; `/flip/` and `/security/` still answer. Then
-`git worktree remove ../vertex-w02-prod`.
+**How it went live.** Raahil chose the merge over the CLI step written here before: `git merge --ff-only w02` on
+`main`, `git push origin main` at 18:41:36 UTC; the git build was Ready at 18:41:56. It built the same CSS
+(`main-ClG-kQdk.css`) plus `main-Bur45ylq.js` and `posthog-DS7Y7tHu.js` (the production key is set; previews have none).
+tryvertex.tech redirects to www.
+
+**Launch checks on www.tryvertex.tech** (30 Nov, 00:13–00:17 IST):
+- **The new home:** the screenshot diff against the approved build, run on production itself: 22 + 20 pairs, highest
+  0.0001% (1 px; 4 pairs have 1 px, the rest none), same page heights. 19 requests per load at 1440 and 390, none
+  failed or 3xx/4xx/5xx; all 12 `art/*` and 3 `fonts/*` 200. The one desktop run that took screenshots logged four
+  Chrome "GPU stall due to ReadPixels" warnings; four runs without screenshots, two on production and two on the
+  approved build, logged none, so it is the screenshot readback, not the page.
+- **Book a demo:** all six links open `BOOK` in a new tab with no opener (the booking site stubbed in the browser).
+- **PostHog:** one browser made to look like a real one (see CLAUDE.md), tagged `utm_source=claude-check` (the
+  dashboard excludes it), sent one page view and one Book a demo click. `/ingest` answered `{"status":"Ok"}` for both,
+  and PostHog's events (project FLIP, HogQL, `$host = 'www.tryvertex.tech'`, last 30 minutes) show exactly those
+  two: `$pageview` 18:45:24 UTC and `cta_clicked` `demo_hero` 18:45:29 UTC, `$current_url`
+  `https://www.tryvertex.tech/?utm_source=claude-check`. No cookie, localStorage or sessionStorage. The plain
+  headless runs sent nothing (posthog-js treats them as bots).
+- **/flip/:** 200, "FLIP | 2D engineering drawings to checked 3D CAD | Vertex", its h1, no console errors.
+
+This launch record is committed on `w02` only. Pushing it to `main` would trigger a second production deploy (the same
+build), so it reaches `main` with the next merge.
