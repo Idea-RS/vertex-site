@@ -38,7 +38,7 @@ links home. The old home (`public/landing-pages/sublevel-studio.html`) is also s
 
 **Done when** Raahil decides: link them (and from where), redirect them, or take them down.
 
-### 4. A favicon from the Vertex mark — **OPEN (XS)**
+### 4. A favicon from the Vertex mark — **DONE for home (W03, 30 Nov); the FLIP pages are item 8**
 
 **What.** `index.html` keeps the empty `<link rel="icon" href="data:,">`, so the tab shows no icon.
 
@@ -46,13 +46,20 @@ links home. The old home (`public/landing-pages/sublevel-studio.html`) is also s
 `src/components/vx/primitives.tsx`, from `Vertex-logos/Vertex_D9.svg`) and linked from `index.html` and the FLIP
 pages' head (`site-src/layout.mjs`).
 
-### 5. An Open Graph image — **OPEN (S)**
+**W03.** `public/icon.svg`, `favicon.ico` (16/32/48) and `apple-touch-icon.png`, made by `scripts/brand/render.cjs`
+from `vertex_avatar_logo.svg` (the D9 shapes, `#111111`/`#f15a29`), linked from home's `index.html`. The FLIP pages
+were left as they are (Raahil: "keep everything else as it is").
+
+### 5. An Open Graph image — **DONE for home (W03, 30 Nov); the FLIP pages are item 8**
 
 **What.** Home has a title and description and no `og:` or `twitter:` tags, so a shared link shows no picture. The
 FLIP pages have `og:title`/`og:description` and no image.
 
 **Done when** one image (1200x630) exists, approved by Raahil, and home's `index.html` has `og:title`,
 `og:description`, `og:url`, `og:image` and a canonical link.
+
+**W03.** `public/og.png` (1200x630: the logo and the home headline), and home's `og:` tags with `twitter:card`
+`summary_large_image`. No canonical link was added (not asked for). Check it on a real unfurl once it is live.
 
 ### 6. Tabbing out of the layer list leaves the FAQ question off screen — **OPEN (S; same on the approved page)**
 
@@ -76,3 +83,16 @@ Also small: the accordion's `focus-visible:outline-offset-4` never applies, beca
 
 **Done when** Tailwind is moved to a version that uses `module.registerHooks()` in a round that allows changing the
 pinned versions, then the screenshot diff is rerun.
+
+## From W03, the favicon and the share card (30 Nov 2026)
+
+### 8. The FLIP pages have no favicon and no card image — **OPEN (Raahil's call; XS)**
+
+**What.** `/flip/`, `/how-it-works/`, `/samples/`, `/security/`, `/about/`, `/resources/`, `/use-cases/`, `/privacy/`
+and `/terms/` keep `<link rel="icon" href="data:,">` (no tab icon) and have `og:title`/`og:description` but no
+`og:image`, so their shared links show no picture. W03 changed home only.
+
+**Done when** Raahil says whether they get the same icons and card: then the three icon links and `og:image` (plus
+`twitter:card`) go in `page()` in `site-src/layout.mjs`, and `npm run pages` regenerates them; check the regenerated
+pages differ only in their head.
+

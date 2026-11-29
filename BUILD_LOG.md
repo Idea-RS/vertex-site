@@ -2,6 +2,60 @@
 
 Newest round first. Each round: what landed, its commits, how it was checked, the preview, and what it left in `DEFERRED.md`.
 
+## W03 — a favicon and a share card from the real logo; the logo grid stays (30 Nov 2026)
+
+**Branch `w03`**, from `w02` (6e0af7b). Raahil's round, in his order: (1) the systems logo grid stays as it is
+(DEFERRED 2 closed, no change to `SYSTEMS`); (2) a favicon from the real Vertex logo, and an Open Graph image with the
+logo and the home headline, so shared links show a card. Everything else as it is. Not live: production is still W02
+(`main` at c6daad2).
+
+| Commit | What |
+|---|---|
+| `ab0d7a7` | DEFERRED 2 closed: the logo grid stays |
+| `ca5ee34` | `public/icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og.png`; `scripts/brand/render.cjs`; the icon links and card tags in `index.html` |
+| records | `CLAUDE.md` (the favicon and card section), `DEFERRED.md` (4 and 5 done for home, 8 new), this entry |
+
+**The logo.** `Startup-IDEA/Vertex-logos/vertex_avatar_logo.svg` (28 Oct), whose 10 shapes are exactly
+`Vertex_D9.svg`'s (the mark, then V E R T E X), in the avatar's `#111111` and `#f15a29`. The script takes the shapes
+from the file and Chromium renders them; nothing is redrawn. The light variants D11/D12 use white for the dark half,
+so `icon.svg` does too in dark mode.
+
+**What was made** (all in `public/`, served from `/`):
+- `icon.svg` (670 B): the mark in a square with 6% clear space; `#111111` turns `#ffffff` under
+  `prefers-color-scheme: dark`.
+- `favicon.ico` (3.8 KB): 16, 32 and 48 px PNG frames of the light mark on transparent.
+- `apple-touch-icon.png` (180 px, 3.7 KB): the mark on white at the avatar's proportion (`vertex_avatar.png`).
+- `og.png` (1200x630, 43 KB): paper `#eeeae3`, the site's six column rules, the logo as in the nav (mark 60 px,
+  wordmark 26 px) top left, and "Twelve systems. / One coworker who reads them all." bottom left in the hero's type
+  (Geist 400 from `public/fonts/geist.woff2`, -0.045em, line height 0.96, second line `#47423b`). The script fits
+  the longer line to the card's width (74 px) and fails if Geist didn't load or a line overflows.
+- `index.html`: `<link rel="icon" href="data:,">` became `favicon.ico` (`sizes="32x32"`), `icon.svg` and the apple
+  touch icon. Added: `og:type`, `og:site_name`, `og:url` (https://www.tryvertex.tech/), `og:title` and
+  `og:description` (the page's own title and description), `og:image` (https://www.tryvertex.tech/og.png, with
+  type, 1200x630 and alt text) and `twitter:card` `summary_large_image`. No canonical link (not asked).
+
+**Checks.**
+- The page is unchanged: the screenshot diff against the approved build again, 22 + 20 pairs, highest 2 px
+  (0.0002%), the same noise as W02; same heights (16,366 / 14,454 px); no console errors.
+- `vite preview`: `/favicon.ico` (image/x-icon), `/icon.svg` (image/svg+xml), `/apple-touch-icon.png` and `/og.png`
+  (image/png) all 200; `/flip/` 200.
+- Desktop Chrome, against a server that logs requests: it fetched `/icon.svg` (not the ICO); 12 requests, none failed.
+- Looked at: the SVG at 16, 32 and 64 px on a light and a dark tab colour (legible in both); the ICO frames (the dark
+  half fades on a dark tab: it is the light-only fallback); the touch icon; the card (`shots/w03/`).
+- The card can't be checked on a real unfurl until it is live: the preview is behind Vercel's protection, which link
+  scrapers can't pass.
+
+**Preview:** https://vertex-site-khpakvevn-vertex-745f.vercel.app (git, `w03` at `ca5ee34`, target preview, Ready;
+the same `main-CLJjLTnK.js` and `main-ClG-kQdk.css` as W02; `index.html` 1.43 kB). Behind Vercel's protection.
+
+**DEFERRED:** 2 closed; 4 and 5 done for home; 8 new (the FLIP pages have no favicon and no card image; Raahil's call).
+
+**To go live (Raahil):** merging `w03` into `main` is the production deploy (git integration). It is a fast-forward
+(`main` is an ancestor of `w03`). **terminal**, from `~/Raahil CP/Projects/vertex`:
+`git fetch origin && git switch main && git merge --ff-only origin/w03 && git push origin main`. Then: the tab shows
+the mark on https://www.tryvertex.tech; https://www.tryvertex.tech/og.png answers; paste the home URL into LinkedIn's
+Post Inspector or a Slack message and see the card.
+
 ## W02 — the new homepage, exactly as approved (29–30 Nov 2026)
 
 **Branch `w02`**, from local `w01` (8664da0). `w01` has no upstream and isn't on `origin`, so pushing `w02` also

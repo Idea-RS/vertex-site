@@ -16,6 +16,7 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the home 
 | `/flip/`, `/how-it-works/`, `/samples/` (+ `engine/`, `bracket/`), `/use-cases/`, `/security/`, `/about/`, `/resources/` (+ three guides), `/privacy/`, `/terms/` | the FLIP pages: written in `site-src/` (`layout.mjs`, `pages/`), rendered by `npm run pages` into `public/<path>/index.html`; their CSS and JS are `public/site/`. They don't load the home bundle. |
 | `/assets/site-analytics.js` | `src/site-analytics.ts`, a second rollup input under a fixed name; the FLIP pages load it |
 | `/art/*`, `/fonts/*` | `public/art`, `public/fonts` (the home's paintings, masks and Geist fonts) |
+| `/icon.svg`, `/favicon.ico`, `/apple-touch-icon.png`, `/og.png` | `public/`, made by `scripts/brand/render.cjs` from the real logo (W03); linked from home's `index.html` only |
 
 - **The home must stay at `/`.** The sections ask for art with relative paths (`art/hero.webp`, `url(art/mask-tb.png)`),
   which only resolve from the root. The fonts are absolute (`/fonts/…` in `site.css`).
@@ -43,7 +44,8 @@ The only differences from the reference, all W02 integration edits:
   (nav, hero, "Ask about your system", the pointing hand, the footer button, the footer's "Book a demo") get
   `href={BOOK} target="_blank" rel="noopener noreferrer"` and a `data-cta` name. In-page links (`#how`, `#systems`,
   `#features`, `#security`, `#brain`, `#faq`, `#top`) are as copied.
-- `index.html` is the reference's, with `src="/src/site-main.tsx"` and this repo's empty favicon link.
+- `index.html` is the reference's, with `src="/src/site-main.tsx"`; W03 (Raahil's round) replaced its empty favicon
+  link with the three icon links and added `og:` and `twitter:card` tags (they reuse the page's title and description).
 
 `BUILD_LOG.md` (W02) has the sha256 table, reference against copy, for every copied file.
 
@@ -68,6 +70,19 @@ The only differences from the reference, all W02 integration edits:
   `@tailwindcss/node` 4.1.18 (DEFERRED 7); nothing else.
 - Dev-only console noise: motion warns once "Please ensure that the container has a non-static position" (its
   `useScroll` check on `<html>`); production builds don't have it.
+
+## The favicon and the share card (W03)
+
+- Made by `NODE_PATH=<playwright dir>/node_modules node scripts/brand/render.cjs [logo.svg]`, which overwrites
+  `public/icon.svg`, `favicon.ico`, `apple-touch-icon.png` and `og.png`. The logo's shapes come from the logo file
+  (default `../Startup-IDEA/Vertex-logos/vertex_avatar_logo.svg`: the same 10 shapes as `Vertex_D9.svg`, the mark
+  then the six letters, in `#111111` and `#f15a29`); never redraw them by hand. The card's headline is `HEADLINE` in
+  that script: change it with the hero in `src/sections/Top.tsx`, then render again.
+- Chrome, Edge, Firefox and current Safari use `icon.svg` (the `sizes="32x32"` on the ICO link keeps Chrome on the
+  SVG); its dark half turns white in dark mode. The ICO is the light version only.
+- Sites that unfurl links cache `og.png` by URL. After changing it, give it a new name (and update `og:image`) or
+  re-scrape it in each site's link inspector.
+- The FLIP pages keep `<link rel="icon" href="data:,">` and have no `og:image` (DEFERRED 8).
 
 ## The screenshot diff (home against the approved build)
 
