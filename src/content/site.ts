@@ -53,6 +53,7 @@ export const CLOSING = {
 
 export const COMPANY_CLOSING = {
   heading: 'Talk to the founders.',
+  narrowLines: ['Talk to', 'the founders.'],
   line: 'Write to founder@tryvertex.tech, or book a demo.',
   email: 'founder@tryvertex.tech',
 };

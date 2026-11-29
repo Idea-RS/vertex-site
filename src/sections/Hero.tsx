@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import BlurText from '@/components/reactbits/BlurText';
-import { useNarrow } from '@/components/vx/motion';
+import { measureLines, useNarrow } from '@/components/vx/motion';
 import { Arrow, Eyebrow, Painting, VRules } from '@/components/vx/primitives';
 import { HEROES } from '@/content/sections';
 import { BOOK } from '@/lib/links';
@@ -10,40 +10,46 @@ import { cn } from '@/lib/utils';
 
 const HERO_FX = { delay: 90, animateBy: 'words' as const, direction: 'bottom' as const, blur: 14, distance: 28, trigger: 'load' as const };
 
-/** The headline, word by word (React Bits' BlurText, as W02's hero); plain under reduced motion. */
-function HeroLines({ lines, narrowLines, className }: { lines: string[]; narrowLines?: string[]; className?: string }) {
+/**
+ * The headline, word by word (React Bits' BlurText, as W02's hero). The plain headline (balanced) is laid out first and
+ * its lines read before the first paint, then each line comes in; once the last word has landed it is plain again.
+ * Plain throughout under reduced motion. `light` is the last word in --ink-light (home's "lights-out").
+ */
+function HeroHeadline({ lines, narrowLines, className, light = false }: { lines: string[]; narrowLines?: string[]; className?: string; light?: boolean }) {
   const reduce = useReducedMotion();
   const narrow = useNarrow();
-  return (
-    <h1 className={cn('t-hero', className)}>
-      {(narrow && narrowLines ? narrowLines : lines).map((l) => (reduce
-        ? <span key={l} className="block">{l}</span>
-        : <BlurText key={l} as="span" text={l} {...HERO_FX} className="!flex" />))}
-    </h1>
-  );
-}
-
-/**
- * Home's headline. "lights-out" is the last word: it lands in full ink, then about 400 ms after it has landed it dims
- * to --ink-light over 900 ms, like the lights going off (site.css, .lights). Under reduced motion it is --ink-light.
- */
-function HomeHeadline() {
-  const reduce = useReducedMotion();
-  const [off, setOff] = useState(false);
+  const list = narrow && narrowLines ? narrowLines : lines;
+  const ref = useRef<HTMLHeadingElement>(null);
+  const [measured, setMeasured] = useState<string[] | null>(null);
   const [landed, setLanded] = useState(false);
+  const [off, setOff] = useState(false);
+  useLayoutEffect(() => {
+    if (!reduce && !measured && !landed && ref.current) setMeasured(measureLines(ref.current));
+  }, [reduce, measured, landed]);
   useEffect(() => {
-    if (!landed) return;
+    if (!landed || !light) return;
     const t = window.setTimeout(() => setOff(true), 400);
     return () => window.clearTimeout(t);
-  }, [landed]);
-  const text = HEROES.home.lines[0];
-  if (reduce) {
-    const [before, last] = [text.slice(0, text.lastIndexOf(' ')), text.slice(text.lastIndexOf(' ') + 1)];
-    return <h1 className="t-hero max-w-[13ch]">{before} <span className="text-[var(--ink-light)]">{last.replace(/\.$/, '')}</span>.</h1>;
+  }, [landed, light]);
+  const plainLine = (l: string, last: boolean) => {
+    if (!light || !last) return l;
+    const cut = l.lastIndexOf(' ');
+    const word = l.slice(cut + 1).replace(/\.$/, '');
+    return <>{l.slice(0, cut + 1)}<span className="lo">{word}</span>{l.endsWith('.') ? '.' : ''}</>;
+  };
+  if (reduce || landed || !measured) {
+    return (
+      <h1 ref={ref} className={cn('t-hero', light && 'lights', (reduce || off) && 'off', className)}>
+        {list.map((l, i) => <span key={l} className="block">{plainLine(l, i === list.length - 1)}</span>)}
+      </h1>
+    );
   }
   return (
-    <h1 className={cn('t-hero lights max-w-[13ch]', off && 'off')}>
-      <BlurText as="span" text={text} {...HERO_FX} className="!flex" onAnimationComplete={() => setLanded(true)} />
+    <h1 className={cn('t-hero', light && 'lights', className)}>
+      {measured.map((l, i) => (
+        <BlurText key={`${i}${l}`} as="span" text={l} {...HERO_FX} className="!flex !flex-nowrap"
+          onAnimationComplete={i === measured.length - 1 ? () => setLanded(true) : undefined} />
+      ))}
     </h1>
   );
 }
@@ -79,7 +85,7 @@ export const BookHero = () => (
 export function HomeHero() {
   return (
     <Hero
-      title={<HomeHeadline />}
+      title={<HeroHeadline lines={HEROES.home.lines} light className="max-w-[13ch]" />}
       sub={HEROES.home.sub}
       actions={<>
         <BookHero />
@@ -94,5 +100,5 @@ export function HomeHero() {
 export function PageHero({ eyebrow, lines, narrowLines, sub, book = false, art, wide }: {
   eyebrow: string; lines: string[]; narrowLines?: string[]; sub: string; book?: boolean; art: { src: string; alt: string; position?: string }; wide?: string;
 }) {
-  return <Hero eyebrow={eyebrow} title={<HeroLines lines={lines} narrowLines={narrowLines} className={wide} />} sub={sub} actions={book ? <BookHero /> : undefined} art={art} />;
+  return <Hero eyebrow={eyebrow} title={<HeroHeadline lines={lines} narrowLines={narrowLines} className={wide} />} sub={sub} actions={book ? <BookHero /> : undefined} art={art} />;
 }

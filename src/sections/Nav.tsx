@@ -115,7 +115,8 @@ function MobileMenu({ page }: { page: PageKey }) {
           if (!id) return;
           pending.current = null;
           e.preventDefault();
-          scrollToId(id);
+          // after the sheet has unmounted and released the page's scroll lock
+          window.setTimeout(() => scrollToId(id), 60);
         }}>
         <div className="flex h-[64px] shrink-0 items-center border-b border-[var(--line)] px-5">
           <SheetTitle className="sr-only">Menu</SheetTitle>

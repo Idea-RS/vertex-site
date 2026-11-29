@@ -81,7 +81,7 @@ export function DarkClosing() {
 export function CompanyClosing() {
   const c = COMPANY_CLOSING;
   return (
-    <DarkPanel heading={c.heading} sub={c.line}>
+    <DarkPanel heading={c.heading} narrowLines={c.narrowLines} sub={c.line}>
       <a href={BOOK} target="_blank" rel="noopener noreferrer" data-cta="demo_contact" className="btn btn-orange !min-h-[54px] !px-6 !text-[16px]">Book a demo <Arrow /></a>
       <a href={`mailto:${c.email}`} data-cta="contact_email" className="btn !min-h-[54px] border border-[rgba(238,234,227,0.4)] !px-6 !text-[16px] text-[var(--paper)] hover:border-[var(--paper)]">Email us</a>
     </DarkPanel>

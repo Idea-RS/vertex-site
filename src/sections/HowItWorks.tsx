@@ -4,7 +4,7 @@ import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion
 import { ContainerScroll } from '@/components/aceternity/container-scroll-animation';
 import { Safari } from '@/components/magicui/safari';
 import { ClipSlot, Eyebrow, Logo, Painting, VertexMark, VRules } from '@/components/vx/primitives';
-import { Heading } from '@/components/vx/motion';
+import { Heading, useMedia } from '@/components/vx/motion';
 import { HOW } from '@/content/sections';
 import { cn } from '@/lib/utils';
 
@@ -51,6 +51,9 @@ function Layers({ index, art }: { index: string; art: Art }) {
   const reduce = useReducedMotion();
   const n = HOW.layers.length;
   const [active, setActive] = useState(reduce ? n - 1 : 0);
+  // Below lg the section isn't pinned, so every layer's text stays open (only its colour follows the scroll): a list
+  // that opened and closed as you scrolled would move the page under the reader and stop smooth scrolls part way.
+  const pinned = useMedia('(min-width: 1024px)');
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     if (reduce) return;
@@ -59,7 +62,7 @@ function Layers({ index, art }: { index: string; art: Art }) {
   return (
     <div className="relative mt-16 md:mt-28">
       <Painting src={art.src} alt={art.alt} height="clamp(320px, 42vw, 600px)" position={art.position ?? '50% 50%'} mask="/art/mask-tb2.png" drift={0.14} />
-      <div ref={ref} className="relative lg:h-[420vh]">
+      <div ref={ref} className="relative [overflow-anchor:none] lg:h-[420vh]">
         <div className="relative lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center">
           <VRules />
           <div className="wrap relative z-[1] grid grid-cols-1 gap-12 py-24 lg:grid-cols-12 lg:gap-6 lg:py-0 lg:pt-10">
@@ -80,9 +83,11 @@ function Layers({ index, art }: { index: string; art: Art }) {
                         <span className={cn('t-mono w-6 shrink-0 transition-colors', on ? 'text-[var(--orange-ink)]' : 'text-[var(--ink-3)]')}>0{i + 1}</span>
                         <span className={cn('flex-1 text-[20px] tracking-[-0.02em] transition-colors', on ? 'text-[var(--ink)]' : 'text-[var(--ink-3)]')}>{l.name}</span>
                       </button>
-                      <motion.div initial={false} animate={{ height: on ? 'auto' : 0, opacity: on ? 1 : 0 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }} className="overflow-hidden">
-                        <p className="t-body max-w-[46ch] pb-5 pl-10">{l.text}</p>
-                      </motion.div>
+                      {/* opens with a CSS grid-row transition: motion's frame-by-frame height animation cancelled Chromium's
+                          smooth scrolls through this section (DEFERRED 6) */}
+                      <div className="vx-open grid overflow-hidden" data-open={on || !pinned ? '' : undefined}>
+                        <p className="t-body min-h-0 max-w-[46ch] pb-5 pl-10">{l.text}</p>
+                      </div>
                     </li>
                   );
                 })}

@@ -5,7 +5,7 @@
 // trigger, so a deep link or a reload halfway down shows everything above in its final state. Each block gets its
 // starting state late, as it comes within 30% of a screen of the viewport, so the page's text is in its final colour
 // until then (and the work is spread over the scroll instead of all at load).
-import { createElement, useEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
+import { createElement, useEffect, useLayoutEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, type MotionValue } from 'motion/react';
 import BlurText from '@/components/reactbits/BlurText';
 import { whenSettled } from '@/site/scroll';
@@ -13,18 +13,20 @@ import { cn } from '@/lib/utils';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** true below 640 px (phones): some headings break into shorter lines there, so no word is left alone on a line */
-export function useNarrow() {
-  const q = '(max-width: 639px)';
+/** whether a media query matches, kept current */
+export function useMedia(q: string) {
   const [narrow, setNarrow] = useState(() => typeof window !== 'undefined' && window.matchMedia(q).matches);
   useEffect(() => {
     const m = window.matchMedia(q);
     const on = () => setNarrow(m.matches);
     m.addEventListener('change', on);
     return () => m.removeEventListener('change', on);
-  }, []);
+  }, [q]);
   return narrow;
 }
+
+/** true below 640 px (phones): some headings break into shorter lines there, so no word is left alone on a line */
+export const useNarrow = () => useMedia('(max-width: 639px)');
 
 /**
  * Once the scroll position has settled, waits for the element to come within 30% of a screen below the viewport, then
@@ -95,21 +97,52 @@ export function Rise({ children, className, as = 'div' }: { children: ReactNode;
 const HEAD_FX = { delay: 70, animateBy: 'words' as const, direction: 'bottom' as const, blur: 10, distance: 18, stepDuration: 0.3, easing: [...EASE] as [number, number, number, number] };
 
 /**
- * A section heading that comes in word by word (React Bits' BlurText) once 30% of it is in view. Before that, and
- * whenever it was already on screen at load, it is a plain heading. `lines` puts each string on its own line.
+ * The lines a heading's text is laid out in (it wraps balanced, site.css), read from the page: the words' boxes, grouped
+ * by the line they sit on. Text a screen reader alone reads (.sr-only) is left out.
+ */
+export function measureLines(el: Element): string[] {
+  const words: { w: string; top: number; h: number; glued: boolean }[] = [];
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.parentElement?.closest('.sr-only') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT) });
+  for (let n = walk.nextNode() as Text | null; n; n = walk.nextNode() as Text | null) {
+    for (const m of n.data.matchAll(/[^\s\u00a0]+/g)) {
+      const range = document.createRange();
+      range.setStart(n, m.index!);
+      range.setEnd(n, m.index! + m[0].length);
+      const r = range.getClientRects()[0];
+      // punctuation in a text node of its own (the "." after home's "lights-out" span) belongs to the word before it
+      if (r) words.push({ w: m[0], top: r.top, h: r.height, glued: words.length > 0 && /^[.,;:!?’”)]+$/.test(m[0]) });
+    }
+  }
+  const lines: { top: number; text: string }[] = [];
+  for (const w of words) {
+    const line = lines.find((l) => Math.abs(l.top - w.top) < w.h * 0.5);
+    if (line) line.text += w.glued ? w.w : ` ${w.w}`;
+    else lines.push({ top: w.top, text: w.w });
+  }
+  return lines.sort((a, b) => a.top - b.top).map((l) => l.text);
+}
+
+/**
+ * A section heading that comes in word by word (React Bits' BlurText) once 30% of it is in view. It is a plain
+ * heading before that, after it (so it rewraps on resize), and whenever it was already on screen at load. For the
+ * entry it is laid out as the plain heading was, one BlurText per line, so nothing moves when it hands back.
+ * `narrowLines` replaces `lines` below 640 px.
  */
 export function Heading({ as = 'h2', lines, narrowLines, className, center = false }: { as?: 'h1' | 'h2' | 'h3' | 'p'; lines: string | string[]; narrowLines?: string[]; className?: string; center?: boolean }) {
   const [ref, armed] = useArmed<HTMLHeadingElement>(1);
   const narrow = useNarrow();
   const list = narrow && narrowLines ? narrowLines : Array.isArray(lines) ? lines : [lines];
-  if (!armed) {
+  const [measured, setMeasured] = useState<string[] | null>(null);
+  const [done, setDone] = useState(false);
+  useLayoutEffect(() => {
+    if (armed && !done && !measured && ref.current) setMeasured(measureLines(ref.current));
+  }, [armed, done, measured, ref]);
+  if (!armed || done || !measured) {
     return createElement(as, { ref, className }, list.length > 1 ? list.map((l) => <span key={l} className="block">{l}</span>) : list[0]);
   }
-  if (list.length === 1) {
-    return <BlurText as={as} text={list[0]} trigger="view" threshold={0.3} className={cn(className, center && 'justify-center')} {...HEAD_FX} />;
-  }
-  return createElement(as, { className }, list.map((l) => (
-    <BlurText key={l} as="span" text={l} trigger="view" threshold={0.3} className={cn('!flex', center && 'justify-center')} {...HEAD_FX} />
+  return createElement(as, { className }, measured.map((l, i) => (
+    <BlurText key={`${i}${l}`} as="span" text={l} trigger="view" threshold={0.3} className={cn('!flex !flex-nowrap', center && 'justify-center')}
+      onAnimationComplete={i === measured.length - 1 ? () => setDone(true) : undefined} {...HEAD_FX} />
   )));
 }
 
