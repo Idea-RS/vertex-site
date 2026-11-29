@@ -176,9 +176,9 @@ Other fixes from the checks:
 
 Provenance and edits: `CLAUDE.md`.
 
-**Preview:** https://vertex-site-7b343iblm-vertex-745f.vercel.app (git, `w04` at `f5e4d3f`, target preview, Ready). A
-later push of these records makes a newer one; `vercel ls vertex-site --scope vertex-745f` lists it. Both are behind
-Vercel's protection.
+**Preview:** https://vertex-site-1o3lpaoxj-vertex-745f.vercel.app (git, `w04` at `04c2899`: all of W04's code and
+records, target preview, Ready). This line's own commit makes one more preview with nothing else changed. Earlier,
+https://vertex-site-7b343iblm-vertex-745f.vercel.app (`f5e4d3f`). Behind Vercel's protection: open them signed in.
 
 **DEFERRED:**
 - 3 updated (`/security/` and `/about/` retired);
