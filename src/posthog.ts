@@ -5,14 +5,15 @@
  * only its utm_source, utm_medium, utm_campaign, utm_content and ref parameters; any other query parameter and the
  * fragment are cut. On only when NEXT_PUBLIC_POSTHOG_KEY is set and the page is on tryvertex.tech or www.tryvertex.tech.
  *
- * The page itself lives in a same-origin iframe (public/landing-pages/sublevel-studio.html); it reports button clicks
- * to this window with postMessage, and listen() below accepts only those, from that frame.
+ * Home (src/site-main.tsx) names its main buttons with data-cta; listen() below counts a click on one whose name is on
+ * CTAS. The old home, a same-origin iframe (public/landing-pages/sublevel-studio.html, unused since W02), reported its
+ * clicks with postMessage instead; listen() still accepts those, from a frame on this page only.
  */
 import posthog, { type CaptureResult } from "posthog-js";
 
 export const HOSTS = ["tryvertex.tech", "www.tryvertex.tech"];
 export const KEEP_PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "ref"];
-/** the main buttons, by fixed name; the iframe page maps each to its element */
+/** the main buttons, by fixed name; each page names its element with data-cta (the old iframe page mapped its own) */
 export const CTAS = [
   "demo_nav", "demo_hero", "demo_menu", "demo_card", "demo_contact", "demo_footer",
   "demo_page", "see_drawing", "login_nav",
@@ -100,8 +101,12 @@ export function init(key: string | undefined = import.meta.env.NEXT_PUBLIC_POSTH
   return true;
 }
 
-/** Accept the iframe page's button clicks, from a frame on this page and this origin only. Returns the unsubscribe. */
+/** Count clicks on this page's [data-cta] buttons, and the iframe page's from a frame on this page and this origin only. Returns the unsubscribe. */
 export function listen(): () => void {
+  const onClick = (e: MouseEvent) => {
+    const cta = (e.target instanceof Element ? e.target.closest("[data-cta]") : null)?.getAttribute("data-cta");
+    if (started && cta && (CTAS as readonly string[]).includes(cta)) posthog.capture("cta_clicked", { cta: cta as Cta });
+  };
   const onMessage = (e: MessageEvent) => {
     if (!started || e.origin !== window.location.origin) return;
     const fromFrame = [...document.querySelectorAll("iframe")].some((f) => f.contentWindow === e.source);
@@ -109,6 +114,10 @@ export function listen(): () => void {
     if (!fromFrame || !d || d.type !== "vertex:analytics") return;
     if (d.event === "cta_clicked" && (CTAS as readonly unknown[]).includes(d.cta)) posthog.capture("cta_clicked", { cta: d.cta as Cta });
   };
+  document.addEventListener("click", onClick, true);
   window.addEventListener("message", onMessage);
-  return () => window.removeEventListener("message", onMessage);
+  return () => {
+    document.removeEventListener("click", onClick, true);
+    window.removeEventListener("message", onMessage);
+  };
 }

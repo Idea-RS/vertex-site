@@ -30,7 +30,7 @@ export function Nav() {
           <a className="navlink" href="#security">Security</a>
           <a className="navlink" href="#faq">FAQ</a>
         </nav>
-        <a href={BOOK} target="_blank" rel="noopener noreferrer" className="btn btn-ink relative z-[1] !min-h-[38px] !px-4 font-mono !text-[11.5px] uppercase tracking-[0.08em]">Book a demo</a>
+        <a href={BOOK} target="_blank" rel="noopener noreferrer" data-cta="demo_nav" className="btn btn-ink relative z-[1] !min-h-[38px] !px-4 font-mono !text-[11.5px] uppercase tracking-[0.08em]">Book a demo</a>
       </div>
     </header>
   );
@@ -50,7 +50,7 @@ export function Hero() {
         <div className="mt-10 grid grid-cols-1 items-end gap-8 md:mt-14 md:grid-cols-12">
           <p className="t-lede md:col-span-6">Vertex works across your ERP, supplier portals, CRM and inbox. It finds the customer orders that are slipping, answers questions with sources, and drafts what to do next.</p>
           <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
-            <a href={BOOK} target="_blank" rel="noopener noreferrer" className="btn btn-orange">Book a demo <Arrow /></a>
+            <a href={BOOK} target="_blank" rel="noopener noreferrer" data-cta="demo_hero" className="btn btn-orange">Book a demo <Arrow /></a>
             <a href="#how" className="btn btn-line">See how it reads</a>
           </div>
         </div>
@@ -112,7 +112,7 @@ export function Systems() {
         </ul>
         <Framed hatch className="mt-3 flex flex-col items-start justify-between gap-3 px-5 py-5 sm:flex-row sm:items-center">
           <p className="relative z-[1] text-[15.5px] text-[var(--ink-2)]">Don't see yours? If your team signs into it in a browser, Vertex can read it, screen by screen.</p>
-          <a href={BOOK} target="_blank" rel="noopener noreferrer" className="actionable relative z-[1] flex items-center gap-2 text-[15px] font-medium text-[var(--ink)]">Ask about your system <Arrow /></a>
+          <a href={BOOK} target="_blank" rel="noopener noreferrer" data-cta="demo_card" className="actionable relative z-[1] flex items-center gap-2 text-[15px] font-medium text-[var(--ink)]">Ask about your system <Arrow /></a>
         </Framed>
       </div>
     </section>
