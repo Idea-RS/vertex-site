@@ -5,7 +5,7 @@
  * only its utm_source, utm_medium, utm_campaign, utm_content and ref parameters; any other query parameter and the
  * fragment are cut. On only when NEXT_PUBLIC_POSTHOG_KEY is set and the page is on tryvertex.tech or www.tryvertex.tech.
  *
- * Home (src/site-main.tsx) names its main buttons with data-cta; listen() below counts a click on one whose name is on
+ * The five pages (src/pages/) name their main buttons with data-cta; listen() below counts a click on one whose name is on
  * CTAS. The old home, a same-origin iframe (public/landing-pages/sublevel-studio.html, unused since W02), reported its
  * clicks with postMessage instead; listen() still accepts those, from a frame on this page only.
  */
@@ -18,6 +18,7 @@ export const CTAS = [
   "demo_nav", "demo_hero", "demo_menu", "demo_card", "demo_contact", "demo_footer",
   "demo_page", "see_drawing", "login_nav",
   "email_nav", "email_menu", "email_contact", "email_page", "email_founders", "email_footer",
+  "contact_email",
 ] as const;
 export type Cta = (typeof CTAS)[number];
 

@@ -23,18 +23,28 @@
   ],
   "redirects": [
     {
+      "source": "/about",
+      "destination": "/company/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about/",
+      "destination": "/company/",
+      "statusCode": 301
+    },
+    {
       "source": "/about.html",
-      "destination": "/about/",
-      "permanent": true
+      "destination": "/company/",
+      "statusCode": 301
+    },
+    {
+      "source": "/landing-pages/about.html",
+      "destination": "/company/",
+      "statusCode": 301
     },
     {
       "source": "/resources.html",
       "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/landing-pages/about.html",
-      "destination": "/about/",
       "permanent": true
     },
     {
@@ -43,7 +53,7 @@
       "permanent": true
     },
     {
-      "source": "/:page(flip|how-it-works|samples|use-cases|security|about|resources|privacy|terms)",
+      "source": "/:page(flip|how-it-works|samples|use-cases|security|resources|privacy|terms|product|manufacturing|company)",
       "destination": "/:page/",
       "permanent": true
     },

@@ -20,8 +20,16 @@ export default defineConfig({
   },
   build: {
     rollupOptions: {
-      // the home shell, and the analytics the other pages (plain HTML in public/) load under a fixed name
-      input: { main: path.resolve(__dirname, 'index.html'), 'site-analytics': path.resolve(__dirname, 'src/site-analytics.ts') },
+      // the five pages (each its own entry in src/pages/), and the analytics the FLIP pages (plain HTML in public/)
+      // load under a fixed name
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        product: path.resolve(__dirname, 'product/index.html'),
+        manufacturing: path.resolve(__dirname, 'manufacturing/index.html'),
+        security: path.resolve(__dirname, 'security/index.html'),
+        company: path.resolve(__dirname, 'company/index.html'),
+        'site-analytics': path.resolve(__dirname, 'src/site-analytics.ts'),
+      },
       output: { entryFileNames: (c) => (c.name === 'site-analytics' ? 'assets/site-analytics.js' : 'assets/[name]-[hash].js') },
     },
   },

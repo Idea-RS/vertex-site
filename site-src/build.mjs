@@ -3,7 +3,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { page } from './layout.mjs';
 
-const MODULES = ['flip', 'how-it-works', 'samples', 'use-cases', 'security', 'about', 'resources', 'legal'];
+const MODULES = ['flip', 'how-it-works', 'samples', 'use-cases', 'resources', 'legal'];
 const PUBLIC = new URL('../public/', import.meta.url);
 
 const written = [];
