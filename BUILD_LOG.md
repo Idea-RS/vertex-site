@@ -1,0 +1,142 @@
+# BUILD_LOG — the tryvertex.tech website
+
+Newest round first. Each round: what landed, its commits, how it was checked, the preview, and what it left in `DEFERRED.md`.
+
+## W02 — the new homepage, exactly as approved (29–30 Nov 2026)
+
+**Branch `w02`**, from local `w01` (8664da0). `w01` has no upstream and isn't on `origin`, so pushing `w02` also
+publishes W01's 14 commits. Not deployed to production; the preview is below.
+
+**What landed.** Vertex's new homepage (an AI coworker for manufacturers) is the home at `/`, copied byte for byte from
+`~/Raahil CP/Projects/vertex-site-reference/source/`: `src/components/**`, `src/sections/**`, `src/lib/utils.ts`,
+`public/art/*` (nine paintings, three masks), `public/fonts/*` (Geist, Geist Mono 400/500), `index.css` as
+`src/site.css`, `main.tsx` as `src/site-main.tsx`. Wiring: `index.html` is the reference's (loading `site-main.tsx`,
+the empty favicon kept, no `noindex`); Tailwind 4 runs in Vite and scans only the page; every "Book a demo" and "Ask
+about your system" opens the booking page (`BOOK`, `src/lib/links.ts`) in a new tab; and the page's own `[data-cta]`
+buttons send `cta_clicked`. The old ThreeUI home and every FLIP page are untouched and still answer at their URLs.
+
+| Commit | What |
+|---|---|
+| `ffdea8c` | deps: motion 11.18.2, @radix-ui/react-accordion 1.2.2, clsx 2.1.1, tailwind-merge 3.7.1, tailwindcss and @tailwindcss/vite 4.1.18 (exact) |
+| `ee33cbe` | copy: the reference files, unedited |
+| `a0bdb4c` | wiring: `index.html`, `vite.config.ts`, `site-main.tsx`, `site.css`, `src/lib/links.ts`, the booking hrefs |
+| `b778c54` | analytics: `listen()` in `src/posthog.ts` counts `[data-cta]` clicks; the six `data-cta` names |
+| records | `CLAUDE.md`, `BUILD_LOG.md`, `DEFERRED.md`, `scripts/shotdiff/` (this entry's commit, and the one adding the preview URL) |
+
+**Files changed outside the copy:** `package.json`, `package-lock.json`, `index.html`, `vite.config.ts`,
+`src/lib/links.ts` (new), `src/posthog.ts`, `scripts/shotdiff/capture.cjs` and `diff.cjs` (new), `CLAUDE.md`,
+`BUILD_LOG.md`, `DEFERRED.md` (new). `tsconfig.json` needed no change: `tsc` accepts the copied files as they are.
+
+**sha256, reference against this repo** (first 16 hex digits). The four Part 3 files differ by exactly the edits
+listed in `CLAUDE.md`; every other file is identical.
+
+| Reference (`source/`) → this repo | reference sha256 | this repo sha256 | |
+|---|---|---|---|
+| `public/art/forging.webp` | `af2fdf7f042bd73c` | `af2fdf7f042bd73c` | identical |
+| `public/art/hand_wide.webp` | `ac09287115af4e6d` | `ac09287115af4e6d` | identical |
+| `public/art/hero.webp` | `45c4f352545b50f3` | `45c4f352545b50f3` | identical |
+| `public/art/ivry.webp` | `271d62e8b997763d` | `271d62e8b997763d` | identical |
+| `public/art/kandinsky.webp` | `9acc0b8909debd5a` | `9acc0b8909debd5a` | identical |
+| `public/art/klee.webp` | `82006c2a7eb3031c` | `82006c2a7eb3031c` | identical |
+| `public/art/klint.webp` | `8e05967b65682751` | `8e05967b65682751` | identical |
+| `public/art/lazare.webp` | `35b373904113c151` | `35b373904113c151` | identical |
+| `public/art/mask-tb.png` | `d0df9da1950b8a07` | `d0df9da1950b8a07` | identical |
+| `public/art/mask-tb2.png` | `5d1e8fe920536935` | `5d1e8fe920536935` | identical |
+| `public/art/mask-tb3.png` | `0c976f3cd9c921c4` | `0c976f3cd9c921c4` | identical |
+| `public/art/proun.webp` | `fc731ed71751359f` | `fc731ed71751359f` | identical |
+| `public/fonts/geist-mono-400.woff2` | `3f98383b122fe015` | `3f98383b122fe015` | identical |
+| `public/fonts/geist-mono-500.woff2` | `72971bd4908d3984` | `72971bd4908d3984` | identical |
+| `public/fonts/geist.woff2` | `19f9c92546aa300c` | `19f9c92546aa300c` | identical |
+| `src/components/aceternity/container-scroll-animation.tsx` | `773b1dc0764b56f2` | `773b1dc0764b56f2` | identical |
+| `src/components/magicui/safari.tsx` | `27ecad069601a234` | `27ecad069601a234` | identical |
+| `src/components/reactbits/BlurText.tsx` | `c29caee403216e9d` | `c29caee403216e9d` | identical |
+| `src/components/reactbits/Noise.tsx` | `bb913f2b9d28c87d` | `bb913f2b9d28c87d` | identical |
+| `src/components/ui/accordion.tsx` | `24c6f927216ba338` | `24c6f927216ba338` | identical |
+| `src/components/vx/logo-data.ts` | `95a331f4cc26c879` | `95a331f4cc26c879` | identical |
+| `src/components/vx/primitives.tsx` | `b92a9cd63f5cf958` | `b92a9cd63f5cf958` | identical |
+| `src/lib/utils.ts` | `9304a861c8673bee` | `9304a861c8673bee` | identical |
+| `src/sections/Bottom.tsx` | `178f47a20ec7e074` | `ddc016f92adcdf48` | edited (Part 3) |
+| `src/sections/Middle.tsx` | `e5a13e65c0e4de4e` | `e5a13e65c0e4de4e` | identical |
+| `src/sections/Top.tsx` | `e374cdb34604447a` | `b2659b41efa641df` | edited (Part 3) |
+| `src/index.css` → `src/site.css` | `622633c834568db8` | `99fc2a3cec6aa644` | edited (Part 3) |
+| `src/main.tsx` → `src/site-main.tsx` | `193eeaa7d36e52a0` | `10609824ad84f291` | edited (Part 3) |
+
+**The CSS.** Every one of this build's 553 CSS rules is in the approved page's CSS, with the same body except three:
+the font URLs (`/fonts/…` here, `./fonts/…` there, the same files at `/`), and fallback and theme variables that only
+the approved CSS's 125 extra utility rules use. The reference's Tailwind scanned its whole folder (README, lockfile)
+and generated classes like `.container`, `.sticky` and `.italic` that no element on the page uses.
+
+**Screenshot diff** (`scripts/shotdiff/`, how-to in `CLAUDE.md`): the approved build on 4173 against `vite preview` on
+4174, Playwright Chromium 1255, reduced motion, film grain hidden; pixelmatch at threshold 0.1. Both pages are 16,366 px
+tall at 1440x900 and 14,454 px at 390x844 (22 and 20 steps; the reference's `shots/` has 21 phone shots, from a setup
+not recorded). Highest pair: 0.0003% (1 px). The first run's highest was 0.001% (the seal's anti-aliased edge, and dots
+where an eyebrow rule draws in across the column rules).
+
+| 1440x900 | differing | 390x844 | differing |
+|---|---|---|---|
+| desktop_00 | 0.0000% (0 px) | phone_00 | 0.0000% (0 px) |
+| desktop_01 | 0.0000% (0 px) | phone_01 | 0.0000% (0 px) |
+| desktop_02 | 0.0001% (1 px) | phone_02 | 0.0000% (0 px) |
+| desktop_03 | 0.0000% (0 px) | phone_03 | 0.0003% (1 px) |
+| desktop_04 | 0.0000% (0 px) | phone_04 | 0.0000% (0 px) |
+| desktop_05 | 0.0000% (0 px) | phone_05 | 0.0000% (0 px) |
+| desktop_06 | 0.0001% (1 px) | phone_06 | 0.0000% (0 px) |
+| desktop_07 | 0.0000% (0 px) | phone_07 | 0.0003% (1 px) |
+| desktop_08 | 0.0000% (0 px) | phone_08 | 0.0000% (0 px) |
+| desktop_09 | 0.0000% (0 px) | phone_09 | 0.0000% (0 px) |
+| desktop_10 | 0.0000% (0 px) | phone_10 | 0.0000% (0 px) |
+| desktop_11 | 0.0000% (0 px) | phone_11 | 0.0000% (0 px) |
+| desktop_12 | 0.0000% (0 px) | phone_12 | 0.0000% (0 px) |
+| desktop_13 | 0.0000% (0 px) | phone_13 | 0.0000% (0 px) |
+| desktop_14 | 0.0000% (0 px) | phone_14 | 0.0000% (0 px) |
+| desktop_15 | 0.0000% (0 px) | phone_15 | 0.0000% (0 px) |
+| desktop_16 | 0.0001% (1 px) | phone_16 | 0.0000% (0 px) |
+| desktop_17 | 0.0000% (0 px) | phone_17 | 0.0003% (1 px) |
+| desktop_18 | 0.0000% (0 px) | phone_18 | 0.0000% (0 px) |
+| desktop_19 | 0.0002% (2 px) | phone_19 | 0.0000% (0 px) |
+| desktop_20 | 0.0000% (0 px) |  |  |
+| desktop_21 | 0.0000% (0 px) |  |  |
+
+**By eye, motion on, both pages driven the same way** (numbers compared as well as pictures): nothing looks different.
+- Hover lines on boxes: the hatch shows at opacity 1 on hover, same pattern.
+- The nav's grey glow: follows the pointer (`--mx`/`--my`), lit at 1, identical crop.
+- Paintings fade at the top and bottom only: every band has the same mask (`mask-tb`, `mask-tb2`, `mask-tb3`).
+- "How it connects": at nine scroll steps the tilt matches exactly (rotateX 20° → 15.84° → 11.68° → 7.52° → 3.36° → 0).
+  It is flat by the time the card's middle reaches mid-screen, with its bottom still on screen.
+- The layer stack: 1, 2, 3, 4, 5 plates as you scroll, the matching list item open, on both.
+- Bento clip sizes: 1366x768 and four of 664x415 at 1440; five of 348x218 at 390; the same on both.
+- The painted "Vertex" in the footer: `ivry.webp` clipped to the text at the same background position.
+
+**Console and network** (`vite preview`, motion on, scrolled to the end at both sizes): 18 requests, all 200 (the
+page, its CSS and JS, 12 `art/*`, 3 `fonts/*`), no console errors or warnings, no request off the machine.
+`npm run dev` works. On this Mac it takes 3001 because Docker holds 127.0.0.1:3000; the page loads with no errors and
+one motion dev-only warning.
+
+**Booking and analytics.** All six booking links (`demo_nav`, `demo_hero`, `demo_card`, `demo_contact`, `demo_footer`
+x2) open exactly `BOOK` in a new tab with no `window.opener` (the booking site answered by a local stub). With the key
+unset (the preview build), home's bundle has no PostHog code and no request goes to `/ingest`. The tryvertex.tech
+check, without sending a real event: a build with a fake key, served under the hostname tryvertex.tech (Chromium
+`--host-resolver-rules` mapping it to 127.0.0.1). The test answered every `/ingest` request itself, refused every
+other outside request, and cleared posthog-js's bot checks for the run (it drops `HeadlessChrome` and
+`navigator.webdriver`). Opened with `?utm_source=w02check&gclid=DROPME&email=x#frag`, the page sent one `$pageview`
+and one `cta_clicked` per click, each with the right `cta`. `$current_url` kept only `utm_source`. No `$set`; no cookie,
+localStorage or sessionStorage; an in-page link click sent nothing.
+
+**Keyboard** (1440x900): 30 Tab stops, each with the 2px ink outline (`:focus-visible`). They are the skip link, the
+logo, the four nav links, both Book a demo buttons up top, See how it reads, Ask about your system, the five layers,
+the five FAQ questions, and the hand's and the footer's links. On seven of them the ring was also checked in
+screenshot pixels. Enter on "How it works" goes to `#how`; on the second FAQ question it opens it and closes the
+first; on layer 03 it scrolls to it and opens it; on the nav's Book a demo it opens the booking page in a new tab. One
+thing found, the same on the approved page: with smooth scrolling, Tab from the last layer to the first FAQ question
+leaves the question off screen (DEFERRED 6).
+
+**Anything not identical:** the CSS differs only in unused rules and the font URL spelling (above). The page's
+markup differs only in the booking links (`href`, `target`, `rel`, `data-cta`) and `<Analytics />`, which renders
+nothing. The build is `index.html` plus CSS and JS files instead of the approved one-file page (as instructed).
+
+**Preview:** PREVIEW_URL
+
+**DEFERRED:** 1 demo clips, 2 the logo grid against what Vertex has run on, 3 linking the FLIP pages, 4 favicon,
+5 Open Graph image, 6 Tab from the layers to the FAQ, 7 Tailwind's DEP0205 warning under Node 26.
+
+**For production (Raahil, when approved):** PROD_STEP
