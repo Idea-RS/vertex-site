@@ -1,4 +1,4 @@
-import { StrictMode, useEffect, type ReactNode } from 'react';
+import { StrictMode, useEffect, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '../site.css';
 import { Analytics } from '../Analytics';
@@ -12,13 +12,21 @@ import { settleScroll } from './scroll';
 function Shell({ page, children }: { page: PageKey; children: ReactNode }) {
   // after the first render: put the page where it belongs (a fragment, or a reload's position), then let motion arm
   useEffect(() => { settleScroll(); }, []);
+  // the film grain starts once the page has loaded, so its frames don't compete with the first render
+  const [grain, setGrain] = useState(false);
+  useEffect(() => {
+    let t = 0;
+    const go = () => { t = window.setTimeout(() => setGrain(true), 400); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true });
+    return () => { window.removeEventListener('load', go); window.clearTimeout(t); };
+  }, []);
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Nav page={page} />
       <main id="main">{children}</main>
       <Footer page={page} />
-      <Noise fixed opacity={0.05} blendMode="multiply" fps={12} contrast={0.55} zIndex={60} />
+      {grain && <Noise fixed opacity={0.05} blendMode="multiply" fps={12} contrast={0.55} zIndex={60} />}
     </>
   );
 }

@@ -2,7 +2,9 @@
 // filter and colour animate; ease [0.22, 1, 0.36, 1], 400 to 900 ms; entry effects play once; the page is complete at
 // rest; under prefers-reduced-motion nothing moves and the final state shows. A starting state (hidden, light) is set
 // only after mount, once the scroll position has settled (src/site/scroll.ts), and only on blocks still below their
-// trigger, so a deep link or a reload halfway down shows everything above in its final state.
+// trigger, so a deep link or a reload halfway down shows everything above in its final state. Each block gets its
+// starting state late, as it comes within 30% of a screen of the viewport, so the page's text is in its final colour
+// until then (and the work is spread over the scroll instead of all at load).
 import { createElement, useEffect, useMemo, useRef, useState, type ElementType, type ReactNode } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, type MotionValue } from 'motion/react';
 import BlurText from '@/components/reactbits/BlurText';
@@ -25,21 +27,34 @@ export function useNarrow() {
 }
 
 /**
- * Whether an element gets an entry effect: false at first (the final state renders), then true if, once the scroll
- * position has settled, the element's top is still below `line` (a fraction of the screen height).
+ * Once the scroll position has settled, waits for the element to come within 30% of a screen below the viewport, then
+ * calls back once: true if its top is still below `line` (a fraction of the screen height). An element the reader
+ * has already scrolled past (or jumped onto) gets false and stays final. Returns the cleanup.
  */
+function whenNear(el: Element, line: number, cb: (armed: boolean) => void) {
+  let io: IntersectionObserver | null = null;
+  let live = true;
+  void whenSettled().then(() => {
+    if (!live) return;
+    io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io?.disconnect();
+      cb(e.boundingClientRect.top > window.innerHeight * line);
+    }, { rootMargin: '0px 0px 30% 0px' });
+    io.observe(el);
+  });
+  return () => { live = false; io?.disconnect(); };
+}
+
+/** Whether an element gets an entry effect: false at first (the final state renders); see whenNear. */
 export function useArmed<T extends Element>(line = 1) {
   const ref = useRef<T>(null);
   const reduce = useReducedMotion();
   const [armed, setArmed] = useState(false);
   useEffect(() => {
-    if (reduce) return;
-    let live = true;
-    void whenSettled().then(() => {
-      const el = ref.current;
-      if (live && el && el.getBoundingClientRect().top > window.innerHeight * line) setArmed(true);
-    });
-    return () => { live = false; };
+    const el = ref.current;
+    if (reduce || !el) return;
+    return whenNear(el, line, (a) => { if (a) setArmed(true); });
   }, [reduce, line]);
   return [ref, armed] as const;
 }
@@ -139,19 +154,16 @@ export function ScrollRevealLines({ lines, as = 'div', className, lineClassName 
   const [colors, setColors] = useState<[Rgb, Rgb][] | null>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.85', 'end 0.4'] });
   useEffect(() => {
-    if (reduce) return;
-    let live = true;
-    void whenSettled().then(() => {
-      const el = ref.current;
-      if (!live || !el || el.getBoundingClientRect().top <= window.innerHeight * 0.85) return;
+    const el = ref.current;
+    if (reduce || !el) return;
+    return whenNear(el, 0.85, (armed) => {
+      if (!armed) return;
       const paper = parseColor(getComputedStyle(document.documentElement).getPropertyValue('--paper')) ?? [238, 234, 227];
-      const list = lineRefs.current.map((l) => {
+      setColors(lineRefs.current.map((l) => {
         const end = (l && parseColor(getComputedStyle(l).color)) || [20, 18, 16];
         return [mixRgb(paper, end, START_SHARE), end] as [Rgb, Rgb];
-      });
-      setColors(list);
+      }));
     });
-    return () => { live = false; };
   }, [reduce]);
   const n = lines.length;
   const ranges = useMemo(() => lines.map((_, i) => [i / n, (i + 1) / n] as [number, number]), [lines, n]);
