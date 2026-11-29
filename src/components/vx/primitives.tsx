@@ -40,12 +40,14 @@ export function Framed({ as: Tag = 'div', className, children, hatch = false, da
   );
 }
 
-/** "[02] HOW IT CONNECTS ———" with the rule wiping in. */
-export function Eyebrow({ index, children, className }: { index: string; children: ReactNode; className?: string }) {
+/** "01 · HOW IT WORKS ———" with the rule wiping in. Without `index` it shows the label alone; `heading` makes the
+ *  label the section's h2 (for sections whose copy has no heading of their own). */
+export function Eyebrow({ index, children, className, heading = false }: { index?: string; children: ReactNode; className?: string; heading?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
+  const Label = heading ? 'h2' : 'span';
   return (
     <div ref={ref} className={cn('flex items-center gap-4 text-[var(--ink-3)]', className)}>
-      <span className="t-mono whitespace-nowrap"><span className="text-[var(--orange-ink)]">[{index}]</span>&nbsp;&nbsp;{children}</span>
+      <Label className="t-mono m-0 whitespace-nowrap">{index && <><span className="text-[var(--orange-ink)]">{index}</span> · </>}{children}</Label>
       <span className={cn('rule flex-1', inView && 'in')} />
     </div>
   );
@@ -124,7 +126,7 @@ export function Arrow({ className }: { className?: string }) {
  * A painting as a full-width band. It fades into the page at the top and bottom only,
  * through a painterly alpha mask, and drifts slower than the page as you scroll.
  */
-export function Painting({ src, alt, className, height, position = '50% 50%', mask = 'art/mask-tb.png', drift = 0.12, children, imgClassName, eager = false }: {
+export function Painting({ src, alt, className, height, position = '50% 50%', mask = '/art/mask-tb.png', drift = 0.12, children, imgClassName, eager = false }: {
   src: string; alt: string; className?: string; height: string; position?: string; mask?: string; drift?: number; children?: ReactNode; imgClassName?: string; eager?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -134,7 +136,7 @@ export function Painting({ src, alt, className, height, position = '50% 50%', ma
   return (
     <div ref={ref} className={cn('relative w-full overflow-hidden', className)}
       style={{ height, WebkitMaskImage: `url(${mask})`, maskImage: `url(${mask})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' } as CSSProperties}>
-      <motion.img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
+      <motion.img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchpriority: 'high' } : {})}
         className={cn('absolute left-0 w-full object-cover', imgClassName)}
         style={{ top: `${-drift * 60}%`, height: `${100 + drift * 120}%`, objectPosition: position, y }} />
       {children}
