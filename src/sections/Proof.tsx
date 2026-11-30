@@ -1,5 +1,6 @@
 // Proof and rollout (home 07, Manufacturing 04). The stat cells wait for real pilot numbers: PROOF_STATS is empty,
-// and an empty list renders nothing.
+// and an empty list renders nothing. Until they ship, "Measured on your numbers, not ours." has nothing to stand on,
+// so the section's heading is the rollout's ("An engineer on your floor…") and the panel doesn't repeat it.
 import { Framed, VRules } from '@/components/vx/primitives';
 import { Rise } from '@/components/vx/motion';
 import { PROOF, PROOF_STATS } from '@/content/sections';
@@ -7,12 +8,13 @@ import { SectionHead } from './parts';
 
 export function Proof({ index }: { index: string }) {
   const r = PROOF.rollout;
+  const stats = PROOF_STATS.length > 0;
   return (
     <section className="relative pt-32 md:pt-44">
       <VRules />
       <div className="wrap relative z-[1]">
-        <SectionHead index={index} label="Proof and rollout" heading={PROOF.heading} />
-        {PROOF_STATS.length > 0 && (
+        <SectionHead index={index} label="Proof and rollout" heading={stats ? PROOF.heading : r.heading} />
+        {stats && (
           <div className="mt-14 grid grid-cols-2 gap-3 lg:grid-cols-4">
             {PROOF_STATS.map((s) => (
               <Rise key={s.label}>
@@ -26,8 +28,9 @@ export function Proof({ index }: { index: string }) {
         )}
         <Framed hatch className="mt-14 grid grid-cols-1 gap-8 p-6 md:p-8 lg:grid-cols-12">
           <div className="relative z-[1] lg:col-span-5">
-            <h3 className="text-[clamp(26px,2.4vw,34px)] leading-[1.12] tracking-[-0.03em]">{r.heading}</h3>
-            <p className="t-body mt-4 max-w-[46ch]">{r.line}</p>
+            {stats
+              ? <><h3 className="text-[clamp(26px,2.4vw,34px)] leading-[1.12] tracking-[-0.03em]">{r.heading}</h3><p className="t-body mt-4 max-w-[46ch]">{r.line}</p></>
+              : <p className="t-lede max-w-[46ch] text-[var(--ink)]">{r.line}</p>}
           </div>
           <ol className="relative z-[1] grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-7">
             {r.beats.map((b, i) => (

@@ -44,7 +44,7 @@ export function Clip({ label, src, poster, className }: { label: string; src?: s
     <div className={cn('relative overflow-hidden border border-[var(--line)] bg-[var(--paper-3)] shadow-[0_24px_48px_-32px_rgba(20,18,16,0.45)]', className)}>
       {src
         ? <video ref={video} className="size-full object-cover" src={src} poster={poster} muted loop playsInline preload="none" aria-label={label} />
-        : <ClipSlot label={label} note="Screen recording from the live demo goes here." />}
+        : <ClipSlot label={label} />}
     </div>
   );
 }

@@ -11,7 +11,7 @@ import { DarkClosing } from '@/sections/Closing';
 import { HEROES } from '@/content/sections';
 
 mount('product', <>
-  <PageHero eyebrow="Product" lines={HEROES.product.lines} sub={HEROES.product.sub} book wide="max-w-[17ch]"
+  <PageHero eyebrow="Product" lines={HEROES.product.lines} narrowLines={HEROES.product.narrowLines} narrowBelow={768} sub={HEROES.product.sub} book wide="max-w-[17ch] md:max-w-none"
     art={{ src: '/art/proun.webp', alt: 'El Lissitzky, Proun, 1924: grey and black planes and an orange arc floating on paper', position: '50% 50%' }} />
   <HowItWorks index="01" id="how-it-works" art={LAYER_ART.klee} />
   <Ask index="02" />

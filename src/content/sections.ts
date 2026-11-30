@@ -6,10 +6,15 @@ export const HEROES = {
     // "lights-out" is in --ink-light (src/sections/Hero.tsx)
     lines: ['The back office, running lights-out.'],
     sub: 'AI coworkers that work inside every system you run. They handle the back office, from purchasing to quoting to payables. You sign off.',
+    // the second button: "See how it works" (to the section) until the browser clip has a recording (HOW.clip.src),
+    // then "Watch it work" (to the clip)
+    see: 'See how it works',
     watch: 'Watch it work',
   },
   product: {
-    lines: ['Reads like your best analyst. Works like a second shift.'],
+    // one sentence per line from md up; below it, one balanced headline
+    lines: ['Reads like your best analyst.', 'Works like a second shift.'],
+    narrowLines: ['Reads like your best analyst. Works like a second shift.'],
     sub: 'Vertex signs into the systems you run, keeps one memory of your company, and does the work you describe. You sign off.',
   },
   manufacturing: {
@@ -33,10 +38,10 @@ export const PROBLEM = {
   lines: ['The PO is in the ERP.', 'The new ship date is in an email.', 'The promise date is in the CRM.', 'The drawing is on a shared drive.'],
   then: 'Someone stitches them together every morning, and the late order still surprises everyone.',
   panels: [
-    { label: 'ERP', logos: ['sap', 'odoo', 'dynamics365'], has: 'has the stock.' },
-    { label: 'Supplier portal', logos: ['sap', 'oracle'], has: 'has the PO.' },
-    { label: 'CRM', logos: ['salesforce', 'hubspot', 'zoho'], has: 'has the customer.' },
-    { label: 'Inbox', logos: ['microsoftoutlook', 'gmail'], has: 'has the truth.' },
+    { label: 'ERP', logos: ['sap', 'odoo', 'dynamics365'], has: 'has the stock.', knows: 'Stock, BOMs, work orders' },
+    { label: 'Supplier portal', logos: ['sap', 'oracle'], has: 'has the PO.', knows: 'POs, confirmations, ship dates' },
+    { label: 'CRM', logos: ['salesforce', 'hubspot', 'zoho'], has: 'has the customer.', knows: 'Accounts, orders, promise dates' },
+    { label: 'Inbox', logos: ['microsoftoutlook', 'gmail'], has: 'has the truth.', knows: 'What actually changed' },
   ],
   bar: 'Vertex reads all four, and connects them.',
   barNote: 'One answer, with its sources',
@@ -64,6 +69,10 @@ export const HOW = {
     { name: 'Your yes.', text: 'One click and it goes. Vertex enters it, reads it back to check it landed, and logs who approved it.' },
   ],
   clip: {
+    /** the recording, once there is one (DEFERRED 1); until then the clip is a ClipSlot and home's hero button reads
+     *  "See how it works" */
+    src: undefined as string | undefined,
+    poster: undefined as string | undefined,
     heading: 'Watch it work in your own software.',
     sub: 'Vertex runs in its own browser, out of your way. You keep your screen; it keeps reading.',
   },
@@ -114,6 +123,8 @@ export const CARD_ART = {
 };
 
 export const PROOF = {
+  /** the heading only with the stat cells; until then the section's heading is rollout.heading, and the rollout panel
+   *  doesn't repeat it (src/sections/Proof.tsx) */
   heading: 'Measured on your numbers, not ours.',
   rollout: {
     heading: 'An engineer on your floor, not a login in your inbox.',

@@ -11,7 +11,7 @@ import { HEROES } from '@/content/sections';
 
 mount('manufacturing', <>
   <PageHero eyebrow="Manufacturing" lines={HEROES.manufacturing.lines} sub={HEROES.manufacturing.sub} book wide="max-w-[14ch]"
-    art={{ src: '/art/forging.webp', alt: 'John Ferguson Weir, Forging the Shaft, 1874 to 1877: workers turning a glowing shaft in a dark forge', position: '50% 50%' }} />
+    art={{ src: '/art/forging.webp', alt: 'John Ferguson Weir, Forging the Shaft, 1874 to 1877: workers turning a glowing shaft in a dark forge', position: '50% 50%', mask: '/art/mask-tb3.png' }} />
   <Jobs index="01" all id="jobs" />
   <Teams index="02" />
   <SystemsGrid index="03" />

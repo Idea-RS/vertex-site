@@ -24,7 +24,10 @@ export function Problem() {
                   <span className="t-mono text-[var(--ink-3)]">{p.label}</span>
                   <span className="flex items-center gap-2 text-[var(--ink-3)]">{p.logos.map((l) => <Logo key={l} name={l} size={15} />)}</span>
                 </div>
-                <p className="relative z-[1] text-[clamp(28px,2.6vw,38px)] leading-[1.05] tracking-[-0.035em]">{p.has}</p>
+                <div className="relative z-[1]">
+                  <p className="text-[clamp(28px,2.6vw,38px)] leading-[1.05] tracking-[-0.035em]">{p.has}</p>
+                  <p className="t-mono mt-4 !normal-case !tracking-[0.02em] text-[var(--ink-3)]">{p.knows}</p>
+                </div>
               </Framed>
             </Rise>
           ))}

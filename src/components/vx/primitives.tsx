@@ -40,14 +40,14 @@ export function Framed({ as: Tag = 'div', className, children, hatch = false, da
   );
 }
 
-/** "01 · HOW IT WORKS ———" with the rule wiping in. Without `index` it shows the label alone; `heading` makes the
- *  label the section's h2 (for sections whose copy has no heading of their own). */
+/** "[01]  HOW IT WORKS ———" (W02's approved style) with the rule wiping in. Without `index` it shows the label alone;
+ *  `heading` makes the label the section's h2 (for sections whose copy has no heading of their own). */
 export function Eyebrow({ index, children, className, heading = false }: { index?: string; children: ReactNode; className?: string; heading?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const Label = heading ? 'h2' : 'span';
   return (
     <div ref={ref} className={cn('flex items-center gap-4 text-[var(--ink-3)]', className)}>
-      <Label className="t-mono m-0 whitespace-nowrap">{index && <><span className="text-[var(--orange-ink)]">{index}</span> · </>}{children}</Label>
+      <Label className="t-mono m-0 whitespace-nowrap">{index && <><span className="text-[var(--orange-ink)]">[{index}]</span>&nbsp;&nbsp;</>}{children}</Label>
       <span className={cn('rule flex-1', inView && 'in')} />
     </div>
   );
@@ -144,17 +144,14 @@ export function Painting({ src, alt, className, height, position = '50% 50%', ma
   );
 }
 
-/** Where a screen recording from the live demo will play. */
-export function ClipSlot({ label, note, tone = 'light' }: { label: string; note: string; tone?: 'light' | 'dark' }) {
+/** Where a screen recording from the live demo will play: until there is one, a quiet hatched panel with its label
+ *  (no play button, no note: nothing that looks clickable or promises a video). */
+export function ClipSlot({ label, tone = 'light' }: { label: string; tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark';
   return (
-    <div className={cn('relative flex size-full flex-col items-center justify-center gap-3 overflow-hidden px-6 text-center', dark ? 'bg-[#1b1916] text-[#e9e5dd]' : 'bg-[var(--paper-3)] text-[var(--ink)]')}>
-      <span className="lines" style={{ opacity: 1 }} aria-hidden="true" />
-      <span className="relative grid size-14 place-items-center rounded-full" style={{ background: dark ? '#e9e5dd' : 'var(--ink)' }}>
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M5 3.5 14 9l-9 5.5z" style={{ fill: dark ? '#1b1916' : 'var(--paper)' }} /></svg>
-      </span>
+    <div className={cn('relative flex size-full items-center justify-center overflow-hidden px-6 text-center', dark ? 'bg-[#1b1916] text-[#bdb7ac]' : 'bg-[var(--paper-3)] text-[var(--ink-3)]')}>
+      <span className={cn('lines', dark && 'on-dark')} style={{ opacity: 1 }} aria-hidden="true" />
       <span className="t-mono relative">{label}</span>
-      <span className={cn('relative max-w-[34ch] text-[14px] leading-snug', dark ? 'text-[#bdb7ac]' : 'text-[var(--ink-2)]')}>{note}</span>
     </div>
   );
 }

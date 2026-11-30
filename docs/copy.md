@@ -6,8 +6,9 @@ word on the site. Change copy here first, then in code, in the same commit.
 ## Rules
 
 - Use these words exactly. Curly apostrophes and quotes are fine.
-- Every section keeps the current eyebrow style (`01 · Label`), numbered from 01 on each page in the order listed. The
-  home hero has no eyebrow.
+- Every section keeps the approved eyebrow style (`[01] Label`), numbered from 01 on each page in the order listed.
+  The headings below write it `01 · Label`; the page shows `[01] Label`. The home hero has no eyebrow.
+- A demo clip with no recording yet is a quiet hatched panel with its label only: no play button and no note.
 - Nothing in [square brackets] ships. Each bracket says what happens instead.
 
 ## Site map
@@ -16,7 +17,7 @@ word on the site. Change copy here first, then in code, in the same commit.
 |---|---|---|
 | Home | `/` | `hero.webp` (Pissarro, as now) |
 | Product | `/product/` | `proun.webp` |
-| Manufacturing | `/manufacturing/` | `forging.webp` |
+| Manufacturing | `/manufacturing/` | `forging.webp`, through the tighter mask for dark paintings (as home's security band) |
 | Security | `/security/` | `klee.webp` |
 | Company | `/company/` | `ivry.webp` |
 
@@ -62,7 +63,7 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 - Headline: **The back office, running _lights-out_.** The words "lights-out" are in a lighter shade than the rest.
 - Subline: AI coworkers that work inside every system you run. They handle the back office, from purchasing to
   quoting to payables. You sign off.
-- Buttons: **Book a demo** · **Watch it work** (scrolls to the browser clip in "How it works")
+- Buttons: **Book a demo** · **See how it works** (scrolls to "How it works"; once the browser clip has a recording it reads Watch it work and scrolls to the clip)
 
 ### Systems strip (under the hero)
 
@@ -76,6 +77,8 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
   CRM. / The drawing is on a shared drive.
 - Then: Someone stitches them together every morning, and the late order still surprises everyone.
 - Panels (as now): ERP: has the stock. · Supplier portal: has the PO. · CRM: has the customer. · Inbox: has the truth.
+- Panel lines: Stock, BOMs, work orders · POs, confirmations, ship dates · Accounts, orders, promise dates · What
+  actually changed (small mono, one under each panel, in that order)
 - Dark bar: Vertex reads all four, and connects them. · One answer, with its sources
 - [Stat slot: not shipped until there's a real pilot number.]
 
@@ -133,11 +136,11 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 
 ### 07 · Proof and rollout
 
-- Heading: Measured on your numbers, not ours.
+- Heading: An engineer on your floor, not a login in your inbox.
 - [Stat cells: not shipped until there are real pilot numbers. Planned cells: hours of supplier chasing saved a week ·
   late orders caught before the customer called · $ found in stock at job shops and unmatched invoices · days from
-  kickoff to the first coworker live.]
-- Rollout heading: An engineer on your floor, not a login in your inbox.
+  kickoff to the first coworker live. When they ship, the section heading becomes "Measured on your numbers, not
+  ours.", and "An engineer on your floor, not a login in your inbox." moves back to head the rollout panel.]
 - Rollout line: A forward-deployed engineer maps your systems with your team, sets up the first coworkers on real
   work, and stays until they've earned their keep.
 - Three beats: Week one: we learn your systems. · Week two: your first coworker runs on real work. · After that: a new
@@ -155,7 +158,7 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 
 ### Hero
 
-- Heading: Reads like your best analyst. Works like a second shift.
+- Heading: Reads like your best analyst. / Works like a second shift. (one sentence per line at tablet width and up)
 - Subline: Vertex signs into the systems you run, keeps one memory of your company, and does the work you describe.
   You sign off.
 - Button: **Book a demo**

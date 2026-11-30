@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import BlurText from '@/components/reactbits/BlurText';
-import { measureLines, useNarrow } from '@/components/vx/motion';
+import { measureLines, useMedia } from '@/components/vx/motion';
 import { Arrow, Eyebrow, Painting, VRules } from '@/components/vx/primitives';
-import { HEROES } from '@/content/sections';
+import { HEROES, HOW } from '@/content/sections';
 import { BOOK } from '@/lib/links';
 import { scrollToId } from '@/site/scroll';
 import { cn } from '@/lib/utils';
@@ -17,9 +17,9 @@ const HERO_FX = { delay: 90, animateBy: 'words' as const, direction: 'bottom' as
  * the window's width changes, so it can rewrap. Plain throughout under reduced motion. `light` marks the last word
  * ("lights-out.", with its period) for site.css: it lands in ink, then about 400 ms later dims to --ink-light.
  */
-function HeroHeadline({ lines, narrowLines, className, light = false }: { lines: string[]; narrowLines?: string[]; className?: string; light?: boolean }) {
+function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light = false }: { lines: string[]; narrowLines?: string[]; narrowBelow?: number; className?: string; light?: boolean }) {
   const reduce = useReducedMotion();
-  const narrow = useNarrow();
+  const narrow = useMedia(`(max-width: ${narrowBelow - 1}px)`);
   const list = narrow && narrowLines ? narrowLines : lines;
   const ref = useRef<HTMLHeadingElement>(null);
   const [measured, setMeasured] = useState<string[] | null>(null);
@@ -57,7 +57,7 @@ function HeroHeadline({ lines, narrowLines, className, light = false }: { lines:
 /** A page's hero: (eyebrow,) headline, subline, buttons, then the painting band, which blurs in. */
 export function Hero({ eyebrow, title, sub, actions, art }: {
   eyebrow?: string; title: ReactNode; sub: string; actions?: ReactNode;
-  art: { src: string; alt: string; position?: string };
+  art: { src: string; alt: string; position?: string; mask?: string };
 }) {
   const reduce = useReducedMotion();
   return (
@@ -72,7 +72,7 @@ export function Hero({ eyebrow, title, sub, actions, art }: {
         </div>
       </div>
       <motion.div className="relative mt-20 md:mt-24" initial={reduce ? false : { opacity: 0, filter: 'blur(18px) saturate(0.6)' }} animate={{ opacity: 1, filter: 'blur(0px) saturate(1)' }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}>
-        <Painting eager src={art.src} alt={art.alt} height="clamp(380px, 54vw, 760px)" position={art.position ?? '50% 50%'} />
+        <Painting eager src={art.src} alt={art.alt} height="clamp(380px, 54vw, 760px)" position={art.position ?? '50% 50%'} mask={art.mask} />
       </motion.div>
     </section>
   );
@@ -89,7 +89,9 @@ export function HomeHero() {
       sub={HEROES.home.sub}
       actions={<>
         <BookHero />
-        <a href="#watch" className="btn btn-line" onClick={(e) => { if (scrollToId('watch', 'center')) e.preventDefault(); }}>{HEROES.home.watch}</a>
+        {HOW.clip.src
+          ? <a href="#watch" className="btn btn-line" onClick={(e) => { if (scrollToId('watch', 'center')) e.preventDefault(); }}>{HEROES.home.watch}</a>
+          : <a href="#how-it-works" className="btn btn-line" onClick={(e) => { if (scrollToId('how-it-works')) e.preventDefault(); }}>{HEROES.home.see}</a>}
       </>}
       art={{ src: '/art/hero.webp', alt: 'Camille Pissarro, The Factory at Pontoise, 1873: factory chimneys on a quiet river bank under a pale sky', position: '50% 42%' }}
     />
@@ -97,8 +99,8 @@ export function HomeHero() {
 }
 
 /** The other pages' heroes: the page's name as the eyebrow, the headline in lines. */
-export function PageHero({ eyebrow, lines, narrowLines, sub, book = false, art, wide }: {
-  eyebrow: string; lines: string[]; narrowLines?: string[]; sub: string; book?: boolean; art: { src: string; alt: string; position?: string }; wide?: string;
+export function PageHero({ eyebrow, lines, narrowLines, narrowBelow, sub, book = false, art, wide }: {
+  eyebrow: string; lines: string[]; narrowLines?: string[]; narrowBelow?: number; sub: string; book?: boolean; art: { src: string; alt: string; position?: string; mask?: string }; wide?: string;
 }) {
-  return <Hero eyebrow={eyebrow} title={<HeroHeadline lines={lines} narrowLines={narrowLines} className={wide} />} sub={sub} actions={book ? <BookHero /> : undefined} art={art} />;
+  return <Hero eyebrow={eyebrow} title={<HeroHeadline lines={lines} narrowLines={narrowLines} narrowBelow={narrowBelow} className={wide} />} sub={sub} actions={book ? <BookHero /> : undefined} art={art} />;
 }

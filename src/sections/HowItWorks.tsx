@@ -3,7 +3,8 @@ import { useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
 import { ContainerScroll } from '@/components/aceternity/container-scroll-animation';
 import { Safari } from '@/components/magicui/safari';
-import { ClipSlot, Eyebrow, Logo, Painting, VertexMark, VRules } from '@/components/vx/primitives';
+import { Eyebrow, Logo, Painting, VertexMark, VRules } from '@/components/vx/primitives';
+import { Clip } from '@/components/vx/Clip';
 import { Heading, useMedia } from '@/components/vx/motion';
 import { HOW } from '@/content/sections';
 import { cn } from '@/lib/utils';
@@ -126,7 +127,8 @@ function Layers({ index, art }: { index: string; art: Art }) {
   );
 }
 
-/** The browser clip. `#watch` is where home's "Watch it work" scrolls (centred, where the card is flat). */
+/** The browser clip. `#watch` is where home's "Watch it work" scrolls once the clip has a recording (centred, where
+ *  the card is flat); until then the hero's button reads "See how it works" and scrolls to the section. */
 function WatchClip() {
   return (
     <div className="relative mt-8 md:mt-16">
@@ -143,7 +145,7 @@ function WatchClip() {
           }
         >
           <Safari url="app.tryvertex.tech" mode="simple" screen={
-            <ClipSlot label="Demo clip · watching it work" note="Screen recording from the live demo: Vertex reads a supplier’s email, finds the PO and the order it holds up, and lines up the drafts." />
+            <Clip label="Demo clip · watching it work" src={HOW.clip.src} poster={HOW.clip.poster} className="size-full border-0 shadow-none" />
           } />
         </ContainerScroll>
       </div>
