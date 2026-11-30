@@ -79,6 +79,15 @@ Home's strip under the hero, after a "Trusted by" wall of logo tiles. No testimo
 **Lighthouse, home** (mobile, 4×; Docker Desktop running for Raahil's product testing, benchmark index 3,210–3,376):
 Performance 97 · 99 · 98, Accessibility 100, CLS 0, TBT 40–80 ms, LCP 0.8–1.8 s.
 
+### The layer stack sits lower (Raahil, 30 Nov)
+
+From 1024 px the stack in "How it works" (home 03, Product 01) was centred in a 680 px box at the top of its row, and
+each layer lifts the stack, so by layer 5 its top ran under the nav (at 1440x786 it reached -5 px; at 1280x720, -27).
+The stack's column now fills the row (`lg:h-auto`) and the stack sits 112 px lower (`lg:translate-y-28`), which
+centres the full five-layer stack between the nav and the screen's foot. Layer 5's top, before → after, Chromium and
+WebKit alike: 1440x786 -5 → 146 px, 1280x720 -27 → 113, 1024x768 -14 → 137, 1440x900 52 → 203, 1920x1080 138 → 293;
+the bottom layer stays on screen (1440x786: ends at 680 of 786; 1280x720: 647 of 720). Below 1024 px nothing changed.
+
 ### The round
 
 | Commit | What |

@@ -94,8 +94,8 @@ function Layers({ index, art }: { index: string; art: Art }) {
                 })}
               </ol>
             </div>
-            <div className="relative h-[440px] sm:h-[520px] lg:col-span-7 lg:h-[680px]" aria-hidden="true">
-              <div className="absolute inset-0 flex items-center justify-center" style={{ perspective: '1900px' }}>
+            <div className="relative h-[440px] sm:h-[520px] lg:col-span-7 lg:h-auto" aria-hidden="true">
+              <div className="absolute inset-0 flex items-center justify-center lg:translate-y-28" style={{ perspective: '1900px' }}>
                 <div className="relative size-[min(58vw,320px)] sm:size-[340px] lg:size-[400px]" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(57deg) rotateZ(-40deg)' }}>
                   {HOW.layers.map((l, i) => {
                     const shown = i <= active;
