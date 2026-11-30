@@ -88,6 +88,34 @@ centres the full five-layer stack between the nav and the screen's foot. Layer 5
 WebKit alike: 1440x786 -5 → 146 px, 1280x720 -27 → 113, 1024x768 -14 → 137, 1440x900 52 → 203, 1920x1080 138 → 293;
 the bottom layer stays on screen (1440x786: ends at 680 of 786; 1280x720: 647 of 720). Below 1024 px nothing changed.
 
+### Nothing under the nav (Raahil, 30 Nov)
+
+Raahil's window is about 1440x786. There the pinned layer section's text column (about 780 px with one layer open) was
+taller than the room below the nav, so while it was pinned the eyebrow sat under the nav's pill (its top at 14 px in
+Chromium, 19 in WebKit; the pill spans 12–64) and the heading's first line ran under it too, for the whole pinned
+stretch. The new site-wide rule: no text or layer rests under the nav, at any scroll position, on any page.
+
+- **The layer section pins only when it fits** (`src/sections/HowItWorks.tsx`): from 1024 px, it measures its column
+  with one layer's text open (closed texts keep their 20 px padding) against the screen less the nav (`navClear()`: the
+  pill's bottom plus 12 px) and 16 px at the foot, on load, on resize and when the column reflows. Pinned, its content
+  starts below the nav and is centred in the rest. With this copy that is about 875 px tall and up at 1440 wide
+  (1440x900 and 1920x1080 pin). Shorter, it doesn't pin: the list scrolls with every layer's text open, the stack is
+  sticky beside it 76 px down, centred in the screen below that, and a layer lights once its row passes 55% of the
+  screen (clicking a row scrolls it there). I chose this over pinning below the nav, which would have cut off the list's
+  foot (or the heading) for as long as it stayed pinned.
+- **The layout check has a nav rule** (`scripts/checks/layout.cjs`, `checks=nav`): every page scrolled top to bottom
+  in steps of 60% of the screen, at 1440x786, 1366x768, 1280x720, 1024x768, 1440x900 and 1920x1080, Chromium and WebKit,
+  motion on and off. It fails on any text box or 3D layer that overlaps the pill with the page at its top, or stays
+  there while the page scrolls (moved less than half the scroll). Text scrolling past under a fixed nav passes.
+
+| Nav rule | 1440x786 | 1366x768 | 1280x720 | 1024x768 | 1440x900 | 1920x1080 |
+|---|---|---|---|---|---|---|
+| before (`f47db0a`), both browsers, motion on and off | fail | fail | fail | fail | pass | pass |
+| after, both browsers, motion on and off | pass | pass | pass | pass | pass | pass |
+
+Before, every failure was the layer section on home and Product: the eyebrow and heading under the nav while pinned
+(1280x720: the heading only; the eyebrow was above the screen). Nothing else on the five pages rests under the nav.
+
 ### The round
 
 | Commit | What |

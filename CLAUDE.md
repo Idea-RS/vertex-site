@@ -105,8 +105,16 @@ render (a `#fragment`, or a reload's saved position) before any of them decides 
   character (time counts only while the page is visible), and a line fills across the five steps as the section
   scrolls. Manufacturing: the tab underline slides (`layoutId`), panels crossfade in 200 ms. Nav: panels 180 ms, the
   phone sheet 240 ms. Clips (once they exist) play only on screen, two at most.
-- **Kept as they were:** the layer stack, the ContainerScroll clip, the painting parallax, the grain (it now starts after
-  the load event), the hand. **Not now:** page transitions, number tickers, smooth-scroll libraries.
+- **Nothing sits under the nav.** The nav is a fixed pill (12 px down, 52 px tall); text scrolling past under it is fine,
+  but nothing may rest there: not at a page's top, not in anything pinned or sticky. Pinned content starts 12 px below
+  the pill (`navClear()` in `src/sections/HowItWorks.tsx`). The layout check's nav rule enforces it.
+- **The layer section ("How it works", home 03 and Product 01)** pins from 1024 px only while its text column (with
+  one layer's text open) fits between the nav and the screen's foot: at 1440 wide, screens about 875 px tall and up.
+  Shorter (1440x786, 1366x768, 1280x720, 1024x768) it doesn't pin: the list scrolls with every layer's text open, the
+  stack is sticky beside it below the nav, and a layer lights once its row passes 55% of the screen. The stack's base
+  sits 112 px low so the full five-layer stack is centred.
+- **Kept as they were:** the layer stack's look, the ContainerScroll clip, the painting parallax, the grain (it now
+  starts after the load event), the hand. **Not now:** page transitions, number tickers, smooth-scroll libraries.
 - **Scroll-reveal text, `ScrollRevealLines`:** each line starts at 18% of its own colour over `--paper` and darkens across
   its slice of the block's progress (the block's top at 85% of the screen to its bottom at 40%). Used in four places
   only: home's problem lines, home's "Meet Vertex" heading, Product's brain subline, Security's details. More would wear
@@ -165,7 +173,10 @@ Tools outside this repo (nothing added to `package.json`): a `playwright-core` w
    heading, subline, card line, tab line and FAQ question and answer is there word for word (case, white space and
    curly quotes aside), the `<title>` and description match, and no `[` shows. Run it after any copy change.
 3. `node scripts/checks/layout.cjs`: no text cut off and no heading ending in a word alone, at 320–1440 px, Chromium and
-   WebKit, motion on and off (320 px still has a few; BUILD_LOG W04).
+   WebKit, motion on and off (320 px still has a few; BUILD_LOG W04). Then the nav rule: every page scrolled top to
+   bottom at 1440x786, 1366x768, 1280x720, 1024x768, 1440x900 and 1920x1080, motion on and off; it fails on any text
+   or 3D layer under the nav's pill at the page's top or held there while the page scrolls. `checks=nav` or
+   `checks=text` runs one; `sizes=` changes the screens. Both rules in both browsers take about 40 minutes.
 4. `node scripts/checks/a11y.cjs`: axe on every page (0 violations at rest) and the keyboard paths (menus, sheet, tabs,
    FAQ, every Tab stop with a ring). One known axe hit only while a nav menu is open: Radix's focus proxy (BUILD_LOG W04).
 5. `node scripts/checks/reveal.cjs <out>`: the four scroll-reveal blocks, before/halfway/done, final colours AA.

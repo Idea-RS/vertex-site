@@ -1,5 +1,5 @@
 // "How it works" (home 03, Product 01): the layer stack, then the browser clip (Aceternity's container scroll).
-import { useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from 'motion/react';
 import { ContainerScroll } from '@/components/aceternity/container-scroll-animation';
 import { Safari } from '@/components/magicui/safari';
@@ -47,40 +47,95 @@ export const LAYER_ART: Record<'proun' | 'klee', Art> = {
   klee: { src: '/art/klee.webp', alt: 'Paul Klee, Castle and Sun, 1928: a town of coloured squares and triangles under a red sun', position: '50% 62%' },
 };
 
+/** How far below the screen's top pinned content starts: the nav's pill ends 64 px down (12 + 52, plus a phone's safe
+ *  area), and 12 px more keeps text clear of its shadow. Nothing may sit under the nav (the layout check's nav rule). */
+function navClear() {
+  const bar = document.querySelector('header .pillbar');
+  return Math.round((bar ? bar.getBoundingClientRect().bottom : 64) + 12);
+}
+const FOOT = 16;
+
 function Layers({ index, art }: { index: string; art: Art }) {
   const ref = useRef<HTMLDivElement>(null);
+  const col = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLOListElement>(null);
   const reduce = useReducedMotion();
   const n = HOW.layers.length;
   const [active, setActive] = useState(reduce ? n - 1 : 0);
-  // Below lg the section isn't pinned, so every layer's text stays open (only its colour follows the scroll): a list
-  // that opened and closed as you scrolled would move the page under the reader and stop smooth scrolls part way.
-  const pinned = useMedia('(min-width: 1024px)');
+  // From lg the section pins (the list opens one layer at a time as you scroll), but only while its text column fits
+  // between the nav and the screen's foot. On a shorter screen (1440x786 and below, with this copy) it doesn't pin: the
+  // list scrolls with every layer's text open, the stack holds still beside it below the nav, and a layer is lit once its
+  // row passes the middle of the screen. Below lg it doesn't pin either and the stack sits under the list. A list that
+  // opened and closed as you scrolled without pinning would move the page under the reader.
+  const lg = useMedia('(min-width: 1024px)');
+  const [fit, setFit] = useState({ fits: true, clear: 76 });
+  useLayoutEffect(() => {
+    const el = col.current;
+    if (!lg || !el) return;
+    const measure = () => {
+      // the column's height with one layer's text open (the tallest), whatever is open now: a closed text still keeps
+      // its padding, an open one adds its lines
+      const opens = [...el.querySelectorAll<HTMLElement>('.vx-open')];
+      const lines = opens.map((o) => { const r = document.createRange(); r.selectNodeContents(o.firstElementChild!); return r.getBoundingClientRect().height; });
+      const pad = opens.length ? parseFloat(getComputedStyle(opens[0].firstElementChild!).paddingBottom) || 0 : 0;
+      const h = el.offsetHeight - opens.reduce((s, o) => s + o.offsetHeight, 0) + opens.length * pad + Math.max(0, ...lines);
+      const clear = navClear();
+      const fits = h <= window.innerHeight - clear - FOOT;
+      setFit((f) => (f.fits === fits && f.clear === clear ? f : { fits, clear }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    window.addEventListener('resize', measure);
+    return () => { ro.disconnect(); window.removeEventListener('resize', measure); };
+  }, [lg]);
+  const pinned = lg && fit.fits;
+  const held = lg && !fit.fits;
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
-    if (reduce) return;
+    if (reduce || held) return;
     setActive(Math.min(n - 1, Math.max(0, Math.floor(v * 5.2))));
   });
+  useEffect(() => {
+    if (reduce || !held || !list.current) return;
+    const rows = [...list.current.children];
+    const light = () => {
+      const line = window.innerHeight * 0.55;
+      let a = 0;
+      rows.forEach((r, i) => { if (r.getBoundingClientRect().top < line) a = i; });
+      setActive(a);
+    };
+    light();
+    window.addEventListener('scroll', light, { passive: true });
+    return () => window.removeEventListener('scroll', light);
+  }, [reduce, held]);
   return (
     <div className="relative mt-16 md:mt-28">
       <Painting src={art.src} alt={art.alt} height="clamp(320px, 42vw, 600px)" position={art.position ?? '50% 50%'} mask="/art/mask-tb2.png" drift={0.14} />
-      <div ref={ref} className="relative [overflow-anchor:none] lg:h-[420vh]">
-        <div className="relative lg:sticky lg:top-0 lg:flex lg:h-screen lg:items-center">
+      <div ref={ref} className={cn('relative [overflow-anchor:none]', pinned && 'h-[420vh]')}>
+        <div className={cn('relative', pinned && 'sticky top-0 flex h-screen items-center')} style={pinned ? { paddingTop: fit.clear, paddingBottom: FOOT } : undefined}>
           <VRules />
-          <div className="wrap relative z-[1] grid grid-cols-1 gap-12 py-24 lg:grid-cols-12 lg:gap-6 lg:py-0 lg:pt-10">
-            <div className="lg:col-span-5">
+          <div className={cn('wrap relative z-[1] grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6', pinned ? 'w-full py-0' : 'py-24')}>
+            <div ref={col} className="lg:col-span-5">
               <Eyebrow index={index}>How it works</Eyebrow>
               <Heading lines={HOW.heading} className="t-h2 mt-8 max-w-[15ch] lg:!text-[clamp(34px,3.6vw,54px)]" />
               <p className="t-lede mt-5 max-w-[46ch]">{HOW.sub}</p>
-              <ol className="mt-8 border-t border-[var(--line)]">
+              <ol ref={list} className="mt-8 border-t border-[var(--line)]">
                 {HOW.layers.map((l, i) => {
                   const on = i === active;
                   return (
                     <li key={l.name} className="border-b border-[var(--line)]">
                       <button type="button" onClick={() => {
                         const el = ref.current; if (!el) return;
+                        const behavior = reduce ? 'auto' : 'smooth';
+                        if (held) {
+                          const row = list.current?.children[i]; if (!row) return;
+                          window.scrollTo({ top: row.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.45, behavior });
+                          return;
+                        }
                         const top = el.getBoundingClientRect().top + window.scrollY;
-                        window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * ((i + 0.5) / 5.2), behavior: reduce ? 'auto' : 'smooth' });
-                      }} aria-expanded={on} className="flex w-full items-baseline gap-4 py-3.5 text-left">
+                        window.scrollTo({ top: top + (el.offsetHeight - window.innerHeight) * ((i + 0.5) / 5.2), behavior });
+                      }} aria-expanded={on || !pinned} className="flex w-full items-baseline gap-4 py-3.5 text-left">
                         <span className={cn('t-mono w-6 shrink-0 transition-colors', on ? 'text-[var(--orange-ink)]' : 'text-[var(--ink-3)]')}>0{i + 1}</span>
                         <span className={cn('flex-1 text-[20px] tracking-[-0.02em] transition-colors', on ? 'text-[var(--ink)]' : 'text-[var(--ink-3)]')}>{l.name}</span>
                       </button>
@@ -95,7 +150,10 @@ function Layers({ index, art }: { index: string; art: Art }) {
               </ol>
             </div>
             <div className="relative h-[440px] sm:h-[520px] lg:col-span-7 lg:h-auto" aria-hidden="true">
-              <div className="absolute inset-0 flex items-center justify-center lg:translate-y-28" style={{ perspective: '1900px' }}>
+              {/* the full stack rises 112 px above its base, so the base sits that much low to centre all five layers;
+                  when the section doesn't pin, the stack holds still below the nav while the list scrolls past */}
+              <div className={cn('flex items-center justify-center lg:translate-y-28', held ? 'sticky' : 'absolute inset-0')}
+                style={{ perspective: '1900px', ...(held ? { top: fit.clear, height: `calc(100vh - ${fit.clear + FOOT}px)` } : {}) }}>
                 <div className="relative size-[min(58vw,320px)] sm:size-[340px] lg:size-[400px]" style={{ transformStyle: 'preserve-3d', transform: 'rotateX(57deg) rotateZ(-40deg)' }}>
                   {HOW.layers.map((l, i) => {
                     const shown = i <= active;
