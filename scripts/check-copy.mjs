@@ -1,5 +1,5 @@
 // The copy check (W04): every word docs/copy.md gives a page is on that page, word for word, and no "[" placeholder
-// shows. It reads the copy from docs/copy.md itself (not from src/content/), opens each page in Chromium against a
+// shows (an eyebrow's "[01]" aside). It reads the copy from docs/copy.md itself (not from src/content/), opens each page in Chromium against a
 // running `vite preview`, opens both nav menus, every tab and every FAQ item, and reads document.body.innerText after
 // each. Comparison ignores case (eyebrows and labels are set in capitals by CSS), runs of white space, and curly
 // against straight quotes. It also checks each page's <title> and meta description against the copy's table.
@@ -53,7 +53,7 @@ function bullets(lines) {
 /** a markdown table's body rows, as arrays of cells */
 const tableRows = (lines) => lines.filter((l) => /^\|/.test(l)).slice(2).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
 
-const LIST_KEYS = new Set(['Buttons', 'Where it answers', 'Example questions', 'Dark bar', 'Three beats', 'Category line', 'Row under the grid', 'Links', 'Button']);
+const LIST_KEYS = new Set(['Buttons', 'Where it answers', 'Example questions', 'Dark bar', 'Three beats', 'Category line', 'Row under the grid', 'Links', 'Button', 'Panel lines']);
 const SLASH_KEYS = new Set(['Subline, as four short lines', 'Heading, one beat per line', 'Heading']);
 const PLAIN_KEYS = new Set(['Headline', 'Subline', 'Label', 'Then', 'Kicker', 'Line', 'Rollout heading', 'Rollout line', 'Footnote', 'Example prompt', 'Link', 'Brand line', 'Bottom line']);
 
@@ -78,7 +78,7 @@ function strings(lines) {
     }
     if (kv && kv[1] === 'Heading and subline') { refs.push('heading+subline'); continue; }
     if (kv && kv[1] === 'Six cards') { refs.push(`jobs:${kv[2]}`); continue; }
-    if (kv && SLASH_KEYS.has(kv[1])) { for (const p of kv[2].split(' / ')) add(p); continue; }
+    if (kv && SLASH_KEYS.has(kv[1])) { for (const p of kv[2].split(' / ')) add(stripParen(p)); continue; }
     if (kv && LIST_KEYS.has(kv[1])) { for (const p of kv[2].split(' · ')) add(stripParen(p)); continue; }
     if (kv && PLAIN_KEYS.has(kv[1])) { const b = kv[2].match(/^\*\*(.+?)\*\*/); add(b ? b[1] : stripParen(kv[2])); continue; }
     if (kv && /^(Layers|Steps|Points|Four cells|Three cards)$/.test(kv[1])) continue;
@@ -189,7 +189,8 @@ for (const p of PAGES) {
   }
   const text = norm(seen.join('\n'));
   const missing = p.want.filter((w) => !text.includes(norm(w)));
-  const brackets = seen.some((t) => t.includes('['));
+  // an eyebrow's number ("[01]") is the approved style; any other "[" is a placeholder that shipped
+  const brackets = seen.some((t) => t.replace(/\[\d{2}\]/g, '').includes('['));
   const head = await page.evaluate(() => ({ title: document.title, description: document.querySelector('meta[name=description]')?.getAttribute('content') }));
   const t = TITLES[p.name];
   const headOk = norm(head.title) === norm(t.title) && norm(head.description) === norm(t.description);
