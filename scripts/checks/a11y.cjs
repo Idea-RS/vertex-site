@@ -123,9 +123,10 @@ async function tabTo(page, test, max = 60) {
     await page.waitForTimeout(400);
     await page.getByRole('dialog').getByRole('link', { name: /Ask anywhere/ }).click();
     await page.waitForTimeout(2500);
-    const top = await page.evaluate(() => document.getElementById('ask').getBoundingClientRect().top);
+    // it lands the section's eyebrow 24 px below the nav (src/site/scroll.ts; scripts/checks/anchors.cjs checks every link)
+    const top = await page.evaluate(() => document.querySelector('#ask [data-eyebrow]').getBoundingClientRect().top - document.querySelector('header .pillbar').getBoundingClientRect().bottom);
     if (process.env.DEBUG) console.log(await page.evaluate(() => [scrollY, location.hash, document.querySelectorAll('[role=dialog]').length]));
-    ok(await page.getByRole('dialog').count() === 0 && top >= 0 && top < 200, `following "Ask anywhere" closes the sheet and scrolls to #ask (its top at ${Math.round(top)} px)`);
+    ok(await page.getByRole('dialog').count() === 0 && Math.abs(top - 24) <= 2, `following "Ask anywhere" closes the sheet and lands #ask's eyebrow 24 px below the nav (${Math.round(top)} px)`);
     await ctx.close();
   }
 
