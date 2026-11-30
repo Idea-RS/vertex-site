@@ -116,6 +116,112 @@ stretch. The new site-wide rule: no text or layer rests under the nav, at any sc
 Before, every failure was the layer section on home and Product: the eyebrow and heading under the nav while pinned
 (1280x720: the heading only; the eyebrow was above the screen). Nothing else on the five pages rests under the nav.
 
+### "How it works" pinned on short screens; links that land; art without empty bands (Raahil, 30 Nov)
+
+**"How it works" (`src/sections/HowItWorks.tsx`)** replaces the unpinned fallback above. From 1024 px wide and 640 px
+tall, with motion, it pins from its top (eyebrow 12 px below the nav) for five steps of **480 px of scroll each**
+(2,400 px pinned), letting go only after step 5 has had its full 480. Only the active step's text shows, under its
+title; the other steps are their title lines. The rows are placed by transform over a list of fixed height (five
+titles plus the tallest text), so switching steps moves rows inside the list and nothing outside it (no layout
+shift); a closed step's text is only transparent, so screen readers and search still read it. The step buttons carry
+`aria-current="step"` (not `aria-expanded`: every text is in the page), and focusing one by keyboard scrolls to its
+step. The column's sizes follow the screen's height (`FIT`: heading `clamp(32px, min(3.6vw, 10vh - 22px), 54px)`,
+gaps and row padding in `vh`, capped at the usual sizes), so it fits at 640 tall. The same version on tall screens.
+Under 640 tall, with reduced motion, or below 1024 wide: today's unpinned version, every step's text open. The plates
+now drop 30 (not 160) as they come in, so the top plate never starts behind the nav.
+
+Where it sits while pinned, both browsers (eyebrow, list foot, stack top–bottom; the screen's height in brackets):
+
+| Screen | Eyebrow | List foot (step 1 / 2–5) | Stack at step 5 |
+|---|---|---|---|
+| 1440x786 | 76 | 698 / 674 (786) | 140–674 |
+| 1366x768 | 76 | 682 / 658 (768) | 131–666 |
+| 1280x720 | 76 | 659 / 635 (720) | 120–655 |
+| 1024x768 | 76 | 637 / 613–638 (768) | 109–643 |
+| 1440x900 | 76 | 724 / 700 (900) | 152–687 |
+| 1920x1080 | 76 | 749 / 725 (1080) | 165–699 |
+| 1440x640 | 76 | 624 / 600 (640) | 110–623 |
+| 1024x640 | 76 | 607 / 583–607 (640) | 101–614 |
+
+Frames at 1440x786 (wheel scrolling, a frame every 240 px), Chromium and WebKit alike: before the section the eyebrow
+comes up from 476; from 0 to 2,400 px into the section it holds at 76 with step 1 (0–480), 2, 3, 4 and 5 (1,920–2,400)
+open in turn and the stack building with it; at 2,480 it has let go (eyebrow −4). Keyboard: Tab (Option-Tab in WebKit)
+through the five steps opens each in turn, the section pinned, each with its ring.
+
+**In-page links (`src/site/scroll.ts`).** Why they drifted: a `#link` scrolled the section's top to `scroll-margin`
+(84 px), but every section has 128–176 px of padding above its eyebrow, and "How it works" begins with its painting
+band (Product's menu landed it half-scrolled, others a section's padding short); a link from another page jumped once
+after the first render, before fonts, the measured headings and images had settled above it, so it drifted further;
+the unpinned layer section's height depended on a measurement made after that jump. Now one function lands every
+link: the target's eyebrow (`[data-eyebrow]`) 24 px below the nav, or a pinned section (`[data-pin]`) at the start of
+its first step. Same-page links (the menus, any `#link`) are caught in one click handler and scrolled there smoothly,
+then corrected once still; a loaded URL with a hash jumps there and is held on it while the page settles (up to 6 s,
+until the reader scrolls); the phone sheet's links and the hero's button use the same function.
+`scripts/checks/anchors.cjs` follows every in-page link three ways (results below).
+
+**Company.** The founder cards rise over the hero painting's faded foot: from md their tops at 75% of its height,
+below md the eyebrow at 86% and the cards from its foot (no face or text on the painting's busy part). The eyebrow's
+label sits on paper (`Eyebrow onArt`: the grey mono text can't make 4.5:1 on any painted pixel). The cards rise 24 px
+into place, the second 0.15 s after the first, once (`Rise y after`); the painting drifts slower than the page, as
+before; under reduced motion the same overlap, still. The cards had a see-through background over art: `.framed`'s
+gradient is unlayered CSS and beat their `bg-[var(--paper)]`, now `!bg-`. Height at 1440x786: 3,198 → 2,780 px.
+
+**Product.** The second painting (Klee's coloured blocks) is gone from Product (`HowItWorks art={null}`); Klee stays
+for Security's hero and home's security cards. "How it works" rises over the foot of the hero's Proun: its eyebrow
+(on paper) at 84% of the band, its heading from about 88%, where Proun's left side is 0.58+ in luminance (dark ink at
+8:1 or better). Height at 1440x786: 10,301 → 11,379 px: the Klee band and the clip's spare bands are gone, but the
+section now pins at 786 tall, adding its 2,400 px of pinned scroll (`dd0f529` didn't pin there).
+
+**Gaps.** Sections' top padding is `pt-sec` (128 px; from md 176, less under 680 px tall: 160 at 640), Security's
+first section `pt-sec-art` (96 at 640, under its hero's fade). The clip's container (Aceternity's, a fixed 54/76rem
+with the header and card centred) left 171–261 px empty under the card and up to 184 over the header: `WatchClip`
+takes them back with negative margins. The clip panel's label sits on the panel's colour (`ClipSlot`): the hatch lines
+behind it took the grey label to 3.5:1.
+
+**The layout check** gained three rules beside the nav rule (`scripts/checks/layout.cjs`), all at 1440x786, 1366x768,
+1280x720, 1024x768, 1440x900, 1920x1080, 1440x640 and 390x844, both browsers, motion on and off: never two paintings in
+a row; no stretch over 40% of the screen with nothing in it (a painting's faded edges count as empty, its solid part,
+images, clip panels, the stack and the dark panels as something; the pinned scroll doesn't count); text over a painting
+at 4.5:1 against the captured pixels (text made transparent and the grain hidden for the capture, the 5th-percentile
+pixel, decorative `aria-hidden` text left out). Read literally ("no text or controls"), the empty rule would flag
+every painting band on the site, so a painting counts where it's at least half opaque.
+
+**Checks** (Docker Desktop running for Raahil's product tests):
+
+| Layout check, page rules | 1440x786 | 1366x768 | 1280x720 | 1024x768 | 1440x900 | 1920x1080 | 1440x640 | 390x844 |
+|---|---|---|---|---|---|---|---|---|
+| nav, paintings, empty, art: Chromium, WebKit, motion on and off | pass | pass | pass | pass | pass | pass | pass | pass |
+
+Lowest text over art: 4.7:1 (an eyebrow's "[01]" on its paper label; 4.6:1 once, "Your yes" with reduced motion at
+1280x720). The WebKit run first caught the plates' long drop under the nav (fixed above, then the nav rule run again in
+both browsers: pass); one WebKit pass at 1440x786 read the hero under the nav mid-way through a smooth `scrollTo`, and
+passed on two reruns; the check now scrolls instantly. The text rules: no text cut off, only the five known 320 px
+headings (DEFERRED 16).
+
+Every in-page link (`anchors.cjs`), 588 landings (8 links × 7 screens × 2 browsers × motion on and off × same page,
+another page, loaded URL): all within 2 px. Eyebrow in px; the nav's pill ends at 64, so 88 is 24 below it; "pinned"
+is "How it works" with motion on from 1024 wide, at its pinned place (76); the other value in that row is reduced motion
+(not pinned, 88):
+
+| Link | 1440x786 | 1366x768 | 1280x720 | 1024x768 | 1440x900 | 1920x1080 | 390x844 |
+|---|---|---|---|---|---|---|---|
+| Product ▾ How it works | 76.0 pinned, 88.3 | 76.0 pinned, 88.0 | 76.0 pinned, 88.2–88.3 | 76.0 pinned, 88.3 | 76.0 pinned, 88.3 | 76.0 pinned, 87.9 | 88.2 |
+| Product ▾ Company brain | 87.5–88.1 | 88.1–88.3 | 87.6–88.2 | 88.1–88.4 | 87.5–88.1 | 88.0 | 88.0–88.2 |
+| Product ▾ Build a coworker | 87.5–88.1 | 87.6–87.8 | 87.7–88.4 | 87.6–87.9 | 87.5–88.1 | 88.3 | 87.6–88.4 |
+| Product ▾ Ask anywhere | 87.8–88.3 | 87.8–88.0 | 88.1–88.3 | 88.1–88.3 | 87.8–88.3 | 87.9 | 88.5 |
+| Product ▾ Systems | 87.7–88.4 | 88.0–88.4 | 87.8–88.4 | 88.0–88.4 | 87.7–88.4 | 88.5 | 87.9–88.1 |
+| Home: See how it works | 76.0 pinned, 87.9–88.1 | 76.0 pinned, 87.6–88.5 | 76.0 pinned, 87.7–88.0 | 76.0 pinned, 88.2–88.3 | 76.0 pinned, 87.9–88.1 | 76.0 pinned, 88.0 | 88.5 |
+| Home: See every job | 87.9 | 88.0 | 87.8–87.9 | 88.1 | 87.9 | 88.5 | 87.7 |
+| Home: How the brain works | 87.5–88.1 | 88.1–88.3 | 87.6–88.2 | 88.1–88.4 | 87.5–88.1 | 88.0 | 88.0–88.2 |
+
+(One WebKit load dropped its connection in the full run; that screen's 42 landings were run again: all within 2 px.)
+Industries ▾ and the footer link only to pages (they open at the top).
+
+Copy check: all five pages pass. a11y: 0 axe violations at rest; the known menu-open Radix hit only; the sheet's "Ask
+anywhere" now lands #ask's eyebrow 24 px below the nav (the check was updated to that). Its keyboard paths hold in
+Chromium; in WebKit they fail from the first Tab on the pushed build too (DEFERRED 17). Lighthouse, home (mobile, 4×,
+benchmark index 3,241–3,375): Performance 97 · 98 · 98, Accessibility 100, CLS 0, TBT 40–70 ms, LCP 1.7–1.8 s.
+
 ### The round
 
 | Commit | What |

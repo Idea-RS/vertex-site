@@ -175,3 +175,12 @@ are too long to balance: home's hero ("lights-out."), Manufacturing's hero ("han
 "does."), and in WebKit home's security band ("required."). None at 390 px or wider (`scripts/checks/layout.cjs`).
 
 **Done when** Raahil wants them fixed: smaller hero type below 360 px, or `narrowLines` for those strings.
+
+### 17. The a11y check's keyboard paths in WebKit — **OPEN (S)**
+
+**What.** `scripts/checks/a11y.cjs` walks the keyboard paths with Tab. WebKit, like Safari with its default setting,
+moves only between form fields on Tab and reaches buttons and links with Option-Tab, so with `browser=webkit` the
+menu, sheet and tab paths fail from the first step (they did on the W04 build before this too). The paths themselves
+were checked in Chromium, and the layer steps by hand in WebKit with Option-Tab (BUILD_LOG W04).
+
+**Done when** the check presses Option-Tab (`Alt+Tab` in Playwright) under WebKit and passes there.

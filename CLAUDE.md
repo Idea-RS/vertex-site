@@ -56,9 +56,16 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the five 
 - **Paintings:** each band fades at the top and bottom only (the `mask-tb*` masks); no painting twice on one page (the
   footer's painted wordmark is chrome). Re-crop with `object-position`, never re-encode. The security cards' art is per
   page (`CARD_ART` in `src/content/sections.ts`): home Klee, af Klint, Guillaumin; Security Weir, af Klint, Kandinsky.
-  Product's layer band is Klee (Proun is its hero). Dark paintings (Weir's forge: home's security band, Manufacturing's
+  Never two paintings in a row (the layout check): Product's "How it works" has no band of its own (`art={null}`) and
+  sits over the foot of the hero's Proun instead. Dark paintings (Weir's forge: home's security band, Manufacturing's
   hero) use the tighter `mask-tb3.png`, so the top edge doesn't fade to grey haze; a hero's mask is `art.mask` on
   `PageHero`, and the page's `index.html` preloads that mask.
+- **Content over a painting's foot** (W04, Company and Product): the next section rises over the hero painting's faded
+  lower part with a negative top margin worked out from the hero band's height, `clamp(380px, 54vw, 760px)`. Company:
+  the founder cards' tops at 75% of it (below md the eyebrow at 86% and the cards from its foot). Product: the eyebrow
+  at 84%, the heading from about 88%. Text on art must read at 4.5:1 against the pixels behind it (the layout check's
+  art rule): dark ink does from the fade down; the grey eyebrow never does, so `Eyebrow onArt` puts its label on paper.
+  A card over art needs `!bg-[var(--paper)]`: `.framed`'s own background is unlayered CSS and beats a `bg-` class.
 
 ### Where each library component comes from
 
@@ -108,13 +115,26 @@ render (a `#fragment`, or a reload's saved position) before any of them decides 
 - **Nothing sits under the nav.** The nav is a fixed pill (12 px down, 52 px tall); text scrolling past under it is fine,
   but nothing may rest there: not at a page's top, not in anything pinned or sticky. Pinned content starts 12 px below
   the pill (`navClear()` in `src/sections/HowItWorks.tsx`). The layout check's nav rule enforces it.
-- **The layer section ("How it works", home 03 and Product 01)** pins from 1024 px only while its text column (with
-  one layer's text open) fits between the nav and the screen's foot: at 1440 wide, screens about 875 px tall and up.
-  Shorter (1440x786, 1366x768, 1280x720, 1024x768) it doesn't pin: the list scrolls with every layer's text open, the
-  stack is sticky beside it below the nav, and a layer lights once its row passes 55% of the screen. The stack's base
-  sits 112 px low so the full five-layer stack is centred.
-- **Kept as they were:** the layer stack's look, the ContainerScroll clip, the painting parallax, the grain (it now
-  starts after the load event), the hand. **Not now:** page transitions, number tickers, smooth-scroll libraries.
+- **The layer section ("How it works", home 03 and Product 01)** pins from 1024 px wide and 640 px tall, with motion:
+  from its top (eyebrow 12 px below the nav) through five steps of 480 px (`STEP`), letting go only after step 5 has had
+  its 480. Only the active step's text shows; the others collapse to their titles. The rows move by transform over a
+  list of fixed height (titles plus the tallest text), so nothing outside the list moves (no layout shift), and closed
+  texts are only transparent (screen readers and search still read them). The column's sizes follow the screen's
+  height (`FIT`), so it fits at 640 tall. A step's button has `aria-current="step"` when active; focusing one by
+  keyboard scrolls to its step. Under 640 tall, with reduced motion, or below 1024 wide it doesn't pin: every step's
+  text is open, and from 1024 the stack is sticky beside the list, a step lighting once its row passes 55% of the
+  screen. The stack's base sits 112 px low so the full five-layer stack is centred.
+- **In-page links** (`src/site/scroll.ts`): every `#link` (the menus, the footer, any link, on the same page or from
+  another, or a loaded URL) lands its section's eyebrow (`[data-eyebrow]`) 24 px below the nav; a pinned section
+  (`[data-pin]`) lands at its first step, pinned. After a load the page is held on the target while fonts, images and
+  measured headings settle (up to 6 s, until the reader scrolls). `scroll-margin` alone landed short: every section has
+  128–176 px of padding above its eyebrow. `scripts/checks/anchors.cjs` checks every link.
+- **Gaps:** no stretch of a page taller than 40% of the screen with nothing in it (the layout check). Sections' top
+  padding is `pt-sec` (`site.css`: 128 px, 176 from md, less under 680 px tall); the clip's fixed-height container gives
+  its spare bands back with negative margins in `WatchClip`.
+- **Kept as they were:** the layer stack's look (its plates now drop 30, not 160, as they come in: the top plate
+  started behind the nav on short screens), the ContainerScroll clip, the painting parallax, the grain (it now starts
+  after the load event), the hand. **Not now:** page transitions, number tickers, smooth-scroll libraries.
 - **Scroll-reveal text, `ScrollRevealLines`:** each line starts at 18% of its own colour over `--paper` and darkens across
   its slice of the block's progress (the block's top at 85% of the screen to its bottom at 40%). Used in four places
   only: home's problem lines, home's "Meet Vertex" heading, Product's brain subline, Security's details. More would wear
@@ -173,14 +193,22 @@ Tools outside this repo (nothing added to `package.json`): a `playwright-core` w
    heading, subline, card line, tab line and FAQ question and answer is there word for word (case, white space and
    curly quotes aside), the `<title>` and description match, and no `[` shows. Run it after any copy change.
 3. `node scripts/checks/layout.cjs`: no text cut off and no heading ending in a word alone, at 320–1440 px, Chromium and
-   WebKit, motion on and off (320 px still has a few; BUILD_LOG W04). Then the nav rule: every page scrolled top to
-   bottom at 1440x786, 1366x768, 1280x720, 1024x768, 1440x900 and 1920x1080, motion on and off; it fails on any text
-   or 3D layer under the nav's pill at the page's top or held there while the page scrolls. `checks=nav` or
-   `checks=text` runs one; `sizes=` changes the screens. Both rules in both browsers take about 40 minutes.
+   WebKit, motion on and off (320 px still has a few; BUILD_LOG W04). Then the page rules, every page scrolled top to
+   bottom at 1440x786, 1366x768, 1280x720, 1024x768, 1440x900, 1920x1080, 1440x640 and 390x844, motion on and off:
+   nav (no text or 3D layer under the pill at a page's top or held there while it scrolls), paintings (never two in a
+   row), empty (no stretch over 40% of the screen without text, a control, an image, a clip panel or a painting's solid
+   part; the pinned scroll doesn't count) and art (text over a painting at 4.5:1 against the captured pixels, with the
+   grain hidden). `checks=` picks rules, `sizes=` the screens; `NODE_PATH` needs `pngjs` too. All of it in both browsers
+   takes about 90 minutes.
 4. `node scripts/checks/a11y.cjs`: axe on every page (0 violations at rest) and the keyboard paths (menus, sheet, tabs,
    FAQ, every Tab stop with a ring). One known axe hit only while a nav menu is open: Radix's focus proxy (BUILD_LOG W04).
+   Its keyboard paths press Tab, so they hold in Chromium only: WebKit (like Safari by default) moves to buttons and
+   links with Option-Tab (DEFERRED 17).
 5. `node scripts/checks/reveal.cjs <out>`: the four scroll-reveal blocks, before/halfway/done, final colours AA.
 6. `node scripts/checks/links.cjs`: internal links and fragments, Book a demo hrefs, the redirects, the FLIP pages.
+   `node scripts/checks/anchors.cjs`: every in-page link (Product ▾ and the pages' own) followed from the same page
+   (through the real menu or sheet), from another page and as a loaded URL, at seven screens, both browsers, motion on
+   and off; each eyebrow must land 24 px below the nav (±2), "How it works" pinned at step 1 where it pins.
 7. `node scripts/checks/analytics.cjs` (with a fake-key build served on 4181; the command is in the file).
 8. Screenshots: `node scripts/shots/pages.cjs shots/<name> [browser=webkit] [reduce=1]` (1440x900 and 390x844, 85%
    steps, 900 ms waits; logs console errors and failed requests). `shots/` is gitignored.
