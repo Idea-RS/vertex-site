@@ -40,7 +40,7 @@ export const STRIP_ROWS = {
   ],
 };
 
-export const STRIP_LABEL = 'Works in the software you already run. No rip-and-replace.';
+export const STRIP_LABEL = 'Works in the software you already run.';
 
 export const SYSTEMS_SECTION = {
   heading: 'If your team signs into it, Vertex can work in it.',
