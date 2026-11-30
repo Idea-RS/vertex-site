@@ -40,17 +40,25 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the five 
 - **`docs/copy.md` is the source of every word on the five pages** (Raahil's approved copy, 30 Nov 2026). Change the copy
   there first, then in `src/content/` (typed modules: `site.ts` for nav, footer, closings and paths; `sections.ts`;
   `jobs.ts`; `teams.ts`; `faq.ts`; `founders.ts`; `systems.ts`), in the same commit. Nothing in [brackets] ships.
-  Words that aren't in it don't ship either (the only extras are screen-reader labels and the `ClipSlot` placeholders).
+  Words that aren't in it don't ship either (the only extras are screen-reader labels and the `ClipSlot` labels).
+- **Eyebrows are `[01]  LABEL`** (W02's approved style, restored in the W04 fixes; `docs/copy.md`'s headings write
+  `01 · Label`). Hero eyebrows (the page's name) have no number.
 - **Library components keep the rule:** don't regenerate, update or restyle the React Bits, Aceternity, Magic UI or
   shadcn/ui components beyond the edits recorded below. A new one is copied from its registry at a pinned commit and
   recorded here. New npm packages: `npm i -E`, a release at least two weeks old.
 - **No new hand-made illustrations.** Sections are built from the Vertex primitives (`Framed`, the hatch, `VRules`,
   `Painting`, `ClipSlot`, `Eyebrow`), the paintings in `public/art/`, and library components. Every demo-clip spot is a
-  `ClipSlot` until there are recordings (DEFERRED 1; `src/components/vx/Clip.tsx` plays a `src` when given one).
+  `ClipSlot` until there are recordings (DEFERRED 1, the top website item; `src/components/vx/Clip.tsx` plays a `src`
+  when given one): a quiet hatched panel with its label, no play button and no note. Home's second hero button reads
+  "See how it works" (to `#how-it-works`) until `HOW.clip.src` is set, then "Watch it work" (to the clip).
+- **Proof:** while `PROOF_STATS` is empty the section's heading is the rollout's ("An engineer on your floor…") and the
+  panel doesn't repeat it; the stat cells bring back "Measured on your numbers, not ours." (`src/sections/Proof.tsx`).
 - **Paintings:** each band fades at the top and bottom only (the `mask-tb*` masks); no painting twice on one page (the
   footer's painted wordmark is chrome). Re-crop with `object-position`, never re-encode. The security cards' art is per
   page (`CARD_ART` in `src/content/sections.ts`): home Klee, af Klint, Guillaumin; Security Weir, af Klint, Kandinsky.
-  Product's layer band is Klee (Proun is its hero).
+  Product's layer band is Klee (Proun is its hero). Dark paintings (Weir's forge: home's security band, Manufacturing's
+  hero) use the tighter `mask-tb3.png`, so the top edge doesn't fade to grey haze; a hero's mask is `art.mask` on
+  `PageHero`, and the page's `index.html` preloads that mask.
 
 ### Where each library component comes from
 

@@ -9,6 +9,51 @@ Newest round first. Each round: what landed, its commits, how it was checked, th
 Industries ▾ menus, every section rewritten and some new, in the W02 look. Not live: merging `w04` into `main` is the
 production deploy (Raahil's).
 
+### Fixes before merge (Raahil, 30 Nov)
+
+| Commit | What |
+|---|---|
+| `6595668` | the fixes, `docs/copy.md` first |
+| `e8e57a0` | the copy check: panel lines, a slash line's note, an eyebrow's `[01]` |
+| records | `CLAUDE.md`, `DEFERRED.md` (1 is now the top website item; 10), this section |
+
+- **Clips with no recording** (`ClipSlot`, so every `Clip` without `src`): a quiet hatched panel with its label only. The
+  play button and the "goes here" note are gone. The browser clip in "How it works" is now a `Clip` too, fed by
+  `HOW.clip.src`.
+- **Home's second hero button** reads "See how it works" and scrolls to `#how-it-works` (lands with the section's top at
+  84 px, desktop and phone) until `HOW.clip.src` is set, then "Watch it work" to the clip.
+- **Proof:** with `PROOF_STATS` empty, the heading is "An engineer on your floor, not a login in your inbox." and the
+  rollout panel opens with its line (no second copy of the heading). "Measured on your numbers, not ours." returns with
+  the stat cells.
+- **Product hero:** "Reads like your best analyst." / "Works like a second shift." on their own lines from 768 px
+  (`narrowBelow`); below that, one balanced headline as before.
+- **Manufacturing hero band:** `mask-tb3.png`, the tighter mask home's Weir band uses (the page preloads it), so the
+  top edge doesn't fade to grey haze.
+- **Eyebrows** are `[01]  LABEL` again (W02's approved style); `docs/copy.md`'s rule said otherwise by mistake.
+- **The problem panels' mono lines** are back: "Stock, BOMs, work orders" · "POs, confirmations, ship dates" ·
+  "Accounts, orders, promise dates" · "What actually changed".
+
+**Checks** (build of `6595668`): copy check passes on all five pages (home 109, Product 96, Manufacturing 109,
+Security 42, Company 25); links all pass; scroll reveal 8/8; axe 0 at rest, the one known Radix hit with a menu open
+(DEFERRED 15); layout: no text cut off, the same 320 px single-word lines as before (DEFERRED 16) and none wider;
+screenshots of each change at 1440, 1024, 768, 767 and 390 px looked at.
+
+**Lighthouse (mobile, default 4× CPU slowdown, Lighthouse 13.6.0, `scripts/checks/serve.cjs`), with Docker Desktop
+quit** (benchmark index 3,287–3,453, a quiet host). Three runs each:
+
+| Page | Performance (runs) | Accessibility | LCP | TBT | CLS |
+|---|---|---|---|---|---|
+| Home | **98** · 98 · 99 | 100 | 1.5–1.6 s | 30–50 ms | 0 |
+| Product | **99** · 99 · 99 | 100 | 0.8 s | 20–40 ms | 0 |
+| Manufacturing | 84 · **100** · 98 | 100 | 0.8–1.8 s | 30–50 ms (600 ms in the first run) | 0 |
+| Security | **98** · 99 · 99 | 100 | 0.8–1.7 s | 10–30 ms | 0 |
+| Company | **99** · 100 · 99 | 100 | 0.8–1.6 s | 0–30 ms | 0 |
+
+Manufacturing's first run had one 600 ms blocking stretch that didn't recur in the next two; every page is 98 or more in
+at least two runs of three. This supersedes the loaded-host table further down.
+
+### The round
+
 | Commit | What |
 |---|---|
 | `3bac39c` | `docs/copy.md` |
@@ -42,9 +87,9 @@ production deploy (Raahil's).
 - **Footer:** "Where every system meets.", the links, the © line, the painted wordmark (its painting now loads only
   near the footer).
 - **Words:** `docs/copy.md`, word for word (the copy check below). The design decisions sent before building, as built:
-  - eyebrows read "01 · Label";
-  - the problem panels' mono lines, the old layer tags, the Weir band's subline and the hand's mono line are gone
-    (no copy);
+  - eyebrows read "01 · Label" (back to "[01] Label" in the fixes above);
+  - the problem panels' mono lines (restored in the fixes above), the old layer tags, the Weir band's subline and the
+    hand's mono line are gone (no copy);
   - the FAQ and Security 01/02 use their eyebrow as the h2;
   - non-home heroes have a page-name eyebrow;
   - the scroll-reveal start is 18% of the line's colour over paper;

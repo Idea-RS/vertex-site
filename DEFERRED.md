@@ -1,21 +1,30 @@
 # DEFERRED — what the website still owes
 
-Newest items at the end. Each has what, why it matters, when it is done, and a size (XS–L). Website items in the
+**The top website item is 1, the demo clips.** Newest items at the end. Each has what, why it matters, when it is
+done, and a size (XS–L). Website items in the
 product repo's `../Startup-IDEA/DEFERRED.md` stay there (212–216, 491–492, 637–638); this file is for this repo.
 
 ## From W02, the new homepage (29 Nov 2026)
 
-### 1. The demo clips — **OPEN (needs recordings; S once they exist)**
+### 1. The demo clips — **OPEN · THE TOP WEBSITE ITEM (Raahil, 30 Nov): needs recordings; S once they exist**
 
-**What.** Six places on the home wait for a screen recording from the live demo, each drawn as a play-button
-placeholder:
-- "How it connects" (`Reads`, `src/sections/Middle.tsx`): the `ClipSlot` inside `Safari`, "Demo clip · reading a
-  supplier portal" (Vertex signs into a supplier portal with its own read-only account and reads the open POs);
-- the bento (`Features`, same file), five `Clip`s: asking a question; orders at risk; the morning cards; approving a
-  draft; following a source.
+**What.** Every demo-clip spot on the five pages is a quiet hatched panel with its label (`ClipSlot`; since the W04
+fixes, no play button and no note):
+- "How it works" (home 03, Product 01): the browser clip inside `Safari`, "Demo clip · watching it work" (Vertex reads
+  a supplier's email, finds the PO and the order it holds up, and lines up the drafts). Its recording goes in
+  `HOW.clip.src` (and `poster`) in `src/content/sections.ts`. **That also changes home's second hero button** from
+  "See how it works" (scrolls to the section) to "Watch it work" (scrolls to the clip, centred where the card is flat).
+- Product 02, Ask: "Demo clip · asking from any screen" (`src/sections/Ask.tsx`).
+- Every job card (`src/sections/Jobs.tsx`, words in `src/content/jobs.ts`): eleven on Manufacturing, six of them on
+  home, "Demo clip · <job>". Each job needs a `clip` field passed to `Clip` as `src`.
 
-**Done when** each has a recording (no customer data; demo tenant only) and is passed as `src` (`Clip` plays it muted
-on a loop). The `Safari` slot takes the same `Clip`. A new file goes in `public/` beside `art/`; sizes stay as approved.
+**Why it matters.** Until then the site shows the product only in words. The panels are honest placeholders, but the
+pages were designed around these clips.
+
+**Done when** each has a recording (no customer data; demo tenant only, no customer names or drawings in frame) and is
+passed as `src` (`Clip` plays it muted on a loop while on screen, two at most at once, poster under reduced motion).
+Files go in `public/` beside `art/` (say `public/clips/`); sizes stay as they are. Then check the clips play on a
+phone with several on screen (the two-at-a-time logic has never run with real video).
 
 ### 2. The systems logo grid against what Vertex has really run on — **CLOSED (Raahil, 30 Nov, W03): the grid stays as it is**
 
@@ -122,6 +131,10 @@ pages differ only in their head.
 `src/content/sections.ts`, empty, so nothing renders. Planned: hours of supplier chasing saved a week · late orders caught
 before the customer called · $ found in stock at job shops and unmatched invoices · days from kickoff to the first
 coworker live.
+
+**Until then** (W04 fixes, Raahil, 30 Nov) the section's heading is "An engineer on your floor, not a login in your
+inbox." and the rollout panel doesn't repeat it. Filling `PROOF_STATS` brings back "Measured on your numbers, not
+ours." as the heading and the rollout panel's own heading (`src/sections/Proof.tsx` does both).
 
 **Done when** there are real pilot numbers, approved, in `docs/copy.md`; then fill `PROOF_STATS` (and consider the number
 tickers Part 4 left out).
