@@ -6,7 +6,7 @@ import { KickerRow } from './parts';
 
 export function Brain({ index, full = false, id }: { index: string; full?: boolean; id?: string }) {
   return (
-    <section id={id} className="relative pt-32 md:pt-44">
+    <section id={id} className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index={index}>The company brain</Eyebrow>

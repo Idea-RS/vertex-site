@@ -12,7 +12,7 @@ export function Teams({ index }: { index: string }) {
   const [tab, setTab] = useState(TEAMS[0].key);
   const reduce = useReducedMotion();
   return (
-    <section id="teams" className="relative pt-32 md:pt-44">
+    <section id="teams" className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <SectionHead index={index} label="By team" heading={TEAMS_SECTION.heading} sub={TEAMS_SECTION.sub} />

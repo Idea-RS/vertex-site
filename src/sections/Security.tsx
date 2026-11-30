@@ -30,7 +30,7 @@ function Cards({ art }: { art: CardArt[] }) {
 /** Home 06: the Weir band with the heading over it, the cards (Klee, af Klint, Guillaumin: Kandinsky is home's brain band), the link. */
 export function SecurityShort({ index }: { index: string }) {
   return (
-    <section id="security" className="relative pt-28 md:pt-40">
+    <section id="security" className="relative pt-sec-first">
       <Painting src="/art/forging.webp" alt="John Ferguson Weir, Forging the Shaft, 1874 to 1877: workers turning a glowing shaft in a dark forge" height="clamp(440px, 52vw, 720px)" position="50% 50%" drift={0.12} mask="/art/mask-tb3.png">
         <div className="absolute inset-0 flex items-center">
           <div className="wrap">
@@ -55,7 +55,7 @@ export function SecurityShort({ index }: { index: string }) {
 /** Security 01: the subline and the cards (Weir, af Klint, Kandinsky: Klee is this page's hero). */
 export function Control() {
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative pt-sec-art">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="01" heading>Control</Eyebrow>
@@ -69,7 +69,7 @@ export function Control() {
 /** Security 02: the three details as a scroll-reveal block, then the kicker. */
 export function Details() {
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="02" heading>The details</Eyebrow>

@@ -66,7 +66,7 @@ export function Build({ index }: { index: string }) {
     setLit(Math.min(steps, Math.floor(v * steps + 0.9)));
   });
   return (
-    <section id="build" ref={section} className="relative pt-32 md:pt-44">
+    <section id="build" ref={section} className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <SectionHead index={index} label="Build a coworker" heading={BUILD.heading} sub={BUILD.sub} />

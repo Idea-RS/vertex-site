@@ -143,6 +143,13 @@ a { color: inherit; }
 @keyframes accordion-down { from { height: 0 } to { height: var(--radix-accordion-content-height) } }
 @keyframes accordion-up { from { height: var(--radix-accordion-content-height) } to { height: 0 } }
 
+/* a section's top padding: 128 px, 176 px from md; on screens under 680 px tall it shrinks (to 160 at 640), so no gap
+   between sections passes 40% of the screen (the layout check). pt-sec-first: home's security band (112, 160 from md).
+   pt-sec-art: a section right under a hero painting's faded foot (Security's first; 96 at 640). */
+@utility pt-sec { padding-top: 128px; @media (width >= 48rem) { padding-top: clamp(128px, calc(40vh - 96px), 176px); } }
+@utility pt-sec-first { padding-top: 112px; @media (width >= 48rem) { padding-top: clamp(112px, calc(40vh - 136px), 160px); } }
+@utility pt-sec-art { padding-top: 128px; @media (width >= 48rem) { padding-top: clamp(96px, calc(40vh - 160px), 176px); } }
+
 /* section targets clear the fixed nav */
 [id] { scroll-margin-top: 84px; }
 
@@ -154,9 +161,6 @@ h1, h2, h3 { text-wrap: balance; }
 .lights.off .lo, .lights.off .blur-text:last-child > span:last-child { color: var(--ink-light); }
 
 /* the layer list (src/sections/HowItWorks.tsx): the open layer's text */
-.vx-open { grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), opacity .35s cubic-bezier(.22,1,.36,1); }
-.vx-open[data-open] { grid-template-rows: 1fr; opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .vx-open { transition: none; } }
 
 /* the nav's menu panels open in 180 ms: opacity and a 6 px move */
 @keyframes vx-nav-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }

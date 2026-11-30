@@ -102,7 +102,7 @@ export function SystemsStrip() {
 export function SystemsGrid({ index, id }: { index: string; id?: string }) {
   const c = SYSTEMS_SECTION;
   return (
-    <section id={id} className="relative pt-32 md:pt-44">
+    <section id={id} className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index={index}>Systems</Eyebrow>

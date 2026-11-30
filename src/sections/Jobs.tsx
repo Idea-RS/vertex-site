@@ -45,7 +45,7 @@ function JobCard({ job, big }: { job: Job; big: boolean }) {
 export function Jobs({ index, all = false, id }: { index: string; all?: boolean; id?: string }) {
   const jobs = all ? JOBS : HOME_JOBS;
   return (
-    <section id={id} className="relative pt-32 md:pt-44">
+    <section id={id} className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <SectionHead index={index} label="The jobs" heading={JOBS_SECTION.heading} sub={JOBS_SECTION.sub} />

@@ -71,7 +71,8 @@ function nextDelay() {
 }
 
 /** A card or cell that fades up 12 px as it enters. Wrap the grid item; the card inside takes h-full. */
-export function Rise({ children, className, as = 'div' }: { children: ReactNode; className?: string; as?: 'div' | 'li' }) {
+/** Fades a block up into place once, when it comes into view (`y` px, 12 by default; `after` s more than its turn). */
+export function Rise({ children, className, as = 'div', y = 12, after = 0 }: { children: ReactNode; className?: string; as?: 'div' | 'li'; y?: number; after?: number }) {
   const [ref, armed] = useArmed<HTMLDivElement>(1);
   const [delay, setDelay] = useState<number | null>(null);
   useEffect(() => {
@@ -87,8 +88,8 @@ export function Rise({ children, className, as = 'div' }: { children: ReactNode;
   const Tag = as === 'li' ? motion.li : motion.div;
   return (
     <Tag ref={ref as never} className={className} initial={false}
-      animate={hidden ? { opacity: 0, y: 12 } : { opacity: 1, y: 0 }}
-      transition={hidden ? { duration: 0 } : { duration: 0.6, ease: EASE, delay: delay ?? 0 }}>
+      animate={hidden ? { opacity: 0, y } : { opacity: 1, y: 0 }}
+      transition={hidden ? { duration: 0 } : { duration: 0.6, ease: EASE, delay: (delay ?? 0) + after }}>
       {children}
     </Tag>
   );

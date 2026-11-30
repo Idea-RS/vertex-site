@@ -74,7 +74,7 @@ export function Ask({ index }: { index: string }) {
     return () => io.disconnect();
   }, [armed, reduce, panel]);
   return (
-    <section id="ask" className="relative pt-32 md:pt-44">
+    <section id="ask" className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <SectionHead index={index} label="Ask anything" heading={ASK.heading} sub={ASK.sub} />

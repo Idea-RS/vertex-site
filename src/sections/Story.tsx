@@ -5,7 +5,7 @@ import { MEET, PROBLEM } from '@/content/sections';
 
 export function Problem() {
   return (
-    <section id="problem" className="relative pt-32 md:pt-44">
+    <section id="problem" className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="01">The problem</Eyebrow>
@@ -46,7 +46,7 @@ export function Problem() {
 
 export function Meet() {
   return (
-    <section id="meet" className="relative pt-32 md:pt-44">
+    <section id="meet" className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="02">Meet Vertex</Eyebrow>

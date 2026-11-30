@@ -42,12 +42,14 @@ export function Framed({ as: Tag = 'div', className, children, hatch = false, da
 
 /** "[01]  HOW IT WORKS ———" (W02's approved style) with the rule wiping in. Without `index` it shows the label alone;
  *  `heading` makes the label the section's h2 (for sections whose copy has no heading of their own). */
-export function Eyebrow({ index, children, className, heading = false }: { index?: string; children: ReactNode; className?: string; heading?: boolean }) {
+/** A section's eyebrow, `[01]  LABEL` and a rule. `onArt`: it sits over a painting, so the label gets a paper ground
+ *  (the grey mono text needs it for 4.5:1; no painted pixel under it is light enough). */
+export function Eyebrow({ index, children, className, heading = false, onArt = false }: { index?: string; children: ReactNode; className?: string; heading?: boolean; onArt?: boolean }) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const Label = heading ? 'h2' : 'span';
   return (
-    <div ref={ref} className={cn('flex items-center gap-4 text-[var(--ink-3)]', className)}>
-      <Label className="t-mono m-0 whitespace-nowrap">{index && <><span className="text-[var(--orange-ink)]">[{index}]</span>&nbsp;&nbsp;</>}{children}</Label>
+    <div ref={ref} data-eyebrow="" className={cn('flex items-center gap-4 text-[var(--ink-3)]', className)}>
+      <Label className={cn('t-mono m-0 whitespace-nowrap', onArt && '-ml-2.5 bg-[var(--paper)] px-2.5 py-1.5')}>{index && <><span className="text-[var(--orange-ink)]">[{index}]</span>&nbsp;&nbsp;</>}{children}</Label>
       <span className={cn('rule flex-1', inView && 'in')} />
     </div>
   );
@@ -134,7 +136,7 @@ export function Painting({ src, alt, className, height, position = '50% 50%', ma
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], reduce ? ['0%', '0%'] : [`${-drift * 50}%`, `${drift * 50}%`]);
   return (
-    <div ref={ref} className={cn('relative w-full overflow-hidden', className)}
+    <div ref={ref} data-painting={mask} className={cn('relative w-full overflow-hidden', className)}
       style={{ height, WebkitMaskImage: `url(${mask})`, maskImage: `url(${mask})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' } as CSSProperties}>
       <motion.img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" {...(eager ? { fetchpriority: 'high' } : {})}
         className={cn('absolute left-0 w-full object-cover', imgClassName)}
@@ -149,9 +151,10 @@ export function Painting({ src, alt, className, height, position = '50% 50%', ma
 export function ClipSlot({ label, tone = 'light' }: { label: string; tone?: 'light' | 'dark' }) {
   const dark = tone === 'dark';
   return (
-    <div className={cn('relative flex size-full items-center justify-center overflow-hidden px-6 text-center', dark ? 'bg-[#1b1916] text-[#bdb7ac]' : 'bg-[var(--paper-3)] text-[var(--ink-3)]')}>
+    <div data-clip="" className={cn('relative flex size-full items-center justify-center overflow-hidden px-6 text-center', dark ? 'bg-[#1b1916] text-[#bdb7ac]' : 'bg-[var(--paper-3)] text-[var(--ink-3)]')}>
       <span className={cn('lines', dark && 'on-dark')} style={{ opacity: 1 }} aria-hidden="true" />
-      <span className="t-mono relative">{label}</span>
+      {/* on the panel's own colour: the hatch lines behind it took the grey label to 3.5:1 */}
+      <span className={cn('t-mono relative px-2 py-1', dark ? 'bg-[#1b1916]' : 'bg-[var(--paper-3)]')}>{label}</span>
     </div>
   );
 }

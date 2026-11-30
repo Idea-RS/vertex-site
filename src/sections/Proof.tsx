@@ -10,7 +10,7 @@ export function Proof({ index }: { index: string }) {
   const r = PROOF.rollout;
   const stats = PROOF_STATS.length > 0;
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <SectionHead index={index} label="Proof and rollout" heading={stats ? PROOF.heading : r.heading} />

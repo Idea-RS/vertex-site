@@ -2,17 +2,22 @@ import { Eyebrow, Framed, VRules } from '@/components/vx/primitives';
 import { Rise } from '@/components/vx/motion';
 import { FOUNDERS } from '@/content/founders';
 
-/** Company 01: the two founder cards (the photos, names, roles, bios and badges from the retired about page). */
+/** Company 01: the two founder cards (the photos, names, roles, bios and badges from the retired about page). They sit
+ *  over the hero painting's faded foot, so there's no empty band under the art: from md the cards' tops at 75% of its
+ *  height; below md, where they stack, the eyebrow sits in the fade (86%) and the cards start at the painting's foot, so
+ *  no face or text sits on its busy part. The eyebrow's label sits on paper over the art. The painting
+ *  drifts slower than the page (its parallax); the cards rise 24 px into place, the second a beat after the first. The
+ *  hero's painting is clamp(380px, 54vw, 760px) tall; 64 px is the eyebrow and its gap to the cards from md. */
 export function Founders() {
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative z-[1] -mt-[clamp(53.2px,7.56vw,106.4px)] md:-mt-[calc(clamp(95px,13.5vw,190px)_+_64px)]">
       <VRules />
       <div className="wrap relative z-[1]">
-        <Eyebrow index="01" heading>Founders</Eyebrow>
-        <div className="mt-12 grid grid-cols-1 gap-3 md:grid-cols-2">
-          {FOUNDERS.map((f) => (
-            <Rise key={f.name}>
-              <Framed hatch as="article" className="group flex h-full flex-col overflow-hidden bg-[var(--paper)] sm:flex-row md:flex-col lg:flex-row">
+        <Eyebrow index="01" heading onArt>Founders</Eyebrow>
+        <div className="mt-8 grid grid-cols-1 gap-3 md:mt-12 md:grid-cols-2">
+          {FOUNDERS.map((f, i) => (
+            <Rise key={f.name} y={24} after={i * 0.15}>
+              <Framed hatch as="article" className="group flex h-full flex-col overflow-hidden !bg-[var(--paper)] sm:flex-row md:flex-col lg:flex-row">
                 <div className="relative aspect-[4/5] shrink-0 overflow-hidden border-b border-[var(--line)] sm:w-[44%] sm:border-b-0 sm:border-r md:w-auto md:border-b md:border-r-0 lg:w-[44%] lg:border-b-0 lg:border-r">
                   <img src={f.photo} alt={`${f.name}, ${f.role.toLowerCase()}`} width={900} height={1125} loading="lazy" decoding="async" className="size-full object-cover" />
                 </div>

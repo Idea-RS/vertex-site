@@ -25,7 +25,7 @@ export function Hand() {
   }, [touched, reduce]);
   const tipX = (TIP_X * (1 + OVER) - OVER) * 100; // fingertip across the band, in %, once the arm has arrived
   return (
-    <section id="demo" className="relative pt-32 md:pt-44">
+    <section id="demo" className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12">
@@ -55,7 +55,7 @@ export function Hand() {
 /** The dark closing panel (like the problem section's dark bar). */
 function DarkPanel({ heading, narrowLines, sub, children }: { heading: string | string[]; narrowLines?: string[]; sub: string; children: React.ReactNode }) {
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1]">
         <Framed hatch dark className="grid grid-cols-1 gap-8 border-[var(--ink)] p-7 text-[var(--paper)] md:grid-cols-12 md:items-end md:p-12" style={{ background: 'var(--ink)' }}>

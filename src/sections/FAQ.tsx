@@ -6,7 +6,7 @@ import { faqs } from '@/content/faq';
 export function FAQ({ index, items }: { index: string; items: number[] }) {
   const list = faqs(...items);
   return (
-    <section className="relative pt-32 md:pt-44">
+    <section className="relative pt-sec">
       <VRules />
       <div className="wrap relative z-[1] grid grid-cols-1 gap-10 md:grid-cols-12">
         <div className="md:col-span-12">
