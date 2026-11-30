@@ -1,8 +1,10 @@
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { useReducedMotion } from 'motion/react';
 import { Marquee } from '@/components/magicui/marquee';
 import { Arrow, Eyebrow, Framed, Logo, VRules } from '@/components/vx/primitives';
-import { Heading, Rise } from '@/components/vx/motion';
-import { STRIP_LABEL, SYSTEMS, SYSTEMS_SECTION, type Sys } from '@/content/systems';
+import { Heading, Rise, useMedia } from '@/components/vx/motion';
+import { STRIP_LABEL, STRIP_ROWS, SYSTEMS, SYSTEMS_SECTION, type Sys } from '@/content/systems';
+import { cn } from '@/lib/utils';
 import { BOOK } from '@/lib/links';
 import { KickerRow } from './parts';
 
@@ -11,18 +13,72 @@ const nameClass = (s: Sys) =>
     : s.wordmark === 'wide' ? 'text-[16px] font-bold tracking-[0.02em]'
     : 'text-[15.5px] font-medium tracking-[-0.03em]';
 
-function StripItem({ s }: { s: Sys }) {
+/** One app as a framed tile: logo and name centred, the tile as wide as its name. */
+function Tile({ s }: { s: Sys }) {
   return (
-    <span className="flex shrink-0 items-center gap-2 whitespace-nowrap px-4 text-[var(--ink-2)]">
-      {s.logo && <Logo name={s.logo} size={18} className="opacity-90" />}
-      <span className={nameClass(s)}>{s.name}</span>
-    </span>
+    <Framed hatch className="flex h-16 shrink-0 items-center justify-center gap-2.5 whitespace-nowrap bg-[var(--paper)] px-7 text-[var(--ink-2)] transition-colors duration-200 hover:text-[var(--ink)] md:h-20 md:px-9">
+      {s.logo && <Logo name={s.logo} size={20} className="relative z-[1]" />}
+      <span className={cn('relative z-[1]', nameClass(s))}>{s.name}</span>
+    </Framed>
   );
 }
 
-/** Home, under the hero: one row of the logos, moving slowly (Magic UI's Marquee); a still, wrapped row under reduced motion. */
+const BY_NAME = Object.fromEntries(SYSTEMS.map((s) => [s.name, s]));
+const SPEED = 30; // px a second, the same for every row, so the rows move as one grid
+const GAP = 12; // the site's grid gap, between tiles and between rows
+const OFFSET = { wide: [0, 0.46, 0.21], phone: [0, 0.5] }; // how far into its loop each row starts
+
+/**
+ * One row: Magic UI's Marquee with the row's tiles. Its loop length is measured (one copy plus a gap), so its duration
+ * is that length at SPEED; it repeats enough copies to cover the screen with one to spare.
+ */
+function StripRow({ names, offset }: { names: string[]; offset: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [loop, setLoop] = useState({ w: names.length * 170, repeat: 3 });
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const measure = () => {
+      const copy = root.querySelector<HTMLElement>('.animate-marquee');
+      if (!copy) return;
+      const w = copy.offsetWidth;
+      const repeat = Math.max(2, Math.ceil(root.offsetWidth / (w + GAP)) + 1);
+      setLoop((l) => (l.w === w && l.repeat === repeat ? l : { w, repeat }));
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(root);
+    const copy = root.querySelector('.animate-marquee');
+    if (copy) ro.observe(copy);
+    return () => ro.disconnect();
+  }, []);
+  const duration = (loop.w + GAP) / SPEED;
+  return (
+    <div ref={ref}>
+      <Marquee repeat={loop.repeat} className="p-0 [&>div]:[animation-delay:var(--delay)]"
+        style={{ '--gap': `${GAP}px`, '--duration': `${duration}s`, '--delay': `${-offset * duration}s` } as CSSProperties}>
+        {names.map((n) => <Tile key={n} s={BY_NAME[n]} />)}
+      </Marquee>
+    </div>
+  );
+}
+
+/**
+ * Home, under the hero: the 18 apps as a grid of tiles moving slowly left (three rows on desktop, two on phones). It
+ * pauses on hover, on focus and while the tab is hidden (site.css, `.vx-strip`), all rows together. Under reduced
+ * motion: a still grid that wraps.
+ */
 export function SystemsStrip() {
   const reduce = useReducedMotion();
+  const wide = useMedia('(min-width: 768px)');
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => {
+    const on = () => setHidden(document.hidden);
+    document.addEventListener('visibilitychange', on);
+    return () => document.removeEventListener('visibilitychange', on);
+  }, []);
+  const rows = wide ? STRIP_ROWS.wide : STRIP_ROWS.phone;
+  const offsets = wide ? OFFSET.wide : OFFSET.phone;
   return (
     <section aria-labelledby="strip-label" className="relative pt-10 md:pt-14">
       <div className="wrap relative z-[1]">
@@ -30,12 +86,12 @@ export function SystemsStrip() {
       </div>
       <ul className="sr-only">{SYSTEMS.map((s) => <li key={s.name}>{s.name}</li>)}</ul>
       {reduce ? (
-        <div className="wrap mt-6 flex flex-wrap justify-center gap-y-4" aria-hidden="true">{SYSTEMS.map((s) => <StripItem key={s.name} s={s} />)}</div>
+        <div className="relative z-[1] mt-6" aria-hidden="true">
+          <div className="wrap flex flex-wrap justify-center gap-3">{SYSTEMS.map((s) => <Tile key={s.name} s={s} />)}</div>
+        </div>
       ) : (
-        <div className="relative mt-5 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-          <Marquee pauseOnHover repeat={3} tabIndex={0} aria-label="Pause the moving list of systems" role="group" className="py-3 [--duration:70s] [--gap:0.5rem]">
-            {SYSTEMS.map((s) => <StripItem key={s.name} s={s} />)}
-          </Marquee>
+        <div className="vx-strip relative z-[1] mt-6 flex flex-col gap-3" tabIndex={0} role="group" aria-label="Pause the moving grid of systems" data-paused={hidden ? '' : undefined}>
+          {rows.map((r, i) => <StripRow key={`${wide}${i}`} names={r} offset={offsets[i]} />)}
         </div>
       )}
     </section>

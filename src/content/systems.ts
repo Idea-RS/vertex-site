@@ -24,6 +24,22 @@ export const SYSTEMS: Sys[] = [
   { logo: 'googledrive', name: 'Drive', tag: 'Files' },
 ];
 
+/**
+ * Home's strip: the same 18, as rows of tiles. Each row mixes long and short names, so the rows come out about as wide
+ * as each other and their seams don't line up. Every name in SYSTEMS appears once per layout.
+ */
+export const STRIP_ROWS = {
+  wide: [
+    ['SAP', 'Dynamics 365', 'Slack', 'HubSpot', 'QuickBooks', 'Odoo'],
+    ['Salesforce', 'Gmail', 'Epicor', 'Teams', 'NetSuite', 'Excel'],
+    ['Sage', 'SAP Ariba', 'Outlook', 'Coupa', 'Zoho CRM', 'Drive'],
+  ],
+  phone: [
+    ['SAP', 'Dynamics 365', 'Slack', 'HubSpot', 'QuickBooks', 'Odoo', 'Sage', 'SAP Ariba', 'Outlook'],
+    ['Salesforce', 'Gmail', 'Epicor', 'Teams', 'NetSuite', 'Excel', 'Coupa', 'Zoho CRM', 'Drive'],
+  ],
+};
+
 export const STRIP_LABEL = 'Works in the software you already run. No rip-and-replace.';
 
 export const SYSTEMS_SECTION = {

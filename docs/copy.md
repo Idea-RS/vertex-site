@@ -68,7 +68,8 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 ### Systems strip (under the hero)
 
 - Label: Works in the software you already run. No rip-and-replace.
-- A row of the app logos already in `SYSTEMS`.
+- A grid of logo tiles moving slowly left: the 18 apps already in `SYSTEMS` (three rows on desktop, two on phones;
+  a still, wrapped grid under reduced motion). No testimonial card until there's a real one.
 
 ### 01 · The problem
 

@@ -84,7 +84,7 @@ function strings(lines) {
     if (kv && /^(Layers|Steps|Points|Four cells|Three cards)$/.test(kv[1])) continue;
     if (/^(Layers|Steps|Points|Four cells|Three cards.*):?$/.test(text)) continue;
     if (/^The three cards/.test(text)) { refs.push('security-cards'); continue; }
-    if (/^(A row of|The logo grid)/.test(text)) continue;
+    if (/^(A row of|A grid of logo tiles|The logo grid)/.test(text)) continue;
     add(text);
   }
   // tables: every cell but the "Goes to" column
