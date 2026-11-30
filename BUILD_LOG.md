@@ -52,6 +52,33 @@ quit** (benchmark index 3,287–3,453, a quiet host). Three runs each:
 Manufacturing's first run had one 600 ms blocking stretch that didn't recur in the next two; every page is 98 or more in
 at least two runs of three. This supersedes the loaded-host table further down.
 
+### The systems strip as a moving grid of tiles (Raahil, 30 Nov)
+
+Home's strip under the hero, after a "Trusted by" wall of logo tiles. No testimonial card (one comes with a real one).
+- **Tiles:** the 18 `SYSTEMS` (unchanged), each a `Framed` cell with the hatch: paper, `--line` border, corner
+  brackets, 80 px high (64 px on phones), 36 px padding each side (28 px on phones), so a tile is as wide as its name.
+  Logo and name in `--ink-2`, `--ink` on hover.
+- **Rows:** 3 of 6 from 768 px, 2 of 9 below (`STRIP_ROWS`), each mixing long and short names; 12 px gaps.
+- **Motion:** one Magic UI `Marquee` per row (`src/components/magicui/marquee.tsx` unchanged; the copies are
+  `aria-hidden`, and the page's screen-reader list names the 18 once). Each row's duration is (one copy's width + 12 px)
+  ÷ 30 px/s, measured after layout and again on resize; each row repeats enough copies to cover the screen plus one.
+  Rows start 0, 46% and 21% into their loops (0 and 50% on phones). The whole grid pauses on hover, on focus (it is a
+  focusable group) and while the tab is hidden. Edges: tiles cut at the screen's edge, with a 32 px fade.
+- **Reduced motion:** a still grid that wraps, all 18 on screen.
+- **Label:** unchanged, "Works in the software you already run. No rip-and-replace." (`docs/copy.md`).
+
+**Checks** (Chromium and WebKit, 1440, 768 and 390 px, motion and reduced motion, frames looked at):
+- every row moved at 30.0–30.5 px/s (1 s samples), so the grid moves as one;
+- hover, focus and a hidden tab each stopped all rows (0.0 px in 0.7–0.8 s), and they started again when it was shown;
+- CLS 0 at load at both sizes;
+- reduced motion: 18 tiles, all fully on screen at every size;
+- copy check: all five pages pass;
+- axe: 0 at rest (the known menu-open Radix hit only);
+- layout on home: no text cut off, only the known 320 px headings.
+
+**Lighthouse, home** (mobile, 4×; Docker Desktop running for Raahil's product testing, benchmark index 3,210–3,376):
+Performance 97 · 99 · 98, Accessibility 100, CLS 0, TBT 40–80 ms, LCP 0.8–1.8 s.
+
 ### The round
 
 | Commit | What |

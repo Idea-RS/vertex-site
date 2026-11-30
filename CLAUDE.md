@@ -96,7 +96,11 @@ render (a `#fragment`, or a reload's saved position) before any of them decides 
 - **Effects:** hero headlines come in word by word (BlurText), after the plain headline's balanced lines are measured,
   then hand back to the plain headline; home's "lights-out" then dims from ink to `--ink-light` (#8a847b, 3.09:1 on
   paper, large text only). Section headings: `Heading` (BlurText when 30% in view, same measuring). Cards and cells:
-  `Rise` (fade up 12 px, 60 ms apart). Home's systems strip: the marquee. Product: the example questions crossfade every
+  `Rise` (fade up 12 px, 60 ms apart). Home's systems strip: a grid of framed logo tiles (3 rows
+  from 768 px, 2 below; `STRIP_ROWS` in `src/content/systems.ts`) sliding left, one Magic UI `Marquee` per row. Every
+  row moves at 30 px/s: its duration is its measured loop width over that speed, and each starts at its own offset so
+  the seams don't line up. The whole grid pauses on hover, on focus and while the tab is hidden (`.vx-strip` in
+  `site.css`); under reduced motion it is a still grid that wraps. Product: the example questions crossfade every
   3 s (paused on hover, focus and while hidden), the ⌘K/Ctrl K keycap presses once, the prompt types itself at 30 ms a
   character (time counts only while the page is visible), and a line fills across the five steps as the section
   scrolls. Manufacturing: the tab underline slides (`layoutId`), panels crossfade in 200 ms. Nav: panels 180 ms, the
