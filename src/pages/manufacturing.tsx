@@ -17,5 +17,5 @@ mount('manufacturing', <>
   <SystemsGrid index="03" />
   <Proof index="04" />
   <FAQ index="05" items={[1, 2, 4, 8]} />
-  <DarkClosing />
+  <DarkClosing team />
 </>);

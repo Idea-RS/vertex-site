@@ -3,6 +3,8 @@
 Approved by Raahil on 30 Nov 2026, from his "Vertex website copy map" doc. This file is the source of truth for every
 word on the site. Change copy here first, then in code, in the same commit.
 
+Changed 1 Dec 2026 (W05): autonomy for the work, augmentation for the person.
+
 ## Rules
 
 - Use these words exactly. Curly apostrophes and quotes are fine.
@@ -48,7 +50,7 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 
 | Page | `<title>` | Description |
 |---|---|---|
-| Home | Vertex: the AI workforce for manufacturers | AI coworkers that work inside every system you run. They handle the back office, from purchasing to quoting to payables. You sign off. |
+| Home | Vertex: the AI back office for manufacturers | Autonomy for the work, augmentation for the person. Vertex does the legwork in every system you run and brings your team the decisions. |
 | Product | How Vertex works · Vertex | How Vertex reads every system you run, remembers it, does the work you describe and asks before anything leaves. |
 | Manufacturing | AI coworkers for manufacturers · Vertex | AI coworkers for the desk work of a factory: quoting, purchasing, planning, quality and payables, inside the systems you already run. |
 | Security | Security · Vertex | Read-only by default, every change approved, every step logged, one brain per company. |
@@ -61,8 +63,10 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 ### Hero (no eyebrow)
 
 - Headline: **The back office, running _lights-out_.** The words "lights-out" are in a lighter shade than the rest.
-- Subline: AI coworkers that work inside every system you run. They handle the back office, from purchasing to
-  quoting to payables. You sign off.
+- Line under the headline: Autonomy for the work. / Augmentation for the person. (one sentence per line from tablet
+  width up; it may wrap on phones)
+- Subline: Vertex does the legwork in every system you run, from purchasing to quoting to payables. Your team makes
+  the calls.
 - Buttons: **Book a demo** · **See how it works** (scrolls to "How it works"; once the browser clip has a recording it reads Watch it work and scrolls to the clip)
 
 ### Systems strip (under the hero)
@@ -115,9 +119,9 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 
 ### 04 · The jobs (preview)
 
-- Heading: Hire it for one job. Keep it for twenty.
+- Heading: Take the legwork off one desk. Then every desk.
 - Subline: Start with the job that hurts most. Add the next one by describing it.
-- Six cards: Expediter (wide), Customer service, Estimator, Data entry, Inventory control, Accounts payable (copy
+- Six cards: Expediting (wide), Customer service, Estimating, Data entry, Inventory control, Accounts payable (copy
   under Manufacturing).
 - Link: **See every job →** `/manufacturing/#jobs`
 
@@ -149,7 +153,7 @@ Logo (mark and wordmark, as now) · **Product ▾** · **Industries ▾** · **S
 
 ### Closing (the pointing hand)
 
-- Heading: Your next hire doesn't need a desk.
+- Heading: Your team, minus the legwork.
 - Subline: See Vertex work in software like yours, on a problem like yours. Thirty minutes.
 - Button: **Book a demo**
 
@@ -235,19 +239,19 @@ Heading **Your next hire doesn't need a desk.**, the subline from home, **Book a
 
 ### 01 · The jobs (`#jobs`)
 
-- Heading: Hire it for one job. Keep it for twenty.
+- Heading: Take the legwork off one desk. Then every desk.
 - Subline: Start with the job that hurts most. Add the next one by describing it.
 
 | Card label | Headline | Line |
 |---|---|---|
-| Expediter (wide card) | Every PO, on time and in full. | Chases every open PO, reads every reply and updates the date. When a slip will hit a customer order, you hear first. |
+| Expediting (wide card) | Every PO, on time and in full. | Chases every open PO, reads every reply and updates the date. When a slip will hit a customer order, you hear first. |
 | Customer service | Bad news, early and handled. | Warns the customer before they have to ask, with the new date you set, in the thread they're already in. |
-| Estimator | Quotes out the same day. | Turns an RFQ and its drawings into a priced quote, using your past jobs and today's material costs. |
+| Estimating | Quotes out the same day. | Turns an RFQ and its drawings into a priced quote, using your past jobs and today's material costs. |
 | Data entry | No more re-keying. | Enters orders, receipts and confirmations in the ERP, then reads them back to check they landed. |
 | Inventory control | Find the stock you forgot you had. | Spots material sitting at job shops, receipts with no PO, and the double order before it ships. |
 | Accounts payable | Three-way match, zero hunting. | Matches invoice to PO to receipt, and flags only the ones that don't agree. |
-| Planner | Know what's short before the job starts. | Checks each job on the schedule against stock and incoming POs, and lists what will hold it up. |
-| Engineering checker | Every dimension, checked. | Reads 2D drawings, builds the 3D model, and checks dimensions and tolerances against the spec. |
+| Planning | Know what's short before the job starts. | Checks each job on the schedule against stock and incoming POs, and lists what will hold it up. |
+| Engineering checks | Every dimension, checked. | Reads 2D drawings, builds the 3D model, and checks dimensions and tolerances against the spec. |
 | Quality | Certs filed. NCRs closed. | Collects supplier certs, matches them to receipts, and follows each nonconformance until it's closed. |
 | Documents | Any record, any format. | Turns any record or list into a PDF, then files it, emails it or prints it. |
 | Morning brief | What needs you, by 7:00. | One short list each morning: the decisions only you can make. |
@@ -282,7 +286,7 @@ FAQ items 1, 2, 4 and 8.
 
 ### Closing
 
-As on Product.
+Heading **Your team, minus the legwork.**, the subline from home, **Book a demo**.
 
 ---
 

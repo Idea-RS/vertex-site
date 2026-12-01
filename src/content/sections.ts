@@ -5,7 +5,10 @@ export const HEROES = {
   home: {
     // "lights-out" is in --ink-light (src/sections/Hero.tsx)
     lines: ['The back office, running lights-out.'],
-    sub: 'AI coworkers that work inside every system you run. They handle the back office, from purchasing to quoting to payables. You sign off.',
+    /** the principle line under the headline (W05): a <p>, one sentence per line from 768 px up; it comes in line by
+     *  line once the headline's last word lands (PrincipleLine in src/sections/Hero.tsx) */
+    principle: ['Autonomy for the work.', 'Augmentation for the person.'],
+    sub: 'Vertex does the legwork in every system you run, from purchasing to quoting to payables. Your team makes the calls.',
     // the second button: "See how it works" (to the section) until the browser clip has a recording (HOW.clip.src),
     // then "Watch it work" (to the clip)
     see: 'See how it works',

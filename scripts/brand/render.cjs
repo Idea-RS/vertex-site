@@ -6,7 +6,9 @@
 // Geist font file (public/fonts/geist.woff2) and the hero's type settings.
 //
 // Writes into public/: icon.svg (the mark; white instead of #111111 in dark mode), favicon.ico (16, 32 and 48 px PNGs),
-// apple-touch-icon.png (180 px, the mark on white, as the avatar), og.png (1200 x 630: the logo and the home headline).
+// apple-touch-icon.png (180 px, the mark on white, as the avatar), og-w05.png (1200 x 630: the logo, the home headline
+// and under it the principle line, W05). Sites cache the share card by URL, so a new card gets a new name (the five
+// heads' og:image point at it).
 //
 // Usage: NODE_PATH=<dir with playwright-core>/node_modules node scripts/brand/render.cjs [logo.svg]
 const fs = require('fs');
@@ -20,6 +22,9 @@ const LOGO = process.argv[2] || path.resolve(ROOT, '../Startup-IDEA/Vertex-logos
 // The home headline, as in src/content/sections.ts (HEROES.home), one string per line; {braces} mark the words in the
 // light shade (--ink-light, #8a847b), as "lights-out" is on the page
 const HEADLINE = ['The back office,', 'running {lights-out}.'];
+// the principle line under it (HEROES.home.principle), smaller and lighter, one sentence per line
+const PRINCIPLE = ['Autonomy for the work.', 'Augmentation for the person.'];
+const CARD = 'og-w05.png';
 const LIGHT = '#8a847b';
 
 const svg = fs.readFileSync(LOGO, 'utf8').replace(/<metadata>[\s\S]*?<\/metadata>/, '');
@@ -85,7 +90,8 @@ function ico(pngs) {
   await page.setContent(markOnly(180, '#ffffff', 0.62));
   fs.writeFileSync(path.join(PUB, 'apple-touch-icon.png'), await page.screenshot());
 
-  // og.png: paper, the site's column rules, the logo (mark and wordmark as in the nav), the home headline
+  // the share card: paper, the site's column rules, the logo (mark and wordmark as in the nav), the home headline and
+  // the principle line
   const font = (f) => fs.readFileSync(path.join(PUB, 'fonts', f)).toString('base64');
   const markH = 60, wordH = 26;
   const card = `<!doctype html><html><head><style>
@@ -97,35 +103,40 @@ function ico(pngs) {
     .rules i:last-child { border-right: 1px solid rgba(20, 18, 16, 0.075); }
     .logo { position: absolute; left: 72px; top: 68px; display: flex; align-items: center; gap: 22px; }
     .logo svg { display: block; }
-    h1 { position: absolute; left: 72px; right: 72px; bottom: 76px; margin: 0; font-weight: 400; font-size: 76px; line-height: 0.96; letter-spacing: -0.045em; color: #141210; }
-    h1 > span { display: block; white-space: nowrap; width: max-content; }
+    .text { position: absolute; left: 72px; right: 72px; bottom: 64px; }
+    h1 { margin: 0; font-weight: 400; font-size: 76px; line-height: 0.96; letter-spacing: -0.045em; color: #141210; }
+    h1 > span, p > span { display: block; white-space: nowrap; width: max-content; }
     h1 .lo { color: ${LIGHT}; }
+    p { margin: 28px 0 0; font-weight: 300; font-size: 38px; line-height: 1.12; letter-spacing: -0.03em; color: #141210; }
   </style></head><body>
     <div class="rules"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="logo">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(box.m.x)} ${r(box.m.y)} ${r(box.m.w)} ${r(box.m.h)}" height="${markH}" width="${r((markH * box.m.w) / box.m.h)}">${MARK.map((s) => el(s, markInk)).join('')}</svg>
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="${r(box.w.x)} ${r(box.w.y)} ${r(box.w.w)} ${r(box.w.h)}" height="${wordH}" width="${r((wordH * box.w.w) / box.w.h)}">${WORD.map((s) => el(s, wordInk)).join('')}</svg>
     </div>
-    <h1>${HEADLINE.map((l) => `<span>${l.replace(/\{(.+?)\}/g, '<span class="lo">$1</span>')}</span>`).join('')}</h1>
+    <div class="text">
+      <h1>${HEADLINE.map((l) => `<span>${l.replace(/\{(.+?)\}/g, '<span class="lo">$1</span>')}</span>`).join('')}</h1>
+      <p>${PRINCIPLE.map((l) => `<span>${l}</span>`).join('')}</p>
+    </div>
   </body></html>`;
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(card);
   await page.evaluate(() => document.fonts.ready);
-  // each line stays on one line: the size is the largest (up to 76 px) at which the longer line fits the card's width
+  // each line stays on one line (the headline at 76 px as in W03, the principle line at 38), and the block clears the logo
   const fit = await page.evaluate(() => {
     const h1 = document.querySelector('h1');
-    const spans = [...h1.querySelectorAll(':scope > span')];
+    const spans = [...document.querySelectorAll('.text span')];
     const room = h1.clientWidth;
-    const widest = () => Math.max(...spans.map((s) => s.getBoundingClientRect().width));
-    const size = Math.min(76, Math.floor((76 * room) / widest()));
-    h1.style.fontSize = `${size}px`;
-    return { size, room, widest: Math.ceil(widest()), lines: spans.length, geist: document.fonts.check(`${size}px Geist`) };
+    const widest = Math.ceil(Math.max(...spans.map((s) => s.getBoundingClientRect().width)));
+    const top = document.querySelector('.text').getBoundingClientRect().top;
+    const logo = document.querySelector('.logo').getBoundingClientRect().bottom;
+    return { room, widest, top: Math.round(top), logo: Math.round(logo), geist: document.fonts.check('76px Geist') };
   });
-  if (!fit.geist || fit.widest > fit.room) throw new Error(`the headline does not fit: ${JSON.stringify(fit)}`);
-  console.log('headline', fit);
-  fs.writeFileSync(path.join(PUB, 'og.png'), await page.screenshot());
+  if (!fit.geist || fit.widest > fit.room || fit.top < fit.logo + 40) throw new Error(`the card's text does not fit: ${JSON.stringify(fit)}`);
+  console.log('text', fit);
+  fs.writeFileSync(path.join(PUB, CARD), await page.screenshot());
 
   await browser.close();
-  for (const f of ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', 'og.png']) console.log(f, fs.statSync(path.join(PUB, f)).size, 'bytes');
+  for (const f of ['icon.svg', 'favicon.ico', 'apple-touch-icon.png', CARD]) console.log(f, fs.statSync(path.join(PUB, f)).size, 'bytes');
   console.log('mark box', box.m, 'wordmark box', box.w, 'colours', INK, ORANGE);
 })().catch((e) => { console.error(e); process.exit(1); });

@@ -54,7 +54,7 @@ function bullets(lines) {
 const tableRows = (lines) => lines.filter((l) => /^\|/.test(l)).slice(2).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
 
 const LIST_KEYS = new Set(['Buttons', 'Where it answers', 'Example questions', 'Dark bar', 'Three beats', 'Category line', 'Row under the grid', 'Links', 'Button', 'Panel lines']);
-const SLASH_KEYS = new Set(['Subline, as four short lines', 'Heading, one beat per line', 'Heading']);
+const SLASH_KEYS = new Set(['Subline, as four short lines', 'Heading, one beat per line', 'Heading', 'Line under the headline']);
 const PLAIN_KEYS = new Set(['Headline', 'Subline', 'Label', 'Then', 'Kicker', 'Line', 'Rollout heading', 'Rollout line', 'Footnote', 'Example prompt', 'Link', 'Brand line', 'Bottom line']);
 
 /** the strings one level-3 section gives, plus the references it makes to other sections */

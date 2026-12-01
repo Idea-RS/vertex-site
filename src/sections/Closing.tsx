@@ -1,9 +1,10 @@
-// The closings: home's pointing hand, the dark panel on Product, Manufacturing and Security, and Company's.
+// The closings: home's pointing hand, the dark panel on Product, Manufacturing and Security, and Company's. Home and
+// Manufacturing say "Your team, minus the legwork.", Product and Security "Your next hire doesn't need a desk." (W05).
 import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Arrow, Framed, Seal, VRules } from '@/components/vx/primitives';
 import { Heading } from '@/components/vx/motion';
-import { CLOSING, COMPANY_CLOSING } from '@/content/site';
+import { CLOSING, COMPANY_CLOSING, TEAM_CLOSING } from '@/content/site';
 import { BOOK } from '@/lib/links';
 import { cn } from '@/lib/utils';
 
@@ -29,8 +30,8 @@ export function Hand() {
       <VRules />
       <div className="wrap relative z-[1]">
         <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-12">
-          <Heading lines={CLOSING.lines} narrowLines={CLOSING.narrowLines} className="text-[clamp(44px,7vw,108px)] leading-[0.94] tracking-[-0.05em] md:col-span-12" />
-          <p className="t-lede md:col-span-5 md:col-start-8">{CLOSING.sub}</p>
+          <Heading lines={TEAM_CLOSING.lines} narrowLines={TEAM_CLOSING.narrowLines} className="text-[clamp(44px,7vw,108px)] leading-[0.94] tracking-[-0.05em] md:col-span-12" />
+          <p className="t-lede md:col-span-5 md:col-start-8">{TEAM_CLOSING.sub}</p>
         </div>
       </div>
       <div ref={band} className="relative mt-4 overflow-hidden" style={{ height: 'max(300px, calc(100vw * 480 / 1400))' }}>
@@ -70,9 +71,11 @@ function DarkPanel({ heading, narrowLines, sub, children }: { heading: string | 
   );
 }
 
-export function DarkClosing() {
+/** Product and Security: "Your next hire doesn't need a desk."; Manufacturing (`team`): "Your team, minus the legwork." */
+export function DarkClosing({ team = false }: { team?: boolean }) {
+  const c = team ? TEAM_CLOSING : CLOSING;
   return (
-    <DarkPanel heading={CLOSING.lines} narrowLines={CLOSING.narrowLines} sub={CLOSING.sub}>
+    <DarkPanel heading={c.lines} narrowLines={c.narrowLines} sub={c.sub}>
       <a href={BOOK} target="_blank" rel="noopener noreferrer" data-cta="demo_contact" className="btn btn-orange !min-h-[54px] !px-6 !text-[16px]">Book a demo <Arrow /></a>
     </DarkPanel>
   );

@@ -43,12 +43,21 @@ export const FOOTER = {
   bottom: '© 2026 Vertex · tryvertex.tech',
 };
 
-/** The closing on Product, Manufacturing and Security (a dark panel), and above the hand on home. */
+/** The closings alternate so the pages don't repeat each other (W05): TEAM_CLOSING above the hand on home and in
+ *  Manufacturing's dark panel; CLOSING in Product's and Security's. The subline and button are the same on all four. */
 export const CLOSING = {
   heading: 'Your next hire doesn’t need a desk.',
   lines: ['Your next hire', 'doesn’t need a desk.'],
   narrowLines: ['Your next hire', 'doesn’t need', 'a desk.'],
   sub: 'See Vertex work in software like yours, on a problem like yours. Thirty minutes.',
+};
+
+export const TEAM_CLOSING = {
+  heading: 'Your team, minus the legwork.',
+  lines: ['Your team,', 'minus the legwork.'],
+  // below 640 px "minus the legwork." wraps and leaves "legwork." alone, so it breaks before "the"
+  narrowLines: ['Your team,', 'minus', 'the legwork.'],
+  sub: CLOSING.sub,
 };
 
 export const COMPANY_CLOSING = {

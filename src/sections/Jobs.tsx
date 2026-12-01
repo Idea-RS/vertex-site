@@ -39,7 +39,7 @@ function JobCard({ job, big }: { job: Job; big: boolean }) {
 }
 
 /**
- * Home: Expediter takes two columns and two rows of three, with five cards around it. Manufacturing: Expediter takes
+ * Home: Expediting takes two columns and two rows of three, with five cards around it. Manufacturing: Expediting takes
  * two columns of the first row, then three rows of three.
  */
 export function Jobs({ index, all = false, id }: { index: string; all?: boolean; id?: string }) {

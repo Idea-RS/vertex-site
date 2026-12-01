@@ -3,14 +3,18 @@ import { Rise } from '@/components/vx/motion';
 import { FOUNDERS } from '@/content/founders';
 
 /** Company 01: the two founder cards (the photos, names, roles, bios and badges from the retired about page). They sit
- *  over the hero painting's faded foot, so there's no empty band under the art: from md the cards' tops at 75% of its
- *  height; below md, where they stack, the eyebrow sits in the fade (86%) and the cards start at the painting's foot, so
- *  no face or text sits on its busy part. The eyebrow's label sits on paper over the art. The painting
- *  drifts slower than the page (its parallax); the cards rise 24 px into place, the second a beat after the first. The
- *  hero's painting is clamp(380px, 54vw, 760px) tall; 64 px is the eyebrow and its gap to the cards from md. */
+ *  over the hero painting, which reads as their backdrop (W05): from md the cards' tops at 45% of its height, so the
+ *  upper smoke and the poplars show above them and the skyline beside them; below md, where they stack, the first card
+ *  starts two-thirds of the way down (under the skyline, so no face sits on the painting's busiest part). The eyebrow
+ *  rides with the cards on its paper label. The cards are opaque paper (`!bg-`: .framed's own background is unlayered
+ *  CSS). The painting drifts slower than the page (its parallax); the cards rise 24 px into place, the second a beat
+ *  after the first. The hero's painting is clamp(380px, 54vw, 760px) tall: from md the overlap is 55% of it plus 64 px
+ *  (the eyebrow and its gap to the cards); below md a third of it plus 60 px. The layout check holds it (Company rules:
+ *  half of each card over the painting, at most 40% of the screen of bare art above them; on phones the first card on
+ *  the painting). */
 export function Founders() {
   return (
-    <section className="relative z-[1] -mt-[clamp(53.2px,7.56vw,106.4px)] md:-mt-[calc(clamp(95px,13.5vw,190px)_+_64px)]">
+    <section className="relative z-[1] -mt-[calc(clamp(126.67px,18vw,253.33px)_+_60px)] md:-mt-[calc(clamp(209px,29.7vw,418px)_+_64px)]">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="01" heading onArt>Founders</Eyebrow>

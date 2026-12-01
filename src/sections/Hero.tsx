@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import BlurText from '@/components/reactbits/BlurText';
-import { measureLines, useMedia } from '@/components/vx/motion';
+import { EASE, measureLines, useMedia } from '@/components/vx/motion';
 import { Arrow, Eyebrow, Painting, VRules } from '@/components/vx/primitives';
 import { HEROES, HOW } from '@/content/sections';
 import { BOOK } from '@/lib/links';
@@ -17,7 +17,7 @@ const HERO_FX = { delay: 90, animateBy: 'words' as const, direction: 'bottom' as
  * the window's width changes, so it can rewrap. Plain throughout under reduced motion. `light` marks the last word
  * ("lights-out.", with its period) for site.css: it lands in ink, then about 400 ms later dims to --ink-light.
  */
-function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light = false }: { lines: string[]; narrowLines?: string[]; narrowBelow?: number; className?: string; light?: boolean }) {
+function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light = false, onLand }: { lines: string[]; narrowLines?: string[]; narrowBelow?: number; className?: string; light?: boolean; onLand?: () => void }) {
   const reduce = useReducedMotion();
   const narrow = useMedia(`(max-width: ${narrowBelow - 1}px)`);
   const list = narrow && narrowLines ? narrowLines : lines;
@@ -34,7 +34,9 @@ function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light 
     window.addEventListener('resize', on);
     return () => window.removeEventListener('resize', on);
   }, []);
-  const land = () => { if (light) window.setTimeout(() => setOff(true), 400); };
+  const land = () => { onLand?.(); if (light) window.setTimeout(() => setOff(true), 400); };
+  // plain (reduced motion, or rewrapped after a resize): nothing more will land, so whatever waits for it goes now
+  useEffect(() => { if (reduce || plain) onLand?.(); }, [reduce, plain, onLand]);
   const plainLine = (l: string, last: boolean) => {
     if (!light || !last) return l;
     const cut = l.lastIndexOf(' ');
@@ -54,9 +56,52 @@ function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light 
   );
 }
 
-/** A page's hero: (eyebrow,) headline, subline, buttons, then the painting band, which blurs in. */
-export function Hero({ eyebrow, title, sub, actions, art }: {
-  eyebrow?: string; title: ReactNode; sub: string; actions?: ReactNode;
+/**
+ * Home's principle line under the headline (W05): a <p>, not a heading. It is in the DOM from the first paint but
+ * transparent; its lines are read from the page once the font has loaded (a late font would rewrap it), while it is
+ * still transparent, and then each line fades up 14 px, 120 ms apart, once the headline's last word has landed (`go`).
+ * Each line is its own block, so none outweighs the subline as Lighthouse's LCP element. Nothing hands back afterwards;
+ * a change of the window's width shows the plain paragraph again (it is already visible, so nothing repaints late).
+ * Under reduced motion it is plain and still from the start.
+ */
+function PrincipleLine({ lines, go }: { lines: string[]; go: boolean }) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [measured, setMeasured] = useState<string[] | null>(null);
+  const [plain, setPlain] = useState(false);
+  const [late, setLate] = useState(false);
+  useLayoutEffect(() => {
+    if (reduce || measured || plain || !ref.current) return;
+    const el = ref.current;
+    if (document.fonts.status === 'loaded') { setMeasured(measureLines(el)); return; }
+    let live = true;
+    void document.fonts.ready.then(() => { if (live) setMeasured(measureLines(el)); });
+    return () => { live = false; };
+  }, [reduce, measured, plain]);
+  useEffect(() => {
+    const w = window.innerWidth;
+    const on = () => { if (window.innerWidth !== w) setPlain(true); };
+    window.addEventListener('resize', on);
+    // if the headline never reports landing (a background tab throttles it), the line still arrives
+    const t = window.setTimeout(() => setLate(true), 6000);
+    return () => { window.removeEventListener('resize', on); window.clearTimeout(t); };
+  }, []);
+  if (reduce || plain) return <p data-principle className="t-principle">{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>;
+  const show = (go || late) && !!measured;
+  if (!measured) return <p ref={ref} data-principle className="t-principle" style={{ opacity: 0 }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>;
+  return (
+    <p data-principle className="t-principle">
+      {measured.map((l, i) => (
+        <motion.span key={`${i}${l}`} className="block whitespace-nowrap" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
+          animate={show ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined} transition={{ duration: 0.7, ease: EASE, delay: i * 0.12 }}>{l}</motion.span>
+      ))}
+    </p>
+  );
+}
+
+/** A page's hero: (eyebrow,) headline, (home's principle line,) subline, buttons, then the painting band, which blurs in. */
+export function Hero({ eyebrow, title, lead, sub, actions, art }: {
+  eyebrow?: string; title: ReactNode; lead?: ReactNode; sub: string; actions?: ReactNode;
   art: { src: string; alt: string; position?: string; mask?: string };
 }) {
   const reduce = useReducedMotion();
@@ -66,6 +111,7 @@ export function Hero({ eyebrow, title, sub, actions, art }: {
       <div className="wrap relative z-[1]">
         {eyebrow && <Eyebrow className="mb-10 md:mb-14">{eyebrow}</Eyebrow>}
         {title}
+        {lead && <div className="mt-5 md:mt-7">{lead}</div>}
         <div className="mt-10 grid grid-cols-1 items-end gap-8 md:mt-14 md:grid-cols-12">
           <p className="t-lede md:col-span-6">{sub}</p>
           {actions && <div className="flex flex-wrap gap-3 md:col-span-6 md:justify-end">{actions}</div>}
@@ -83,9 +129,12 @@ export const BookHero = () => (
 );
 
 export function HomeHero() {
+  const [landed, setLanded] = useState(false);
+  const onLand = useCallback(() => setLanded(true), []);
   return (
     <Hero
-      title={<HeroHeadline lines={HEROES.home.lines} light className="max-w-[13ch]" />}
+      title={<HeroHeadline lines={HEROES.home.lines} light className="max-w-[13ch]" onLand={onLand} />}
+      lead={<PrincipleLine lines={HEROES.home.principle} go={landed} />}
       sub={HEROES.home.sub}
       actions={<>
         <BookHero />

@@ -59,7 +59,7 @@ const head = (p) => new Promise((res) => http.request(BASE + p, { method: 'GET' 
     ok([301, 308].includes(r.status) && r.location.endsWith(`${p}/`), `${p} -> ${r.status} ${r.location}`);
   }
   for (const p of FLIP) { const r = await head(p); ok(r.status === 200, `FLIP ${p} -> ${r.status}`); }
-  for (const p of ['/sitemap.xml', '/robots.txt', '/og.png', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png']) { const r = await head(p); ok(r.status === 200, `${p} -> ${r.status}`); }
+  for (const p of ['/sitemap.xml', '/robots.txt', '/og-w05.png', '/icon.svg', '/favicon.ico', '/apple-touch-icon.png']) { const r = await head(p); ok(r.status === 200, `${p} -> ${r.status}`); }
   await browser.close();
   console.log(fails ? `${fails} failed` : 'all passed');
   process.exit(fails ? 1 : 0);
