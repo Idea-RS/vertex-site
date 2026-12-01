@@ -8,13 +8,13 @@ import { FOUNDERS } from '@/content/founders';
  *  starts two-thirds of the way down (under the skyline, so no face sits on the painting's busiest part). The eyebrow
  *  rides with the cards on its paper label. The cards are opaque paper (`!bg-`: .framed's own background is unlayered
  *  CSS). The painting drifts slower than the page (its parallax); the cards rise 24 px into place, the second a beat
- *  after the first. The hero's painting is clamp(380px, 54vw, 760px) tall: from md the overlap is 55% of it plus 64 px
- *  (the eyebrow and its gap to the cards); below md a third of it plus 60 px. The layout check holds it (Company rules:
+ *  after the first. The hero's painting is clamp(380px, 54vw, 760px) tall: from md the overlap is 55% of it plus 76 px
+ *  (the eyebrow's 28 px paper label and its 48 px gap to the cards); below md a third of it plus 60 px (28 + 32). The layout check holds it (Company rules:
  *  half of each card over the painting, at most 40% of the screen of bare art above them; on phones the first card on
  *  the painting). */
 export function Founders() {
   return (
-    <section className="relative z-[1] -mt-[calc(clamp(126.67px,18vw,253.33px)_+_60px)] md:-mt-[calc(clamp(209px,29.7vw,418px)_+_64px)]">
+    <section className="relative z-[1] -mt-[calc(clamp(126.67px,18vw,253.33px)_+_60px)] md:-mt-[calc(clamp(209px,29.7vw,418px)_+_76px)]">
       <VRules />
       <div className="wrap relative z-[1]">
         <Eyebrow index="01" heading onArt>Founders</Eyebrow>

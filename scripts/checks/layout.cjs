@@ -358,7 +358,7 @@ async function placeRules(browser, b) {
         const ok = m.over.every((o) => o >= 0.5) && m.bare <= 0.4 * h;
         say(ok, `${tag} ${w}x${h} company: cards' tops at ${(m.share * 100).toFixed(0)}% of the painting; over its solid part ${m.over.map((o) => `${Math.round(o * 100)}%`).join(', ')} of each card; bare art above them ${Math.round(m.bare)} px (${Math.round((m.bare / h) * 100)}% of the screen)`);
       } else {
-        const ok = m.cards[0][0] < m.solid[1];
+        const ok = m.cards[0][0] >= m.solid[0] && m.cards[0][0] < m.solid[1];
         say(ok, `${tag} ${w}x${h} company: first card starts at ${(m.share * 100).toFixed(0)}% of the painting (solid part ends at ${Math.round(m.solid[1] - m.band[0])} of ${Math.round(m.band[1] - m.band[0])} px)`);
       }
       await ctx.close();

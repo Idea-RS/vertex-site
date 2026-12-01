@@ -60,7 +60,9 @@ function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light 
  * Home's principle line under the headline (W05): a <p>, not a heading. It is in the DOM from the first paint but
  * transparent; its lines are read from the page once the font has loaded (a late font would rewrap it), while it is
  * still transparent, and then each line fades up 14 px, 120 ms apart, once the headline's last word has landed (`go`).
- * Each line is its own block, so none outweighs the subline as Lighthouse's LCP element. Nothing hands back afterwards;
+ * Each line is its own block as wide as its text (w-fit) and fades without blur, so none outweighs the subline as the LCP
+ * element at any width (Chrome counts a blurred element at its text box plus the blur's spread: with full-width blocks
+ * and a 6 px blur the first line did from about 1280 px up and made desktop LCP late). Nothing hands back afterwards;
  * a change of the window's width shows the plain paragraph again (it is already visible, so nothing repaints late).
  * Under reduced motion it is plain and still from the start.
  */
@@ -86,14 +88,14 @@ function PrincipleLine({ lines, go }: { lines: string[]; go: boolean }) {
     const t = window.setTimeout(() => setLate(true), 6000);
     return () => { window.removeEventListener('resize', on); window.clearTimeout(t); };
   }, []);
-  if (reduce || plain) return <p data-principle className="t-principle">{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>;
+  if (reduce || plain) return <p data-principle className="t-principle">{lines.map((l) => <span key={l} className="block w-fit">{l}</span>)}</p>;
   const show = (go || late) && !!measured;
-  if (!measured) return <p ref={ref} data-principle className="t-principle" style={{ opacity: 0 }}>{lines.map((l) => <span key={l} className="block">{l}</span>)}</p>;
+  if (!measured) return <p ref={ref} data-principle className="t-principle" style={{ opacity: 0 }}>{lines.map((l) => <span key={l} className="block w-fit">{l}</span>)}</p>;
   return (
     <p data-principle className="t-principle">
       {measured.map((l, i) => (
-        <motion.span key={`${i}${l}`} className="block whitespace-nowrap" initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-          animate={show ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined} transition={{ duration: 0.7, ease: EASE, delay: i * 0.12 }}>{l}</motion.span>
+        <motion.span key={`${i}${l}`} className="block w-fit whitespace-nowrap" initial={{ opacity: 0, y: 14 }}
+          animate={show ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 0.7, ease: EASE, delay: i * 0.12 }}>{l}</motion.span>
       ))}
     </p>
   );
