@@ -17,7 +17,7 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the five 
 | `/about`, `/about/`, `/about.html`, `/landing-pages/about.html` | 301 to `/company/`, one hop (`vercel.json`) |
 | `/assets/site-analytics.js` | `src/site-analytics.ts`, a separate rollup input under a fixed name; the FLIP pages load it |
 | `/art/*`, `/fonts/*`, `/images/*` | `public/art` (paintings, masks), `public/fonts` (Geist), `public/images` (the founders' photos) |
-| `/icon.svg`, `/favicon.ico`, `/apple-touch-icon.png`, `/og.png` | `public/`, made by `scripts/brand/render.cjs` from the real logo (W03); linked from the five pages' heads |
+| `/icon.svg`, `/favicon.ico`, `/apple-touch-icon.png`, `/og-w05.png` | `public/`, made by `scripts/brand/render.cjs` from the real logo (W03; the share card renamed in W05); linked from the five pages' heads |
 | `/sitemap.xml`, `/robots.txt` | `public/` (the five pages) |
 
 - Vite builds the five HTML files as a multi-page app (`rollupOptions.input` in `vite.config.ts`, plus `site-analytics`).
@@ -53,6 +53,11 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the five 
   "See how it works" (to `#how-it-works`) until `HOW.clip.src` is set, then "Watch it work" (to the clip).
 - **Proof:** while `PROOF_STATS` is empty the section's heading is the rollout's ("An engineer on your floor…") and the
   panel doesn't repeat it; the stat cells bring back "Measured on your numbers, not ours." (`src/sections/Proof.tsx`).
+- **Vertex augments people (W05):** the copy says what Vertex does for a team, not whom it replaces: no "AI
+  workforce", the job cards are named for the work (Expediting, Estimating, Planning, Engineering checks), and the
+  closings alternate so pages don't repeat each other: `TEAM_CLOSING` ("Your team, minus the legwork.") on home and
+  Manufacturing, `CLOSING` ("Your next hire doesn't need a desk.") on Product and Security (`src/content/site.ts`).
+  Internal keys (`expediter`, `#jobs`) keep their old names.
 - **Paintings:** each band fades at the top and bottom only (the `mask-tb*` masks); no painting twice on one page (the
   footer's painted wordmark is chrome). Re-crop with `object-position`, never re-encode. The security cards' art is per
   page (`CARD_ART` in `src/content/sections.ts`): home Klee, af Klint, Guillaumin; Security Weir, af Klint, Kandinsky.
@@ -60,9 +65,11 @@ Vite 5 + React 18 + TypeScript (strict off), Tailwind 4 and motion for the five 
   sits over the foot of the hero's Proun instead. Dark paintings (Weir's forge: home's security band, Manufacturing's
   hero) use the tighter `mask-tb3.png`, so the top edge doesn't fade to grey haze; a hero's mask is `art.mask` on
   `PageHero`, and the page's `index.html` preloads that mask.
-- **Content over a painting's foot** (W04, Company and Product): the next section rises over the hero painting's faded
-  lower part with a negative top margin worked out from the hero band's height, `clamp(380px, 54vw, 760px)`. Company:
-  the founder cards' tops at 75% of it (below md the eyebrow at 86% and the cards from its foot). Product: the eyebrow
+- **Content over a painting** (W04, Company and Product): the next section rises over the hero painting with a
+  negative top margin worked out from the hero band's height, `clamp(380px, 54vw, 760px)`. Company (W05): the painting
+  is the founder cards' backdrop, their tops at 45% of its height from md (overlap 0.55H + 76 px: the eyebrow's 28 px label and its 48 px gap) (the upper smoke and the poplars above them,
+  the skyline beside them at wide screens; 50% would leave about 40% of a 1280x720 screen as bare art above them), and
+  below md the first card from two-thirds of the way down, under the skyline. Product: over its faded foot, the eyebrow
   at 84%, the heading from about 88%. Text on art must read at 4.5:1 against the pixels behind it (the layout check's
   art rule): dark ink does from the fade down; the grey eyebrow never does, so `Eyebrow onArt` puts its label on paper.
   A card over art needs `!bg-[var(--paper)]`: `.framed`'s own background is unlayered CSS and beats a `bg-` class.
@@ -102,7 +109,13 @@ render (a `#fragment`, or a reload's saved position) before any of them decides 
 - Under `prefers-reduced-motion` nothing moves and the final state shows.
 - **Effects:** hero headlines come in word by word (BlurText), after the plain headline's balanced lines are measured,
   then hand back to the plain headline; home's "lights-out" then dims from ink to `--ink-light` (#8a847b, 3.09:1 on
-  paper, large text only). Section headings: `Heading` (BlurText when 30% in view, same measuring). Cards and cells:
+  paper, large text only). **Home's principle line** (W05, `HEROES.home.principle` in `src/content/sections.ts`,
+  `PrincipleLine` in `src/sections/Hero.tsx`, `.t-principle` in `site.css`: 28–46 px, weight 300, ink): "Autonomy for
+  the work. / Augmentation for the person.", a `<p>` under the `<h1>`, one sentence per line (two lines down to 390 px;
+  balanced, so a narrower phone never leaves one word last). It is in the DOM from the first paint but transparent; its
+  lines are read once the font has loaded, and each fades up 14 px, 120 ms apart, when the headline's last word lands
+  (`onLand`; 6 s at most). Each line is a `w-fit` block (text-wide) that fades up without blur: as full-width blocks the first line outweighed
+  the subline and became a late desktop LCP element (W05 review). Desktop LCP is "lights-out." from 1280 up (DEFERRED 18). Plain and still under reduced motion (so are the column rules, `.vrules`, since W05). Section headings: `Heading` (BlurText when 30% in view, same measuring). Cards and cells:
   `Rise` (fade up 12 px, 60 ms apart). Home's systems strip: a grid of framed logo tiles (3 rows
   from 768 px, 2 below; `STRIP_ROWS` in `src/content/systems.ts`) sliding left, one Magic UI `Marquee` per row. Every
   row moves at 30 px/s: its duration is its measured loop width over that speed, and each starts at its own offset so
@@ -168,15 +181,16 @@ render (a `#fragment`, or a reload's saved position) before any of them decides 
 ## The favicon and the share card (W03)
 
 - Made by `NODE_PATH=<playwright dir>/node_modules node scripts/brand/render.cjs [logo.svg]`, which overwrites
-  `public/icon.svg`, `favicon.ico`, `apple-touch-icon.png` and `og.png`. The logo's shapes come from the logo file
+  `public/icon.svg`, `favicon.ico`, `apple-touch-icon.png` and the share card (`CARD`, `og-w05.png`). The logo's shapes come from the logo file
   (default `../Startup-IDEA/Vertex-logos/vertex_avatar_logo.svg`: the same 10 shapes as `Vertex_D9.svg`, the mark
   then the six letters, in `#111111` and `#f15a29`); never redraw them by hand. The card's headline is `HEADLINE` in
   that script (W04: "The back office, / running {lights-out}.", braces in `--ink-light`): change it with the home hero
-  in `src/content/sections.ts`, then render again.
+  in `src/content/sections.ts`, then render again. Under it (W05) the principle line, `PRINCIPLE` (38 px, weight
+  300, one sentence per line), readable at LinkedIn's ~520 px preview.
 - Chrome, Edge, Firefox and current Safari use `icon.svg` (the `sizes="32x32"` on the ICO link keeps Chrome on the
   SVG); its dark half turns white in dark mode. The ICO is the light version only.
-- Sites that unfurl links cache `og.png` by URL. After changing it (W04 did), re-scrape it in each site's link inspector,
-  or give it a new name and update `og:image` in the five heads.
+- Sites that unfurl links cache the card by URL, so a changed card gets a new name (`CARD`; W05: `og-w05.png`, the
+  old `og.png` deleted) and `og:image` in the five heads follows it; then re-scrape home in LinkedIn's Post Inspector.
 - The FLIP pages keep `<link rel="icon" href="data:,">` and have no `og:image` (DEFERRED 8).
 
 ## Checks
@@ -198,8 +212,12 @@ Tools outside this repo (nothing added to `package.json`): a `playwright-core` w
    nav (no text or 3D layer under the pill at a page's top or held there while it scrolls), paintings (never two in a
    row), empty (no stretch over 40% of the screen without text, a control, an image, a clip panel or a painting's solid
    part; the pinned scroll doesn't count) and art (text over a painting at 4.5:1 against the captured pixels, with the
-   grain hidden). `checks=` picks rules, `sizes=` the screens; `NODE_PATH` needs `pngjs` too. All of it in both browsers
-   takes about 90 minutes.
+   grain hidden). Then two W05 rules for single places: first (home's principle line whole and opaque in the first
+   screen at 1440x900, 1280x720, 1024x768 and 390x844, and the hero's buttons too at the first two) and company (at
+   1440x900, 1280x720, 1920x1080 and 1024x768, scrolled to where the cards first come fully into view: half of each
+   card over the painting's solid part, at most 40% of the screen of bare art above them; at 390x844 the first card
+   starts on the painting). `checks=` picks rules, `sizes=` the screens; `NODE_PATH` needs `pngjs` too. All of it in
+   both browsers takes about 90 minutes.
 4. `node scripts/checks/a11y.cjs`: axe on every page (0 violations at rest) and the keyboard paths (menus, sheet, tabs,
    FAQ, every Tab stop with a ring). One known axe hit only while a nav menu is open: Radix's focus proxy (BUILD_LOG W04).
    Its keyboard paths press Tab, so they hold in Chromium only: WebKit (like Safari by default) moves to buttons and

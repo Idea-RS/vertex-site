@@ -60,9 +60,9 @@ function HeroHeadline({ lines, narrowLines, narrowBelow = 640, className, light 
  * Home's principle line under the headline (W05): a <p>, not a heading. It is in the DOM from the first paint but
  * transparent; its lines are read from the page once the font has loaded (a late font would rewrap it), while it is
  * still transparent, and then each line fades up 14 px, 120 ms apart, once the headline's last word has landed (`go`).
- * Each line is its own block as wide as its text (w-fit) and fades without blur, so none outweighs the subline as the LCP
- * element at any width (Chrome counts a blurred element at its text box plus the blur's spread: with full-width blocks
- * and a 6 px blur the first line did from about 1280 px up and made desktop LCP late). Nothing hands back afterwards;
+ * Each line is its own block only as wide as its text (w-fit) and fades up like Rise (no blur), so none outweighs the
+ * subline as the LCP element at any width: as full-width blocks, Chrome measured the first line at up to 44,650 px²
+ * (1440) and it became a late desktop LCP element from about 1280 px up. Nothing hands back afterwards;
  * a change of the window's width shows the plain paragraph again (it is already visible, so nothing repaints late).
  * Under reduced motion it is plain and still from the start.
  */

@@ -184,3 +184,29 @@ menu, sheet and tab paths fail from the first step (they did on the W04 build be
 were checked in Chromium, and the layer steps by hand in WebKit with Option-Tab (BUILD_LOG W04).
 
 **Done when** the check presses Option-Tab (`Alt+Tab` in Playwright) under WebKit and passes there.
+
+### 18. Desktop LCP on home is the headline's last word — **OPEN (S)**
+
+**What.** On desktop, Chrome's LCP element on home is the hero headline's last word, "lights-out.". BlurText makes
+each word its own element, and Chrome measures text at the font's full height rather than the CSS line-height. That
+puts the word at 293 × 92 = 27,048 px² at 1280 wide, against the new subline's 26,509 (W04's longer subline was
+28,567). The blur doesn't matter: the size is the same with a 14, 10 or 8 px blur. Because the word is transparent
+until its turn, its LCP time is when it starts coming in. Lighthouse's desktop preset (1350x940) named it in 5 of 6
+runs: median performance 85 against W04's 93, LCP 1.75 s against 0.48 s, on a heavily loaded machine (benchmark index
+about 1,000). Once it lands, LCP moves from the subline's first paint (about 1 s on a quiet
+machine) to the moment that word starts coming in (about 1.3 s later).
+- **W04:** this happened from 1440 px wide.
+- **W05:** the shorter subline (26,509 px² against W04's 28,567 at 1280) means it now happens from 1280 px.
+- **Phones:** the subline stays the LCP element, the same in W04 and W05. That covers Lighthouse mobile, the gate the
+  rounds use, and the 412 px measure.
+
+The W05 principle line is not a candidate at any width: its lines are text-wide and fade without blur.
+
+**Done when** Raahil picks one of three fixes:
+- a longer home subline;
+- the headline's last line animated as one element, whose larger box then becomes the LCP element, painted on time;
+- that last word coming in first.
+
+Then the desktop LCP is painted no later than the subline. Measure with a `largest-contentful-paint`
+PerformanceObserver at 1280x720, 1350x940 and 1440x900, and with Lighthouse's desktop preset.
+Measure with a `largest-contentful-paint` PerformanceObserver at 1280x720, 1350x940 and 1440x900.

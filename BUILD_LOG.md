@@ -2,6 +2,127 @@
 
 Newest round first. Each round: what landed, its commits, how it was checked, the preview, and what it left in `DEFERRED.md`.
 
+## W05 — autonomy for the work, augmentation for the person (1 Dec 2026)
+
+**Branch `w05`**, from `main` (`6f15be2`, W04 live). On 1 Dec Raahil changed how Vertex describes itself: it doesn't
+replace people, it does the legwork so they can do more. Not live: merging `w05` into `main` is the production deploy
+(Raahil's).
+
+### What changed
+
+- **Copy** (`docs/copy.md` first, then code, in `0bace21`). Home's `<title>`/`og:title` "Vertex: the AI back office for
+  manufacturers"; description/`og:description` "Autonomy for the work, augmentation for the person. Vertex does the
+  legwork…"; the hero's new subline; home 04 and Manufacturing 01 "Take the legwork off one desk. Then every desk.";
+  job labels Expediting · Estimating · Planning · Engineering checks; the closings alternate (home and Manufacturing
+  "Your team, minus the legwork.", Product and Security unchanged; Manufacturing's closing is written out in
+  `docs/copy.md`); `og:image:alt` in all five heads. The copy check learned the "Line under the headline" key.
+  `git grep -i -E "workforce|hire it for|Expediter|Estimator|Engineering checker"` over `docs/ src/ index.html` and
+  the four page folders finds only the React keys `expediter` and `estimator` in `src/content/jobs.ts` (never
+  rendered).
+- **The hero's principle line** ("Autonomy for the work. / Augmentation for the person."): a `<p>` under the `<h1>`,
+  28–46 px (`clamp(28px, 3.1vw, 46px)`, 45 px at 1440 against the headline's 79 and the subline's 19), weight 300, ink;
+  two lines at every width from 390 up (balanced below that: "Augmentation / for the person." at 360). It is
+  transparent from the first paint until the font has loaded and its lines are read, then each line fades up 14 px,
+  120 ms apart, as the headline's last word lands (measured: last word full at 2.98 s in Chromium, 3.07 s in WebKit,
+  line 1 starts on the same frame, both lines full 0.6 s later). Plain and still under reduced motion. No padding
+  changed: it fits the first screen at every size (table below).
+- **Company:** the founder cards' tops at **45%** of the painting from md (was 75%), the first card at two-thirds of
+  it on phones (was its foot). Tried 35, 40, 45 and 50% at 1440x900 and 1920x1080: 45% keeps the upper smoke plume and
+  the poplars above the cards and the skyline beside them at 1920; 50% shows a little more smoke but leaves about 40% of
+  a 1280x720 screen as bare art above the cards. The overlap is `0.55H + 76 px` (the eyebrow's 28 px label and its
+  48 px gap). Company is 2,540 px tall at 1440x900 (was 2,780).
+- **Share card:** `scripts/brand/render.cjs` keeps the 76 px headline and adds the line under it at 38 px, weight 300,
+  and writes `public/og-w05.png`; the five heads point at it, `og.png` is deleted (nothing else used it; `links.cjs`
+  checks the new file). The icons rendered byte-identical. Small preview (520 px): `docs/w05/og-w05-520.jpg`.
+- **Reduced motion:** the column rules (`.vrules`) had drawn down for 1.6 s even under reduced motion since W02 (found
+  by this round's still-hero check); now they are simply there.
+- **Checks** (`f958a66`, `72f2d1d`): the layout check's first (home's first screen) and company rules.
+
+### Review before push
+
+An independent review of the diff (four reviewers, every finding re-checked by a skeptic) confirmed three things, all
+fixed in `72f2d1d`. (1) **Important:** the line's spans were full-width blocks with a 6 px blur, and Chrome sizes a
+blurred element by its box plus the blur's spread, so from about 1280 px wide the first line outweighed the subline and
+became a late desktop LCP element (about +0.9 s). Now each line is only as wide as its text (and fades up without
+blur, like `Rise`); a
+`largest-contentful-paint` observer at 1280, 1350, 1440, 1920 and 412 px never reports it. (2) The overlap used 64 px
+for the eyebrow block, which is 76: the cards sat at 46.6–47.9%, not 45%. (3) The phone Company rule had no lower bound.
+Two claims were refuted (the 6 s fallback, the column rules over the sky).
+
+Still open, now DEFERRED 18: on desktop, Chrome measures the headline's word "lights-out." at its font's full height,
+293 × 92 = 27,048 px² at 1280. That outweighs the new, shorter subline (26,509; W04's was 28,567), so desktop LCP moves
+from the subline's paint to the moment that word starts coming in, from 1280 px up (W04: from 1440 up). The blur plays
+no part: it measures the same at a 14, 10 or 8 px blur. Phones and Lighthouse mobile are unaffected (the subline is
+the LCP element on every page in both builds). The fixes change approved copy or the approved headline entrance, so it
+is Raahil's call.
+
+### Screenshots (before W04 / after W05)
+
+Home's first screen at 1440x900 and 390x844, at rest: `docs/w05/home-1440x900.jpg`, `docs/w05/home-390x844.jpg`.
+Company where the cards first come fully into view, at 1440x900, 1920x1080, and 390x844 (the first card):
+`docs/w05/company-1440x900.jpg`, `docs/w05/company-1920x1080.jpg`, `docs/w05/company-390x844.jpg`.
+
+### Checks (build of `72f2d1d`, served by `scripts/checks/serve.cjs`)
+
+- **Copy check:** all five pages pass (home 111, Product 96, Manufacturing 109, Security 42, Company 25 strings).
+- **First screen** (layout check, Chromium and WebKit, motion on and off): principle line / buttons, px from the top:
+
+| Screen | Principle line | Buttons end |
+|---|---|---|
+| 1440x900 | 370–466 | 581 |
+| 1280x720 | 353–439 | 548 |
+| 1024x768 | 326–395 | (530) |
+| 390x844 | 251–311 | (510) |
+
+- **Company** (both browsers, motion on and off, at rest where the cards first come fully into view): cards' tops at
+  45% of the painting at 1440x900, 1280x720, 1920x1080 and 1024x768; over its solid part 88, 82, 88 and 69% of each
+  card; bare art above them 266, 235, 266 and 173 px (30, 33, 25 and 23% of the screen). 390x844: the first card starts
+  at 67% (the solid part ends at 85%).
+- **Page rules** (nav, paintings, empty, art) on all five pages at 1440x786, 1366x768, 1280x720, 1024x768, 1440x900,
+  1920x1080, 1440x640 and 390x844, Chromium and WebKit, motion on and off: all pass (home and Company run again after
+  the review fixes: pass). Text over art 4.7:1 or better.
+- **Text rule** (320–1440 px): nothing cut off; one-word last lines only the known 320 px ones (DEFERRED 16: home's and
+  Manufacturing's heroes, "checked.", "does.", and in WebKit "required."), none new.
+- **Changed headings at 320, 390, 768 and 1440** (both browsers, motion on and off): the jobs heading, both closings,
+  the principle line and the subline never end on one word. "Your team, minus the legwork." needed `narrowLines`
+  below 640 ("Your team, / minus / the legwork."; balanced it left "legwork." alone).
+- **A late font** (Geist held back 2.5 s): the headline and the line wrap as with the font on time, nothing overflows
+  (Chromium and WebKit at 1440, 768, 390 and 360).
+- **Reduced motion:** the hero's pixels at 0.3, 0.7, 1.5 and 4 s are identical in Chromium and WebKit at 1440x900 and
+  390x844 (after the column-rule fix), every hero element at full opacity.
+- **In-page links** (`anchors.cjs`): all 588 landings within 2 px; the table matches W04's (pinned "How it works" at
+  76, the rest at 88 ± 0.5).
+- **axe:** 0 violations at rest; the one known Radix hit with a menu open (DEFERRED 15). Keyboard paths pass
+  (Chromium). **Links:** all pass. **Scroll reveal:** 8/8. **Analytics** (fake-key build): all pass.
+
+**Lighthouse** (13.6.0, `serve.cjs` with brotli, W04's build `6f15be2` on :4184 and W05's on :4180, run alternately so
+both saw the same machine). Docker Desktop was running the product's tests throughout, as the round asked, and the
+host was saturated: load average 18 at the start and over 100 by the end, and Lighthouse's CPU benchmark index read
+680–1,290, against 3,241–3,453 in W04's tables. Total blocking time therefore swings by seconds between runs, and the
+mobile scores below are noise-bound (W04's quiet-host numbers, 97–99, can't be reproduced here). Seven runs per page
+per build, mobile (4× slowdown), median score [range]:
+
+| Page | W04 perf | W05 perf | W04 LCP / TBT (median) | W05 LCP / TBT (median) | Accessibility | CLS | LCP element (both) |
+|---|---|---|---|---|---|---|---|
+| Home | 74 [61–86] | 71 [58–80] | 1.96 s / 746 ms | 2.18 s / 726 ms | 100 / 100 | 0 / 0 | the hero subline (7 of 7) |
+| Product | 74 [44–87] | 77 [70–84] | 2.12 s / 612 ms | 2.11 s / 458 ms | 100 / 100 | 0 / 0 | the hero subline |
+| Manufacturing | 72 [63–83] | 64 [56–74] | 2.27 s / 648 ms | 1.19 s / 1,818 ms | 100 / 100 | 0 / 0 | the hero subline |
+| Security | 75 [68–87] | 77 [66–82] | 2.04 s / 554 ms | 2.23 s / 478 ms | 100 / 100 | 0 / 0 | the hero subline |
+| Company | 81 [64–86] | 79 [63–86] | 1.82 s / 392 ms | 1.77 s / 482 ms | 100 / 100 | 0 / 0 | the hero subline |
+| Home, desktop preset | 93 [60–95] | 85 [80–93] | 0.48 s / 64 ms | 1.75 s / 90 ms | 100 / 100 | 0 / 0 | W04: subline 7/7; W05: "lights-out." 5/6 |
+
+Manufacturing's W05 changes are words only (four card labels, a heading, the closing). Its lower median comes from
+blocking time, which the round didn't touch (its LCP is lower), and its W05 runs drew the lowest benchmark indexes.
+Home's mobile LCP element is the subline in every run of both builds. The new line never appears as an LCP candidate
+(PerformanceObserver at 1280, 1350, 1440, 1920 and 412 px). The desktop drop is DEFERRED 18. A clean comparison
+against W04's table needs a quiet host: PageSpeed Insights on all five pages after the merge, or these runs again with
+Docker idle.
+
+### Left in DEFERRED
+
+18 (desktop LCP on the headline's last word). After the merge (Raahil): re-scrape home in LinkedIn's Post Inspector,
+and run PageSpeed Insights on all five pages.
+
 ## W04 — the full site: five pages, new copy, scroll animations (30 Nov 2026)
 
 **Branch `w04`**, from `main` (ceb59ac, W03 live). Raahil approved new copy for the whole site on 30 Nov
