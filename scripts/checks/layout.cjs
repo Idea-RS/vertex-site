@@ -18,10 +18,19 @@
 //   - art: text over a painting reads at 4.5:1 or better against the pixels behind it (axe can't see images). At each
 //     step, text in view that overlaps a painting (not decorative, aria-hidden text) is made transparent, the screen is captured, and its colour is
 //     compared with every pixel under its box; the 5th-percentile pixel must clear 4.5:1.
+// Then two rules for single places (W05), motion on (after the hero has finished coming in) and off:
+//   - first: home's first screen, at 1440x900, 1280x720, 1024x768 and 390x844. The principle line ([data-principle],
+//     a <p> under the page's only <h1>) is whole on the screen, fully opaque, with the page at its top; at 1440x900 and
+//     1280x720 the hero's buttons are too.
+//   - company: Company's founder cards over the hero painting, measured at rest, scrolled to where the cards first come
+//     fully into view (the painting drifts while scrolling). At 1440x900, 1280x720, 1920x1080 and 1024x768: at least
+//     half of each card's height over the painting's solid part, and at most 40% of the screen of bare art between the
+//     painting's top (or the screen's) and the founders' eyebrow above the cards. At 390x844 the first card starts on
+//     the painting's solid part.
 //
 // NODE_PATH=<dir with playwright-core and pngjs>/node_modules node scripts/checks/layout.cjs
 //   [base=http://localhost:4180] [browsers=chromium,webkit] [widths=320,390,768,1024,1440] [pages=/,/product/,...]
-//   [checks=text,nav,paintings,empty,art] [sizes=1440x786,1366x768,1280x720,1024x768,1440x900,1920x1080,1440x640,390x844]
+//   [checks=text,nav,paintings,empty,art,first,company] [sizes=1440x786,1366x768,1280x720,1024x768,1440x900,1920x1080,1440x640,390x844]
 const pw = require('playwright-core');
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => a.split('=')));
@@ -29,7 +38,7 @@ const BASE = args.base || 'http://localhost:4180';
 const BROWSERS = (args.browsers || 'chromium,webkit').split(',');
 const WIDTHS = (args.widths || '320,390,768,1024,1440').split(',').map(Number);
 const PAGES = (args.pages || '/,/product/,/manufacturing/,/security/,/company/').split(',');
-const CHECKS = (args.checks || 'text,nav,paintings,empty,art').split(',');
+const CHECKS = (args.checks || 'text,nav,paintings,empty,art,first,company').split(',');
 const PAGE_RULES = ['nav', 'paintings', 'empty', 'art'].filter((c) => CHECKS.includes(c));
 const SIZES = (args.sizes || '1440x786,1366x768,1280x720,1024x768,1440x900,1920x1080,1440x640,390x844').split(',').map((s) => s.split('x').map(Number));
 // where each fade mask (public/art) is at least half opaque, as fractions of the band's height
@@ -299,8 +308,72 @@ async function pageRules(browser, b) {
   return problems;
 }
 
+/** W05: home's first screen and Company's cards over the painting (see the top of this file) */
+async function placeRules(browser, b) {
+  let problems = 0;
+  const say = (ok, msg) => { if (!ok) problems++; console.log(`${ok ? 'ok  ' : 'FAIL'} ${msg}`); };
+  for (const reduce of [false, true]) {
+    const tag = `${b}${reduce ? ' reduced' : ''}`;
+    if (CHECKS.includes('first')) for (const [w, h] of [[1440, 900], [1280, 720], [1024, 768], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+      const page = await ctx.newPage();
+      await page.goto(BASE + '/', { waitUntil: 'networkidle' });
+      await page.waitForTimeout(reduce ? 600 : 4500); // the headline's words, then the line, have landed
+      const m = await page.evaluate(() => {
+        const p = document.querySelector('#top [data-principle]');
+        const r = p.getBoundingClientRect();
+        const lines = [...p.children].map((c) => +getComputedStyle(c).opacity);
+        const btns = [...document.querySelectorAll('#top .btn')].map((x) => x.getBoundingClientRect().bottom);
+        return { tag: p.tagName, h1s: document.querySelectorAll('h1').length, top: r.top, bottom: r.bottom, opacity: Math.min(+getComputedStyle(p).opacity, ...lines), btns: Math.max(...btns), y: scrollY };
+      });
+      const lineOk = m.tag === 'P' && m.h1s === 1 && m.y === 0 && m.top >= 0 && m.bottom <= h && m.opacity === 1;
+      const btnOk = !(w >= 1280) || m.btns <= h;
+      say(lineOk && btnOk, `${tag} ${w}x${h} first screen: principle line ${Math.round(m.top)}-${Math.round(m.bottom)} px of ${h}, opacity ${m.opacity}${w >= 1280 ? `, buttons end ${Math.round(m.btns)}` : ''}${m.tag !== 'P' || m.h1s !== 1 ? ` (${m.tag}, ${m.h1s} h1)` : ''}`);
+      await ctx.close();
+    }
+    if (CHECKS.includes('company')) for (const [w, h] of [[1440, 900], [1280, 720], [1920, 1080], [1024, 768], [390, 844]]) {
+      const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+      const page = await ctx.newPage();
+      await page.goto(BASE + '/company/', { waitUntil: 'networkidle' });
+      await page.waitForTimeout(400);
+      // where the cards first come fully into view (on phones, the first card), twice: the cards rise into place
+      for (let i = 0; i < 2; i++) {
+        await page.evaluate((phone) => {
+          const cards = [...document.querySelectorAll('main article')].slice(0, phone ? 1 : 2);
+          const bottom = Math.max(...cards.map((c) => c.getBoundingClientRect().bottom)) + scrollY;
+          window.scrollTo({ top: Math.max(0, Math.ceil(bottom - innerHeight)), behavior: 'instant' });
+        }, w < 768);
+        await page.waitForTimeout(1600);
+      }
+      const m = await page.evaluate((solid) => {
+        const band = document.querySelector('#top [data-painting]');
+        const r = band.getBoundingClientRect();
+        const [a, z] = solid[band.dataset.painting] || [0.15, 0.85];
+        const s0 = r.top + a * r.height, s1 = r.top + z * r.height;
+        const cards = [...document.querySelectorAll('main article')].map((c) => c.getBoundingClientRect());
+        const eyebrow = band.closest('section').nextElementSibling.querySelector('[data-eyebrow]').getBoundingClientRect();
+        return { band: [r.top, r.bottom], solid: [s0, s1], cards: cards.map((c) => [c.top, c.bottom]), over: cards.map((c) => Math.max(0, Math.min(c.bottom, s1) - Math.max(c.top, s0)) / c.height), bare: eyebrow.top - Math.max(0, r.top), share: (cards[0].top - r.top) / r.height };
+      }, MASK_SOLID);
+      if (w >= 768) {
+        const ok = m.over.every((o) => o >= 0.5) && m.bare <= 0.4 * h;
+        say(ok, `${tag} ${w}x${h} company: cards' tops at ${(m.share * 100).toFixed(0)}% of the painting; over its solid part ${m.over.map((o) => `${Math.round(o * 100)}%`).join(', ')} of each card; bare art above them ${Math.round(m.bare)} px (${Math.round((m.bare / h) * 100)}% of the screen)`);
+      } else {
+        const ok = m.cards[0][0] < m.solid[1];
+        say(ok, `${tag} ${w}x${h} company: first card starts at ${(m.share * 100).toFixed(0)}% of the painting (solid part ends at ${Math.round(m.solid[1] - m.band[0])} of ${Math.round(m.band[1] - m.band[0])} px)`);
+      }
+      await ctx.close();
+    }
+  }
+  return problems;
+}
+
 (async () => {
   let problems = 0;
+  for (const b of BROWSERS.filter(() => CHECKS.includes('first') || CHECKS.includes('company'))) {
+    const browser = await pw[b].launch();
+    problems += await placeRules(browser, b);
+    await browser.close();
+  }
   for (const b of BROWSERS.filter(() => PAGE_RULES.length)) {
     const browser = await pw[b].launch();
     problems += await pageRules(browser, b);
